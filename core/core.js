@@ -345,3 +345,22 @@ export function buildDocument(pack, docId, ctx) {
   return { id: doc.id, name: doc.name, to, markdown: doc.build(full) };
 }
 
+// ---------- Sökvägar i dokumentlagret ----------
+
+const ID = "[A-Za-z0-9_-]{1,64}";
+const PATH_RE = new RegExp(
+  `^events/${ID}(/(checks|people|msgs|log|aar)/${ID}|/answers/${ID}-${ID})?$`
+);
+
+/** Bara kända sökvägar accepteras, både i klienten och i servern. */
+export function validPath(path) {
+  return typeof path === "string" && path.length <= 200 && PATH_RE.test(path);
+}
+
+export function newId(rand = Math.random) {
+  const abc = "abcdefghijklmnopqrstuvwxyz0123456789";
+  let s = "";
+  for (let i = 0; i < 12; i++) s += abc[Math.floor(rand() * abc.length)];
+  return s;
+}
+
