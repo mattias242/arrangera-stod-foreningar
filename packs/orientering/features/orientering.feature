@@ -24,3 +24,12 @@ Egenskap: Paket för orientering
   Scenario: Alla ute ur skogen
     Givet en tävling i orientering
     Så har mål och tidtagning en uppgift att kontrollera att alla löpare är i mål
+
+  Scenario: Arrangören anger system för karta, banläggning och tävlingsadministration
+    Så kan arrangören välja kartprogram, banläggningsprogram och tävlingsadministration
+    Och MeOS och OLA finns att välja för tävlingsadministration
+
+  Scenario: Uppgifter för tävlingsadministrationen följer valt system
+    Givet en tävling som administreras i MeOS
+    Så finns en uppgift att lägga upp tävlingen i MeOS
+    Och ingen uppgift om OLA

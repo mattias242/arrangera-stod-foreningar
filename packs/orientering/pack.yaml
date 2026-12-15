@@ -39,6 +39,31 @@ parametrar:
     val:
       - { id: skog, namn: Skog/terräng }
       - { id: stad, namn: Stad/park }
+  - id: kartprogram
+    etikett: Kartprogram
+    typ: val
+    standard: annat
+    val:
+      - { id: ocad, namn: OCAD }
+      - { id: oomapper, namn: OpenOrienteering Mapper }
+      - { id: annat, namn: Annat eller inte bestämt }
+  - id: banprogram
+    etikett: Banläggningsprogram
+    typ: val
+    standard: annat
+    val:
+      - { id: condes, namn: Condes }
+      - { id: purplepen, namn: Purple Pen }
+      - { id: ocad, namn: OCAD }
+      - { id: annat, namn: Annat eller inte bestämt }
+  - id: tavlingsadmin
+    etikett: Tävlingsadministration
+    typ: val
+    standard: annat
+    val:
+      - { id: meos, namn: MeOS }
+      - { id: ola, namn: OLA }
+      - { id: annat, namn: Annat eller inte bestämt }
 
 källor:
   anv: { url: "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf", namn: "SOFT: Anvisningar OL-tävlingar 2025" }
@@ -47,6 +72,8 @@ källor:
   bk: { url: "https://www.orientering.se/media/x0basjjq/bankontrollant-pm.pdf", namn: "SOFT: Bankontrollant-PM" }
   plan: { url: "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf", namn: "SOFT: TL-utbildning, planering av tävlingen" }
   rapport: { url: "https://www.orientering.se/media/kvykqgdi/tävlingsledarrapport.docx", namn: "SOFT: Tävlingsledarrapport (mall)" }
+  meos: { url: "https://www.melin.nu/meos/", namn: "MeOS" }
+  eventorguide: { url: "https://eventor.orientering.se/Documents/Guide_Eventor_-_Lagga_till_och_administrera_en_tavling.pdf", namn: "Eventor: lägga till och administrera en tävling" }
   eventor: { url: "https://eventor.orientering.se/Documents/Guide_Eventor_-_Get_data_via_API.pdf", namn: "Eventor: hämta data via API" }
 
 typer:
@@ -102,6 +129,7 @@ uppgifter:
     - { fas: under, dagar: 0, text: Vara tillgänglig vid frågor om kontroller, källa: bl }
     - { fas: efter, dagar: 1, text: Ta in alla kontroller och sätt tillbaka märkning, källa: bl }
     - { fas: före, dagar: -1, text: Tänd och kontrollera reflexer på nattkontroller, källa: bl, typ: natt }
+    - { fas: före, dagar: -10, text: Exportera banorna som IOF XML och lämna dem till tävlingsadministrationen, källa: bl }
   bk:
     - { fas: före, dagar: -90, text: Granska banskisserna, källa: bk }
     - { fas: före, dagar: -14, text: Kontrollera kontrollpunkterna i terrängen, källa: bk }
@@ -124,6 +152,8 @@ uppgifter:
     - { fas: före, dagar: -7, text: Testa stämplingsutrustning och utläsning, källa: anv }
     - { fas: under, dagar: 0, text: Läs ut brickor och kontrollera felstämplingar, källa: anv }
     - { fas: under, dagar: 0, text: Kontrollera att alla startade löpare är i mål (alla ute ur skogen), källa: anv }
+    - { fas: före, dagar: -7, text: "Lägg upp tävlingen i MeOS: importera anmälningar från Eventor och banor från banläggningsprogrammet", källa: meos, villkor: { parameter: tavlingsadmin, är: meos } }
+    - { fas: före, dagar: -7, text: "Lägg upp tävlingen i OLA: importera anmälningar från Eventor och banor från banläggningsprogrammet", källa: eventorguide, villkor: { parameter: tavlingsadmin, är: ola } }
   res:
     - { fas: under, dagar: 0, text: Publicera preliminära resultat på arenan, källa: anv }
     - { fas: efter, dagar: 1, text: Ladda upp resultat till Eventor, källa: eventor }

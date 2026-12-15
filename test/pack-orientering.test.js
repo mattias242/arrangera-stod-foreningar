@@ -40,3 +40,16 @@ test("Varje uppgift har en källa och märks som antagande", () => {
 test("Alla ute ur skogen", () => {
   assert.ok(allTasks(pack, ev()).some(t => t.role === "mal" && /alla .*i mål/i.test(t.text)));
 });
+
+test("Arrangören anger system för karta, banläggning och tävlingsadministration", () => {
+  const ids = pack.params.map(p => p.id);
+  for (const id of ["kartprogram", "banprogram", "tavlingsadmin"]) assert.ok(ids.includes(id), `${id} saknas`);
+  const admin = pack.params.find(p => p.id === "tavlingsadmin").options.map(o => o.id);
+  assert.ok(admin.includes("meos") && admin.includes("ola"));
+});
+
+test("Uppgifter för tävlingsadministrationen följer valt system", () => {
+  const texts = allTasks(pack, ev({ params: { tavlingsadmin: "meos" } })).map(t => t.text);
+  assert.ok(texts.some(t => /MeOS/.test(t)));
+  assert.ok(!texts.some(t => /OLA/.test(t)));
+});

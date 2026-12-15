@@ -61,6 +61,70 @@ export default {
         }
       ],
       "default": "skog"
+    },
+    {
+      "id": "kartprogram",
+      "label": "Kartprogram",
+      "type": "select",
+      "options": [
+        {
+          "id": "ocad",
+          "name": "OCAD"
+        },
+        {
+          "id": "oomapper",
+          "name": "OpenOrienteering Mapper"
+        },
+        {
+          "id": "annat",
+          "name": "Annat eller inte bestämt"
+        }
+      ],
+      "default": "annat"
+    },
+    {
+      "id": "banprogram",
+      "label": "Banläggningsprogram",
+      "type": "select",
+      "options": [
+        {
+          "id": "condes",
+          "name": "Condes"
+        },
+        {
+          "id": "purplepen",
+          "name": "Purple Pen"
+        },
+        {
+          "id": "ocad",
+          "name": "OCAD"
+        },
+        {
+          "id": "annat",
+          "name": "Annat eller inte bestämt"
+        }
+      ],
+      "default": "annat"
+    },
+    {
+      "id": "tavlingsadmin",
+      "label": "Tävlingsadministration",
+      "type": "select",
+      "options": [
+        {
+          "id": "meos",
+          "name": "MeOS"
+        },
+        {
+          "id": "ola",
+          "name": "OLA"
+        },
+        {
+          "id": "annat",
+          "name": "Annat eller inte bestämt"
+        }
+      ],
+      "default": "annat"
     }
   ],
   "kinds": [
@@ -384,6 +448,14 @@ export default {
         "srcName": "SOFT: Banläggar-PM",
         "assumption": true,
         "kind": "natt"
+      },
+      {
+        "ph": "f",
+        "days": -10,
+        "text": "Exportera banorna som IOF XML och lämna dem till tävlingsadministrationen",
+        "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
+        "srcName": "SOFT: Banläggar-PM",
+        "assumption": true
       }
     ],
     "bk": [
@@ -530,6 +602,30 @@ export default {
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
         "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
         "assumption": true
+      },
+      {
+        "ph": "f",
+        "days": -7,
+        "text": "Lägg upp tävlingen i MeOS: importera anmälningar från Eventor och banor från banläggningsprogrammet",
+        "src": "https://www.melin.nu/meos/",
+        "srcName": "MeOS",
+        "assumption": true,
+        "if": {
+          "param": "tavlingsadmin",
+          "is": "meos"
+        }
+      },
+      {
+        "ph": "f",
+        "days": -7,
+        "text": "Lägg upp tävlingen i OLA: importera anmälningar från Eventor och banor från banläggningsprogrammet",
+        "src": "https://eventor.orientering.se/Documents/Guide_Eventor_-_Lagga_till_och_administrera_en_tavling.pdf",
+        "srcName": "Eventor: lägga till och administrera en tävling",
+        "assumption": true,
+        "if": {
+          "param": "tavlingsadmin",
+          "is": "ola"
+        }
       }
     ],
     "res": [
