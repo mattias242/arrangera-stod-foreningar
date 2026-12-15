@@ -18,6 +18,10 @@ Pröva skalet och orienteringspaketet på en riktig tävling utan att tävlingen
 - **Inga konton.** Funktionärer går med via klubbrummets inbjudningslänk.
 - **Reserv på dagen:** telefon och radio som vanligt. Appens meddelanden är ett komplement, inte larmkedjan. Larmplanen för sjukvård och saknad löpare ligger kvar på papper.
 
+## Klubbens system
+
+Stenungsunds OK använder OCAD för karta och banläggning och MeOS för tävlingsadministration. Det väljs när tävlingen skapas i appen. Paketets standardval är fortsatt neutrala, eftersom paketet delas med andra klubbar.
+
 ## Vilka som kör appen
 
 Alla funktionärer får länken, men piloten följer särskilt:
