@@ -19,10 +19,11 @@ Det här är en sammanfattning, inte juridisk rådgivning. Det är licenstexten 
 
 Skalet är byggt så att det idrottsspecifika ligger i egna filer:
 
-1. **Skapa ett paket** i `packs/<ditt-paket>/index.js` med roller, uppgifter, parametrar, händelsetyper och dokument. Se `packs/orientering/` som exempel och formatet i [docs/GENERISKT-SKAL.md](docs/GENERISKT-SKAL.md), avsnitt 6.
-2. **Registrera paketet** i `packs/index.js`.
-3. **Beskriv paketets regler** som Gherkin i `packs/<ditt-paket>/features/` och skriv tester enligt [AGENTS.md](AGENTS.md).
-4. **Ange källor.** Varje uppgift som bygger på en regel ska länka till källan (`src`). Det som är klubbens egna förslag märks `assumption: true`.
+1. **Skapa ett paket** i `packs/<ditt-paket>/pack.yaml`: roller, uppgifter före/under/efter, villkor, parametrar, händelsetyper och rapportmallar i Markdown. Ingen programmering behövs. Utgå från `packs/allman/pack.yaml` eller `packs/orientering/pack.yaml`.
+2. **Kör `npm run packs`.** Paketet kontrolleras och översätts till `pack.js`. Felen visas med var de sitter.
+3. **Registrera paketet** i `packs/index.js`.
+4. **Beskriv paketets regler** som Gherkin i `packs/<ditt-paket>/features/` och skriv tester enligt [AGENTS.md](AGENTS.md).
+5. **Ange källor.** Uppgifter som bygger på en regel får `regelkrav: true` och en `källa`. Allt annat visas som klubbens förslag.
 
 Behöver du ändra i `core/`, `ui/`, `store/` eller `worker/` för att ditt paket ska fungera är det ett tecken på att skalet saknar något generellt. Det är just sådana ändringar vi gärna tar emot.
 

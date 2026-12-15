@@ -22,3 +22,7 @@ Egenskap: Dokumentmallar i Markdown
   Scenario: Mottagare väljs med villkor
     Givet mottagare "Förbundet" för nationella tävlingar och annars "Distriktet"
     Så går rapporten till förbundet vid nationell tävling och annars till distriktet
+
+  Scenario: Rader med bara sektionstaggar lämnar inga tomrader
+    Givet en mall där listans taggar står på egna rader
+    Så innehåller dokumentet bara listans rader

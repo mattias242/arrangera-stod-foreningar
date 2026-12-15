@@ -1,0 +1,94 @@
+# Allmänt paket för föreningsevenemang (marknad, fest, turnering).
+# Utkast: uppgifterna är förslag som varje förening anpassar. Kör `npm run packs` efter ändringar.
+# Lägg nya uppgifter sist i listan och ta aldrig bort någon (skriv "utgången: true" i stället).
+
+id: allman
+namn: Föreningsevenemang (allmänt)
+beskrivning: Marknad, fest eller turnering för vilken förening som helst.
+
+ord:
+  arrangemangsdag: evenemangsdagen
+  deltagare: besökare
+  arrangemang: evenemang
+
+föreningstyper:
+  - { id: forening, namn: Förening }
+
+parametrar:
+  - { id: visitors, etikett: Antal besökare (uppskattning), typ: tal, standard: 200 }
+  - { id: public, etikett: Öppet för allmänheten, typ: ja/nej, standard: true }
+  - { id: indoor, etikett: Inomhus, typ: ja/nej, standard: false }
+
+källor:
+  polis: { url: "https://polisen.se/tjanster-tillstand/tillstand-for-offentliga-tillstallningar-och-allmanna-sammankomster/", namn: "Polisen: offentlig tillställning" }
+
+typer:
+  - { id: marknad, namn: Marknad eller loppis }
+  - { id: fest, namn: Fest eller jubileum }
+  - { id: turnering, namn: Turnering eller cup }
+
+roller:
+  - { id: pl, namn: Projektledare, beskrivning: Håller ihop planeringen och är kontaktperson. }
+  - { id: eko, namn: Ekonomi, beskrivning: "Budget, kassa och betalningar." }
+  - { id: info, namn: Information, beskrivning: "Inbjudan, affischer, sociala medier." }
+  - { id: bygg, namn: Bygg och plats, beskrivning: "Lokal eller plats, möblering, el och skyltning." }
+  - { id: serv, namn: Servering, beskrivning: Mat och fika. }
+  - { id: sak, namn: Säkerhetsansvarig, beskrivning: "Utrymning, första hjälpen och kontakt med räddningstjänst.", villkor: { parameter: visitors, minst: 300 } }
+  - { id: stad, namn: Städ och återställning, beskrivning: Städning och återlämning av lokal och material. }
+  - { id: match, namn: Matchansvarig, typ: turnering, beskrivning: "Spelschema, domare och resultat." }
+
+uppgifter:
+  pl:
+    - { fas: före, dagar: -120, text: Boka lokal eller plats }
+    - { fas: före, dagar: -90, text: Sök tillstånd för offentlig tillställning hos Polisen, källa: polis, villkor: { parameter: public, är: true } }
+    - { fas: före, dagar: -60, text: Bemanna alla roller }
+    - { fas: före, dagar: -7, text: Håll genomgång med alla funktionärer }
+    - { fas: under, dagar: 0, text: Vara kontaktperson under dagen }
+    - { fas: efter, dagar: 14, text: Samla in AAR och skicka tack till funktionärerna }
+  eko:
+    - { fas: före, dagar: -90, text: Gör budget }
+    - { fas: under, dagar: 0, text: Ha växelkassa och Swish redo }
+    - { fas: efter, dagar: 14, text: Gör slutredovisning }
+  info:
+    - { fas: före, dagar: -45, text: Publicera inbjudan }
+    - { fas: före, dagar: -7, text: Påminn i sociala medier }
+  bygg:
+    - { fas: före, dagar: -1, text: Bygg upp och skylta }
+    - { fas: under, dagar: 0, text: Lösa praktiska problem på plats }
+  serv:
+    - { fas: före, dagar: -14, text: Planera meny och handla }
+    - { fas: efter, dagar: 1, text: Redovisa servering }
+  sak:
+    - { fas: före, dagar: -30, text: Gör säkerhets- och utrymningsplan }
+    - { fas: före, dagar: -30, text: Kontakta räddningstjänsten om brandskydd, villkor: { parameter: indoor, är: true } }
+    - { fas: under, dagar: 0, text: Ha första hjälpen-utrustning och utsedd ansvarig }
+  stad:
+    - { fas: efter, dagar: 0, text: Städa och återställ }
+    - { fas: efter, dagar: 2, text: Lämna tillbaka lånat material }
+  match:
+    - { fas: före, dagar: -14, text: Gör spelschema }
+    - { fas: under, dagar: 0, text: Rapportera resultat }
+
+händelser:
+  - { id: olycka, namn: Olycka eller tillbud, rapport: Tillbudsrapport }
+  - { id: klagomal, namn: Klagomål, rapport: Föreningen }
+
+snabbmeddelanden:
+  - "Behöver hjälp vid "
+  - "Slut på "
+
+dokument:
+  - id: tillbud
+    namn: Tillbudsrapport
+    mottagare: Föreningens styrelse
+    mall: |
+      # Tillbudsrapport: {{ev.name}}
+
+      {{ev.org}}, {{ev.date}}, {{ev.place}}.
+
+      {{#log.Tillbudsrapport}}
+      - {{text}} ({{byName}})
+      {{/log.Tillbudsrapport}}
+      {{^log.Tillbudsrapport}}
+      Inga olyckor eller tillbud noterades.
+      {{/log.Tillbudsrapport}}

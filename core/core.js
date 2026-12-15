@@ -351,6 +351,8 @@ function lookup(stack, path) {
 }
 
 function parseTemplate(tpl) {
+  // Sektionstaggar som står ensamma på en rad tar bort hela raden (som i Mustache).
+  tpl = tpl.replace(/^[ \t]*(\{\{\s*[#^/][^}]*\}\})[ \t]*\r?\n/gm, "$1");
   const root = { children: [] };
   const stack = [root];
   const re = /\{\{\s*([#^/]?)\s*([^}]*?)\s*\}\}/g;
@@ -385,7 +387,7 @@ function renderNodes(nodes, stack) {
       out += v == null ? "" : mdEscape(v);
     } else {
       const v = lookup(stack, n.section);
-      const empty = v == null || v === false || v === "" || (Array.isArray(v) && v.length === 0);
+      const empty = v == null || v === false || v === "" || v === 0 || (Array.isArray(v) && v.length === 0);
       if (n.inverted) { if (empty) out += renderNodes(n.children, stack); continue; }
       if (empty) continue;
       if (Array.isArray(v)) for (const item of v) out += renderNodes(n.children, [...stack, item]);

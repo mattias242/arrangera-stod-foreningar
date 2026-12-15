@@ -47,9 +47,11 @@ Gäller alla som bidrar till repot, människor som AI-agenter. `CLAUDE.md` pekar
 
 ## Regler för paket
 
-- **Stabila uppgifts-id** (`<roll>-<index>`). Lägg nya uppgifter sist, ta aldrig bort en uppgift. Markera utgångna med `retired: true`.
-- **Villkor som funktioner** (`when`, `if`) som läser `ev.params`, inte enbokstavsflaggor.
-- **Källa per uppgift** (`src`, `srcName`). Det som inte är regelkrav märks `assumption: true` och visas som klubbens förslag.
+- **Paket är data (low code).** Ett paket skrivs i `packs/<id>/pack.yaml` med svenska nycklar och översätts med `npm run packs` till `pack.js`. Ändra aldrig `pack.js` för hand; ett test stoppar om den inte är i takt med YAML-filen.
+- **Stabila uppgifts-id** (`<roll>-<index>`). Lägg nya uppgifter sist, ta aldrig bort en uppgift. Markera utgångna med `utgången: true`.
+- **Villkor som data** (`villkor: { parameter: level, inte: nar }`, `minst`, `typ`, `alla`, `någon`, `ingen`), inte kod eller enbokstavsflaggor. Kod (en funktion) tillåts bara för specialfall som inte går att uttrycka som data.
+- **Rapporter som Markdown-mallar** (`mall:` med `{{ev.name}}`, `{{#log.Rapportnamn}}…{{/log.Rapportnamn}}`).
+- **Källa per uppgift** (`källa:`). Det som inte är `regelkrav: true` visas som klubbens förslag.
 - **Ingen förbundsbranding.** Appen utger sig aldrig för att vara förbundets.
 - **Respektera förbundens data.** Inga anrop till interna tjänster eller skrapning utan skriftligt medgivande.
 
@@ -60,7 +62,9 @@ Låg digital vana och hög medelålder: stora tryckytor (minst 44 px), 16 px i f
 ## Kommandon
 
 ```sh
+npm install     # en gång: utvecklingsberoenden (YAML-tolken för paketen)
 npm test        # alla tester + kontroll att varje scenario har ett test
+npm run packs   # översätt packs/*/pack.yaml till pack.js
 npm run dev     # lokal server med klubbrum-API på http://localhost:8787
 ```
 

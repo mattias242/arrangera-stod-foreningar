@@ -1,0 +1,221 @@
+# Paket för orientering. UTKAST: uppgifterna är förslag tills de verifierats mot SOFT:s anvisningar.
+# Appen är föreningens eget verktyg och inte förbundets.
+#
+# Så här ändrar du paketet (ingen programmering behövs):
+#   - Lägg nya uppgifter SIST i en rolls lista. Ta aldrig bort en uppgift, skriv "utgången: true" i stället.
+#     (Uppgifternas id är <roll>-<plats i listan>, och avbockningar pekar på id:t.)
+#   - Kör `npm run packs` efter ändringen. Felen visas med var de sitter.
+#   - Uppgifter utan "regelkrav: true" visas som förslag.
+
+id: orientering
+namn: Orientering
+beskrivning: Utkast för orienteringstävlingar. Uppgifterna är förslag att verifiera mot SOFT:s anvisningar.
+
+ord:
+  arrangemangsdag: tävlingsdagen
+  deltagare: startande
+  arrangemang: tävling
+
+föreningstyper:
+  - { id: klubb, namn: Klubb }
+  - { id: distrikt, namn: Distrikt }
+
+föreningar: []
+
+parametrar:
+  - { id: starters, etikett: Antal startande (uppskattning), typ: tal, standard: 200 }
+  - id: level
+    etikett: Tävlingsklass
+    typ: val
+    standard: distrikt
+    val:
+      - { id: nar, namn: Närtävling }
+      - { id: distrikt, namn: Distriktstävling }
+      - { id: nationell, namn: Nationell tävling }
+  - id: arena
+    etikett: Arenatyp
+    typ: val
+    standard: skog
+    val:
+      - { id: skog, namn: Skog/terräng }
+      - { id: stad, namn: Stad/park }
+
+källor:
+  anv: { url: "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf", namn: "SOFT: Anvisningar OL-tävlingar 2025" }
+  tl: { url: "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx", namn: "SOFT: Checklista för tävlingsledare/tävlingskontrollant" }
+  bl: { url: "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf", namn: "SOFT: Banläggar-PM" }
+  bk: { url: "https://www.orientering.se/media/x0basjjq/bankontrollant-pm.pdf", namn: "SOFT: Bankontrollant-PM" }
+  plan: { url: "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf", namn: "SOFT: TL-utbildning, planering av tävlingen" }
+  rapport: { url: "https://www.orientering.se/media/kvykqgdi/tävlingsledarrapport.docx", namn: "SOFT: Tävlingsledarrapport (mall)" }
+  eventor: { url: "https://eventor.orientering.se/Documents/Guide_Eventor_-_Get_data_via_API.pdf", namn: "Eventor: hämta data via API" }
+
+typer:
+  - { id: sprint, namn: Sprint, källa: anv }
+  - { id: medel, namn: Medeldistans, källa: anv }
+  - { id: lang, namn: Långdistans, källa: anv }
+  - { id: stafett, namn: Stafett, källa: anv }
+  - { id: natt, namn: Nattorientering, källa: anv }
+
+roller:
+  - { id: tl, namn: Tävlingsledare, beskrivning: Leder och ansvarar för hela tävlingen. }
+  - { id: btl, namn: Biträdande tävlingsledare, beskrivning: Avlastar och ersätter tävlingsledaren., villkor: { parameter: starters, minst: 300 } }
+  - { id: bl, namn: Banläggare, beskrivning: Lägger banorna och ansvarar för kontrollerna i terrängen. }
+  - { id: bk, namn: Bankontrollant, beskrivning: Förbundets/distriktets kontrollant av banorna., villkor: { parameter: level, inte: nar } }
+  - { id: tk, namn: Tävlingskontrollant, beskrivning: Kontrollerar att tävlingen genomförs enligt reglerna., villkor: { parameter: level, är: nationell } }
+  - { id: sek, namn: Sekretariat och anmälan, beskrivning: "Anmälningar, efteranmälningar, hyrbrickor och frågor." }
+  - { id: start, namn: Start, beskrivning: "Startlistor, upprop och startfållan." }
+  - { id: mal, namn: Mål och tidtagning, beskrivning: "Elektronisk stämpling, utläsning och kontroll att alla är i mål." }
+  - { id: res, namn: Resultat och speaker, beskrivning: "Resultatlistor, Eventor och speakning på arenan.", villkor: { parameter: starters, minst: 100 } }
+  - { id: arena, namn: Arena och bygg, beskrivning: "Bygger arenan, skyltning, el och toaletter." }
+  - id: park
+    namn: Parkering
+    beskrivning: Parkeringsplats och trafik.
+    villkor: { någon: [{ parameter: arena, är: skog }, { parameter: starters, minst: 300 }] }
+  - { id: serv, namn: Servering, beskrivning: Försäljning av mat och fika. }
+  - { id: sjuk, namn: Sjukvård, beskrivning: Första hjälpen på arenan och vid behov i terrängen. }
+  - { id: mark, namn: Markägar- och myndighetskontakt, beskrivning: "Markägare, jakträttshavare, kommun och länsstyrelse." }
+  - { id: miljo, namn: Miljö och vilt, beskrivning: "Hänsyn till natur, vilt och känsliga områden.", villkor: { parameter: arena, är: skog } }
+  - { id: vx, namn: Växlingsansvarig, typ: stafett, beskrivning: Växlingsfållan och kontroll av lagens växlingar. }
+
+uppgifter:
+  tl:
+    - { fas: före, dagar: -365, text: Ansök om tävlingen hos distriktet och lägg upp den i Eventor, källa: anv }
+    - { fas: före, dagar: -180, text: Utse funktionärer till alla roller och fördela ansvaret, källa: plan }
+    - { fas: före, dagar: -120, text: Gör budget och sätt avgifter, källa: plan }
+    - { fas: före, dagar: -90, text: Publicera inbjudan i Eventor, källa: anv }
+    - { fas: före, dagar: -30, text: Håll funktionärsmöte och gå igenom checklistorna, källa: tl }
+    - { fas: före, dagar: -7, text: Publicera PM till de tävlande, källa: anv }
+    - { fas: under, dagar: 0, text: Leda tävlingen och fatta beslut vid störningar, källa: tl }
+    - { fas: under, dagar: 0, text: Hantera protester enligt tävlingsreglerna, källa: anv }
+    - { fas: efter, dagar: 7, text: Skriv tävlingsledarrapport, källa: rapport }
+    - { fas: efter, dagar: 14, text: Samla in AAR och skicka tack till funktionärerna, källa: plan }
+    - { fas: efter, dagar: 30, text: Gör ekonomisk slutredovisning, källa: plan }
+  btl:
+    - { fas: före, dagar: -60, text: Gå igenom tävlingsledarens checklista och ta över delar, källa: tl }
+    - { fas: under, dagar: 0, text: Vara kontaktperson på arenan när tävlingsledaren är upptagen, källa: tl }
+  bl:
+    - { fas: före, dagar: -180, text: Rekognosera terrängen och välj tävlingsområde, källa: bl }
+    - { fas: före, dagar: -90, text: Lägg banskisser och stäm av med bankontrollanten, källa: bl }
+    - { fas: före, dagar: -30, text: Beställ kartor, källa: bl }
+    - { fas: före, dagar: -14, text: Kontrollera banor i terrängen, källa: bl }
+    - { fas: före, dagar: -1, text: Placera ut kontroller, källa: bl }
+    - { fas: under, dagar: 0, text: Vara tillgänglig vid frågor om kontroller, källa: bl }
+    - { fas: efter, dagar: 1, text: Ta in alla kontroller och sätt tillbaka märkning, källa: bl }
+    - { fas: före, dagar: -1, text: Tänd och kontrollera reflexer på nattkontroller, källa: bl, typ: natt }
+  bk:
+    - { fas: före, dagar: -90, text: Granska banskisserna, källa: bk }
+    - { fas: före, dagar: -14, text: Kontrollera kontrollpunkterna i terrängen, källa: bk }
+    - { fas: före, dagar: -1, text: Kontrollera utplacerade kontroller, källa: bk }
+    - { fas: efter, dagar: 7, text: Lämna bankontrollantens rapport, källa: bk }
+  tk:
+    - { fas: före, dagar: -30, text: Gå igenom tävlingens förberedelser med tävlingsledaren, källa: tl }
+    - { fas: under, dagar: 0, text: Kontrollera genomförandet på tävlingsdagen, källa: tl }
+    - { fas: efter, dagar: 7, text: Skriv tävlingskontrollantens rapport, källa: tl }
+  sek:
+    - { fas: före, dagar: -60, text: Öppna anmälan i Eventor, källa: eventor }
+    - { fas: före, dagar: -5, text: Stäng ordinarie anmälan och exportera anmälningslista, källa: eventor }
+    - { fas: under, dagar: 0, text: Ta emot efteranmälningar och lämna ut hyrbrickor, källa: anv }
+    - { fas: efter, dagar: 3, text: Fakturera klubbar och följ upp saknade hyrbrickor, källa: anv }
+  start:
+    - { fas: före, dagar: -3, text: Skriv ut startlistor, källa: anv }
+    - { fas: under, dagar: 0, text: Bygg startfållan och synka startklockan, källa: anv }
+    - { fas: under, dagar: 0, text: Rapportera ej startande till mål och sekretariat, källa: anv }
+  mal:
+    - { fas: före, dagar: -7, text: Testa stämplingsutrustning och utläsning, källa: anv }
+    - { fas: under, dagar: 0, text: Läs ut brickor och kontrollera felstämplingar, källa: anv }
+    - { fas: under, dagar: 0, text: Kontrollera att alla startade löpare är i mål (alla ute ur skogen), källa: anv }
+  res:
+    - { fas: under, dagar: 0, text: Publicera preliminära resultat på arenan, källa: anv }
+    - { fas: efter, dagar: 1, text: Ladda upp resultat till Eventor, källa: eventor }
+  arena:
+    - { fas: före, dagar: -30, text: "Planera arenan: start, mål, toaletter, el och skyltning", källa: plan }
+    - { fas: före, dagar: -1, text: Bygg arenan och sätt upp vägvisning, källa: plan }
+    - { fas: efter, dagar: 0, text: Riva arenan och städa, källa: plan }
+  park:
+    - { fas: före, dagar: -60, text: Ordna parkeringsplats och eventuellt tillstånd, källa: plan }
+    - { fas: under, dagar: 0, text: Dirigera parkering, källa: plan }
+  serv:
+    - { fas: före, dagar: -14, text: Planera meny och handla, källa: plan }
+    - { fas: efter, dagar: 1, text: Redovisa kassan, källa: plan }
+  sjuk:
+    - { fas: före, dagar: -30, text: Bemanna sjukvården och ta fram larmplan, källa: plan }
+    - { fas: under, dagar: 0, text: Ha första hjälpen-utrustning på arenan, källa: plan }
+    - { fas: efter, dagar: 3, text: Rapportera olyckor och tillbud, källa: plan }
+  mark:
+    - { fas: före, dagar: -270, text: Inhämta markägarnas tillstånd, källa: anv }
+    - { fas: före, dagar: -180, text: Kontakta jakträttshavare om tidpunkten, källa: anv }
+    - { fas: före, dagar: -90, text: Samråd med kommun/länsstyrelse vid behov, källa: anv, villkor: { parameter: starters, minst: 500 } }
+    - { fas: efter, dagar: 14, text: Skicka rapport och tack till markägarna, källa: anv }
+  miljo:
+    - { fas: före, dagar: -180, text: Kontrollera skyddade områden och viltvård, källa: anv }
+    - { fas: efter, dagar: 3, text: Följ upp eventuella markskador, källa: anv }
+  vx:
+    - { fas: före, dagar: -14, text: Planera växlingsfållan, källa: anv }
+    - { fas: under, dagar: 0, text: Bemanna växlingen och kontrollera lagens växlingar, källa: anv }
+
+händelser:
+  - { id: protest, namn: Protest, rapport: Tävlingsledarrapport }
+  - { id: skada, namn: Skadad löpare, rapport: Olycks- och tillbudsrapport }
+  - { id: saknad, namn: Saknad löpare, rapport: Olycks- och tillbudsrapport }
+  - { id: kontroll, namn: Felaktig eller saknad kontroll, rapport: Tävlingsledarrapport }
+  - { id: tid, namn: Tidtagningsfel, rapport: Tävlingsledarrapport }
+  - { id: mark, namn: Markskada eller klagomål från markägare, rapport: Markägarrapport }
+
+snabbmeddelanden:
+  - "Saknas kontroll "
+  - "Skadad löpare vid "
+  - "Är alla löpare i mål?"
+  - "Kontroll på plats? Nr "
+
+dokument:
+  - id: tlrapport
+    namn: Tävlingsledarrapport (utkast)
+    mottagare:
+      - { villkor: { parameter: level, är: nationell }, text: Förbundet och distriktet }
+      - { text: Distriktet }
+    mall: |
+      # Tävlingsledarrapport: {{ev.name}}
+
+      Arrangör: {{ev.org}}. Datum: {{ev.date}}. Plats: {{ev.place}}.
+      Antal startande (uppskattning): {{ev.params.starters}}.
+
+      Utkast byggt från appen. Använd SOFT:s mall för den rapport som skickas in.
+
+      ## Händelser
+
+      {{#log.Tävlingsledarrapport}}
+      - {{kindName}}: {{text}}
+      {{/log.Tävlingsledarrapport}}
+      {{^log.Tävlingsledarrapport}}
+      Inga noterade händelser.
+      {{/log.Tävlingsledarrapport}}
+
+      ## Olyckor och tillbud
+
+      {{#log.Olycks- och tillbudsrapport}}
+      - {{kindName}}: {{text}}
+      {{/log.Olycks- och tillbudsrapport}}
+      {{^log.Olycks- och tillbudsrapport}}
+      Inga noterade olyckor eller tillbud.
+      {{/log.Olycks- och tillbudsrapport}}
+
+      ## Lärdomar
+
+      {{#aar.n}}Snittbetyg från funktionärerna: {{aar.avg}} av 5 ({{aar.n}} svar).{{/aar.n}}
+      {{^aar.n}}Inga AAR-svar ännu.{{/aar.n}}
+  - id: markagare
+    namn: Rapport och tack till markägare
+    mottagare: Markägare och jakträttshavare
+    mall: |
+      # Tack för att vi fick vara på er mark
+
+      {{ev.org}} genomförde {{ev.name}} den {{ev.date}} med cirka {{ev.params.starters}} startande.
+
+      ## Noteringar om marken
+
+      {{#log.Markägarrapport}}
+      - {{text}}
+      {{/log.Markägarrapport}}
+      {{^log.Markägarrapport}}
+      Inga markskador har noterats.
+      {{/log.Markägarrapport}}

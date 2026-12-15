@@ -1,6 +1,6 @@
 // Register över paket. Lägg till ditt paket här (se CONTRIBUTING.md).
-import orientering from "./orientering/index.js";
-import allman from "./allman/index.js";
+import orientering from "./orientering/pack.js";
+import allman from "./allman/pack.js";
 
 export const PACKS = [orientering, allman];
 

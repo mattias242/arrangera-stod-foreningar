@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { validatePack, suggestedRoles, allTasks } from "../core/core.js";
-import pack from "../packs/allman/index.js";
+import pack from "../packs/allman/pack.js";
 
 const ev = (params = {}) => ({ name: "Höstmarknad", pack: "allman", kind: "marknad", date: "2027-09-04", skipRoles: [],
   params: { visitors: 200, public: true, indoor: false, ...params } });

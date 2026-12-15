@@ -1,5 +1,5 @@
-node_modules/
-.wrangler/
 *.sqlite
 .dev.sqlite*
 .dev.vars
+.wrangler/
+node_modules/

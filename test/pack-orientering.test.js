@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { validatePack, suggestedRoles, allTasks, rolesForKind } from "../core/core.js";
-import pack from "../packs/orientering/index.js";
+import pack from "../packs/orientering/pack.js";
 
 const ev = (over = {}) => ({
   name: "Test", pack: "orientering", kind: "medel", date: "2027-05-03", skipRoles: [],
@@ -31,7 +31,7 @@ test("Växlingsansvarig finns bara vid stafett", () => {
 test("Varje uppgift har en källa och märks som antagande", () => {
   for (const [role, list] of Object.entries(pack.tasks)) {
     list.forEach((t, i) => {
-      assert.ok(t.src || pack.defaultSrc, `${role}-${i} saknar källa`);
+      assert.ok(t.src, `${role}-${i} saknar källa`);
       assert.ok(t.req || t.assumption, `${role}-${i} är varken regelkrav eller antagande`);
     });
   }

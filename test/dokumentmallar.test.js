@@ -33,3 +33,10 @@ test("Mottagare väljs med villkor", () => {
   assert.equal(build({ template: "x", to }, { ev: event({ params: { level: "nationell" } }) }).to, "Förbundet");
   assert.equal(build({ template: "x", to }).to, "Distriktet");
 });
+
+test("Rader med bara sektionstaggar lämnar inga tomrader", () => {
+  const tpl = "Före\n{{#items}}\n- {{.}}\n{{/items}}\n{{^items}}\nInga\n{{/items}}\nEfter\n";
+  assert.equal(renderTemplate(tpl, { items: ["a", "b"] }), "Före\n- a\n- b\nEfter\n");
+  assert.equal(renderTemplate(tpl, { items: [] }), "Före\nInga\nEfter\n");
+  assert.equal(renderTemplate("{{#n}}x{{/n}}{{^n}}noll{{/n}}", { n: 0 }), "noll");
+});
