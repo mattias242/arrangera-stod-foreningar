@@ -1,0 +1,15 @@
+# Källregister: Svenska Skidskytteförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: skidskytte
+namn: Svenska Skidskytteförbundet
+webbplats: https://www.skidskytte.se/
+rf-idrott: Skidskytte
+
+dokument:
+  - id: nationella-tavlingsregler
+    titel: Nationella tävlingsregler
+    slag: regler
+    versioner:
+      - { version: "2023-2024", från: 2023-05-16, url: "https://www.skidskytte.se/download/18.2727069018813bdc24160a4c/1684220510461/Nationella%20t%C3%A4vlingsregler%202023-2024%20final.pdf", not: Senaste utgåvan som hittades; nyare säsong kan finnas. }

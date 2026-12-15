@@ -1,0 +1,16 @@
+# Källregister: Svenska Bordtennisförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: bordtennis
+namn: Svenska Bordtennisförbundet
+kortnamn: SBTF
+webbplats: https://sbtf.se/
+rf-idrott: Bordtennis
+
+dokument:
+  - id: tavlingsregler
+    titel: Tävlingsregler
+    slag: regler
+    versioner:
+      - { version: "2024-06", från: 2024-06-01, url: "https://sbtf.se/wp-content/uploads/2024/06/SBTF-Tavlingsregler.pdf", not: Förbundsstyrelsen beslutade om svenska tävlingsregler i maj 2026 (FBS 2026-2); kontrollera om en ny utgåva finns. }

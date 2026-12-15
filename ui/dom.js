@@ -70,3 +70,19 @@ export function download(name, text, type = "text/markdown") {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+const SVG = "http://www.w3.org/2000/svg";
+
+/** SVG-element (h() skapar bara HTML). Attributen sätts som text. */
+export function s(tag, attrs, ...children) {
+  const el = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, String(v));
+  append(el, children);
+  return el;
+}
+
+/** Linjeikon 24×24 av en eller flera path-strängar. */
+export function icon(...paths) {
+  return s("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" },
+    paths.map(d => s("path", { d })));
+}

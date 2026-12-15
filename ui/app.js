@@ -8,10 +8,23 @@ import { createStore, localStorageBackend, keyFromUrl, newRoomKey, inviteLink } 
 import { httpTransport, supabaseTransport, supabaseRestClient } from "../store/transports.js";
 import config from "./config.js";
 import { PACKS, getPack } from "../packs/index.js";
-import { h, clear, todayIso, timeStr, copyText, download } from "./dom.js";
+import { h, s as svg, icon, clear, todayIso, timeStr, copyText, download } from "./dom.js";
+import { resolveTheme, themeVars, mergeComponents } from "../core/theme.js";
+import * as shellParts from "./components.js";
 
 const LS = window.localStorage;
 const app = document.getElementById("app");
+
+// ---------- Tema och utbytbara delar (ui/config.js) ----------
+
+const { theme, errors: themeErrors } = resolveTheme(config.theme);
+if (themeErrors.length) console.warn("Fel i temat i ui/config.js, standardvärden används:\n" + themeErrors.join("\n"));
+const darkMode = typeof CSS !== "undefined" && CSS.supports("color", "light-dark(#000, #fff)");
+for (const [k, v] of Object.entries(themeVars(theme, { darkMode }))) document.documentElement.style.setProperty(k, v);
+document.documentElement.style.colorScheme = darkMode ? "light dark" : "light";
+document.title = theme.name === "Arrangera" ? document.title : `${theme.name} – arrangemang`;
+const parts = mergeComponents({ ...shellParts }, config.components);
+const P = extra => ({ h, s: svg, icon, theme, parts, ...extra });
 
 // ---------- Klubbrum och identitet ----------
 
@@ -58,8 +71,10 @@ let syncTimer = null;
 async function sync() {
   if (!roomKey) return;
   const r = await store.sync();
+  const statusChanged = syncState.ok !== r.ok;
   syncState = { ok: r.ok, at: Date.now() };
-  scheduleRender();
+  const onHome = route().length === 0;
+  if ((r.changed && r.changed.length) || statusChanged || onHome) scheduleRender();
 }
 function syncSoon() {
   clearTimeout(syncTimer);
@@ -81,21 +96,27 @@ function remove(path) {
 
 let renderQueued = false;
 let pendingRender = false;
+// Ett formulär som funktionären har börjat fylla i får aldrig ritas om av synk i bakgrunden.
+let dirty = false;
+app.addEventListener("input", e => { if (e.target.closest("form")) dirty = true; });
+app.addEventListener("submit", () => setTimeout(() => { dirty = false; scheduleRender(); }), true);
+
+function typing() {
+  const a = document.activeElement;
+  return a && app.contains(a) && ["INPUT", "TEXTAREA", "SELECT"].includes(a.tagName) && a.type !== "checkbox" && a.type !== "radio";
+}
+
 function scheduleRender() {
   if (renderQueued) return;
   renderQueued = true;
   requestAnimationFrame(() => {
     renderQueued = false;
-    // Rita inte om medan någon skriver; vänta tills fältet lämnas.
-    const a = document.activeElement;
-    if (a && app.contains(a) && ["INPUT", "TEXTAREA", "SELECT"].includes(a.tagName) && a.type !== "checkbox" && a.type !== "radio") {
-      pendingRender = true;
-      return;
-    }
+    if (dirty || typing()) { pendingRender = true; return; }
     render();
   });
 }
-app.addEventListener("focusout", () => { if (pendingRender) { pendingRender = false; setTimeout(scheduleRender, 0); } });
+// Rita om det som väntar när ingen längre skriver (aldrig mitt i ett klick).
+setInterval(() => { if (pendingRender) scheduleRender(); }, 2000);
 window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
 
 function route() {
@@ -105,29 +126,38 @@ function route() {
 
 function render() {
   const [a, id, tab] = route();
+  dirty = false;
+  pendingRender = false;
   clear(app);
-  if (a === "ny") return app.append(viewNew());
+  document.body.classList.remove("has-tabs");
+  if (a === "ny") return app.append(...viewNew());
   if (a === "e" && id) {
     const ev = store.get(`events/${id}`);
     const pack = ev && getPack(ev.pack);
-    if (!ev || !pack) return app.append(h("p", {}, "Arrangemanget hittades inte. "), h("a", { href: "#/" }, "Till start"));
-    return app.append(viewEvent(id, { ...ev, id }, pack, tab || "oversikt"));
+    if (!ev || !pack) return app.append(header("Hittades inte", "#/"), main(h("p", {}, "Arrangemanget hittades inte. "), h("a", { href: "#/" }, "Till start")));
+    return app.append(...viewEvent(id, { ...ev, id }, pack, tab || "oversikt"));
   }
-  app.append(viewHome());
+  app.append(...viewHome());
 }
 
-function header(title, back) {
-  return h("header", { class: "top" },
-    back ? h("a", { class: "back", href: back }, "‹ Tillbaka") : null,
-    h("h1", {}, title));
+function header(title, back, extra = {}) {
+  return parts.header(P({ title, back, ...extra }));
+}
+
+function main(...children) {
+  return h("main", { class: "wrap" }, ...children);
+}
+
+function syncStatus() {
+  if (!roomKey) return "Sparas bara på den här enheten";
+  return syncState.ok == null ? "Synkar …" : syncState.ok ? `Synkat ${timeStr(syncState.at)}` : "Ingen kontakt, ändringar skickas när nätet finns";
 }
 
 // ---------- Start ----------
 
 function viewHome() {
   const events = store.list("events").sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  return h("div", {},
-    header("Arrangera"),
+  return [header("Arrangemang", null, { status: syncStatus() }), main(h("div", { class: "stack" },
     h("p", { class: "lead" }, "Checklistor, beredskap och meddelanden för föreningens arrangemang. Före, under och efter."),
     roomCard(),
     h("section", {},
@@ -142,9 +172,8 @@ function viewHome() {
             h("span", { class: "muted" }, `${pack ? pack.name : e.pack} · ${left >= 0 ? `${left} dagar kvar` : "genomfört"}`)));
         }))
         : h("p", { class: "muted" }, "Inga arrangemang ännu."),
-      h("a", { class: "btn primary", href: "#/ny" }, "Nytt arrangemang")),
-    h("footer", { class: "muted" },
-      "Appen är föreningens eget verktyg och inte ett förbunds. Regler och källor anges per uppgift; det som inte är regelkrav är klubbens förslag."));
+      h("a", { class: "btn primary", href: "#/ny" }, "Nytt arrangemang"))),
+    parts.footer(P({})))];
 }
 
 function roomCard() {
@@ -230,7 +259,7 @@ function viewNew() {
     location.hash = `#/e/${id}/roller`;
   });
   fill();
-  return h("div", {}, header("Nytt arrangemang", "#/"), form);
+  return [header("Nytt arrangemang", "#/"), main(form)];
 }
 
 function field(label, input) {
@@ -262,8 +291,20 @@ function eventData(id) {
   return { people, checks, msgs, answers, log, aar };
 }
 
+// Flikar. De fyra första plus "Mer" ryms i mobilens bottenmeny; på datorn visas alla.
+const ICONS = {
+  oversikt: ["M12 3a9 9 0 1 0 9 9", "M12 12l5-5", "M21 3v6h-6"],
+  lista: ["M9 6h11M9 12h11M9 18h11", "M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"],
+  meddelanden: ["M4 5h16v11H9l-5 4z"],
+  roller: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M4 21c0-4 3.6-6 8-6s8 2 8 6"],
+  logg: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 7v5l3 2"],
+  dokument: ["M6 3h9l4 4v14H6z", "M14 3v5h5M9 13h7M9 17h7"],
+  aar: ["M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"],
+  folk: ["M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z", "M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5", "M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.8c2.4.6 4 2.3 4 5.2"],
+  mer: ["M5 12h.01M12 12h.01M19 12h.01"],
+};
 const TABS = [
-  ["oversikt", "Översikt"], ["lista", "Checklista"], ["meddelanden", "Meddelanden"], ["roller", "Roller"],
+  ["oversikt", "Översikt", true], ["lista", "Checklista", true], ["meddelanden", "Meddelanden", true], ["roller", "Roller", true],
   ["logg", "Logg"], ["dokument", "Dokument"], ["aar", "Efteråt (AAR)"], ["folk", "Funktionärer"],
 ];
 
@@ -274,35 +315,51 @@ function viewEvent(id, ev, pack, tab) {
   const unread = unreadCount(data.msgs, m, lastRead);
   const left = daysLeft(ev.date, todayIso());
   const roleName = rid => (pack.roles.find(r => r.id === rid) || {}).name || rid;
-  const ctx = { id, ev, pack, data, me: m, roleName };
+  const ctx = { id, ev, pack, data, me: m, roleName, left };
 
   const views = {
     oversikt: viewOverview, lista: viewChecklist, meddelanden: viewMessages, roller: viewRoles,
-    logg: viewLog, dokument: viewDocuments, aar: viewAar, folk: viewPeople,
+    logg: viewLog, dokument: viewDocuments, aar: viewAar, folk: viewPeople, mer: viewMore,
   };
-  return h("div", {},
-    header(ev.name, "#/"),
-    h("p", { class: "muted" }, `${ev.date} · ${ev.place || ""} · ${ev.org || ""} · `,
-      left > 0 ? `${left} dagar kvar till ${word(pack, "eventDay")}` : left === 0 ? `Idag är ${word(pack, "eventDay")}` : "Genomfört"),
-    !m.name ? h("p", { class: "notice" }, "Börja med att skriva ditt namn och välja dina roller under ", h("a", { href: `#/e/${id}/roller` }, "Roller"), ".") : null,
-    h("nav", { class: "tabs" }, TABS.map(([t, label]) =>
-      h("a", { href: `#/e/${id}/${t}`, class: t === tab ? "active" : null },
-        label, t === "meddelanden" && unread ? h("span", { class: "badge" }, String(unread)) : null))),
-    (views[tab] || viewOverview)(ctx));
+  if (!views[tab]) tab = "oversikt";
+  const secondary = !TABS.some(([t, , primary]) => primary && t === tab) && tab !== "mer";
+  const when = left > 0 ? `${left} dagar kvar till ${word(pack, "eventDay")}` : left === 0 ? `Idag är ${word(pack, "eventDay")}` : "Genomfört";
+  document.body.classList.add("has-tabs");
+  const link = (t, label, cls) => h("a", { href: `#/e/${id}/${t}`, class: cls, "aria-current": t === tab || (t === "mer" && secondary && cls === "more") ? "page" : null },
+    icon(...ICONS[t]), h("span", {}, label), t === "meddelanden" && unread ? h("span", { class: "badge" }, String(unread)) : null);
+  return [
+    header(ev.name, "#/", {
+      meta: [ev.date, ev.place, ev.org, when].filter(Boolean).join(" · "),
+      who: { href: `#/e/${id}/roller`, label: m.name || "Vem är du?" },
+      status: syncStatus(),
+    }),
+    h("nav", { class: "tabs", "aria-label": "Meny för arrangemanget" },
+      TABS.map(([t, label, primary]) => link(t, label, primary ? null : "sec")), link("mer", "Mer", "more")),
+    main(h("div", { class: "stack" },
+      !m.name ? h("p", { class: "notice" }, "Börja med att skriva ditt namn och välja dina roller under ", h("a", { href: `#/e/${id}/roller` }, "Roller"), ".") : null,
+      views[tab](ctx))),
+  ];
+}
+
+function viewMore({ id }) {
+  return h("section", {}, h("h2", {}, "Mer"),
+    h("ul", { class: "cards" }, TABS.filter(([, , primary]) => !primary).map(([t, label]) =>
+      h("li", {}, h("a", { class: "card", href: `#/e/${id}/${t}` }, h("strong", {}, label))))));
 }
 
 function bar(label, r) {
   return h("div", { class: "bar" },
-    h("div", { class: "row spread" }, h("span", {}, label), h("strong", {}, `${r.pct} %`), h("span", { class: "muted" }, `${r.done}/${r.total}`)),
-    h("progress", { max: 100, value: r.pct }));
+    h("span", {}, label, h("span", { class: "muted" }, ` ${r.done}/${r.total}`)),
+    h("progress", { max: 100, value: r.pct, "aria-label": label }),
+    h("b", {}, `${r.pct} %`));
 }
 
-function viewOverview({ id, ev, pack, data, roleName }) {
+function viewOverview({ id, ev, pack, data, roleName, left }) {
   const r = readiness(pack, ev, data.checks, todayIso());
   const taskLine = t => h("li", {}, h("strong", {}, t.due), " ", roleName(t.role), ": ", t.text);
   return h("div", { class: "stack" },
-    h("section", { class: "box" }, h("h2", {}, "Beredskap"), bar("Totalt", r),
-      PHASES.map(p => bar(p.name, r.byPhase[p.id]))),
+    parts.hero(P({ readiness: r, ev, pack, left, eventDay: word(pack, "eventDay") })),
+    h("div", { class: "phases" }, PHASES.map(p => h("div", { class: "box" }, h("b", {}, `${r.byPhase[p.id].pct} %`), h("span", {}, p.name)))),
     r.overdue.length ? h("section", { class: "box warn" }, h("h2", {}, `Försenat (${r.overdue.length})`), h("ul", {}, r.overdue.map(taskLine))) : null,
     h("section", { class: "box" }, h("h2", {}, "Närmaste 14 dagarna"),
       r.upcoming.length ? h("ul", {}, r.upcoming.map(taskLine)) : h("p", { class: "muted" }, "Inget förfaller.")),
@@ -410,7 +467,7 @@ function viewMessages({ id, ev, pack, data, me: m, roleName }) {
   } },
   h("h2", {}, "Nytt meddelande"),
   field("Till", h("select", { name: "to" }, h("option", { value: "all" }, "Alla"), active.map(r => h("option", { value: r.id }, r.name)))),
-  h("div", { class: "row wrap" }, (pack.quick || []).map(q => h("button", { type: "button", class: "btn small", onclick: () => { text.value = q; text.focus(); } }, q.trim()))),
+  h("div", { class: "row wrap-items" }, (pack.quick || []).map(q => h("button", { type: "button", class: "btn small", onclick: () => { text.value = q; text.focus(); } }, q.trim()))),
   field("Meddelande", text),
   h("label", { class: "check" }, h("input", { type: "checkbox", name: "urgent" }), h("span", {}, "Brådskande")),
   h("label", { class: "check" }, h("input", { type: "checkbox", name: "ask" }), h("span", {}, "Ja/Nej-fråga")),
@@ -421,7 +478,7 @@ function viewMessages({ id, ev, pack, data, me: m, roleName }) {
     if (t && t.done && !t.frozen) save(`events/${id}/msgs/${msg.id}`, { ...strip(msg), closed: freezeResult(t, Date.now()) });
     const forMe = isForMe(msg, m);
     const mine = data.answers.find(a => a.msg === msg.id && a.key === ME);
-    return h("li", { class: `msg ${msg.urgent ? "urgent" : ""}` },
+    return h("li", { class: `msg${msg.urgent ? " urgent" : ""}${msg.fromKey === ME ? " mine" : ""}` },
       h("div", { class: "muted" }, `${msg.fromName || "Okänd"}${msg.fromRole ? ` (${roleName(msg.fromRole)})` : ""} → ${msg.to === "all" ? "Alla" : roleName(msg.to)} · ${timeStr(msg.at)}`),
       msg.urgent ? h("strong", { class: "tag req" }, "Brådskande") : null,
       h("p", { class: "msg-text" }, msg.text),
@@ -470,7 +527,7 @@ function viewDocuments({ id, ev, pack, data }) {
     const d = buildDocument(pack, docId, { ev, checks: data.checks, log: data.log, aar: data.aar, people: data.people, msgs: data.msgs });
     clear(out).append(
       h("h2", {}, d.name), h("p", { class: "muted" }, `Mottagare: ${d.to}`),
-      h("div", { class: "row wrap" },
+      h("div", { class: "row wrap-items" },
         h("button", { class: "btn", onclick: async e => { e.target.textContent = (await copyText(d.markdown)) ? "Kopierat" : "Kunde inte kopiera"; } }, "Kopiera"),
         h("button", { class: "btn", onclick: () => download(`${d.id}-${ev.date}.md`, d.markdown) }, "Ladda ner (.md)"),
         h("button", { class: "btn", onclick: () => window.print() }, "Skriv ut")),

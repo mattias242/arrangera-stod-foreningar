@@ -1,0 +1,15 @@
+# Källregister: Svenska Tennisförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: tennis
+namn: Svenska Tennisförbundet
+webbplats: https://www.tennis.se/
+rf-idrott: Tennis
+
+dokument:
+  - id: tavlingshandbok
+    titel: Tävlingshandbok
+    slag: handbok
+    versioner:
+      - { version: "2019-04", från: 2019-04-01, url: "https://www.tennis.se/wp-content/uploads/2019/04/Ta%CC%88vlingshandbok.pdf", not: Senaste utgåvan som hittades; nyare kan finnas. }

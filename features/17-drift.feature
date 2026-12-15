@@ -17,3 +17,12 @@ Egenskap: Drift var som helst
     När ett dokument sparas, synkas och tas bort
     Så svarar den som klubbrum-API:t
     Och nekar ogiltiga nycklar och sökvägar
+
+  Scenario: Appen kan byggas in i Cloudflare-workern
+    När appens filer byggs in i workern
+    Så serverar workern appen och paketen utan att hämta något utifrån
+    Och serverfiler, tester och YAML följer inte med
+
+  Scenario: Temats typsnitt och logga följer med i alla driftsätt
+    När typsnitt och logga hämtas från Node-servern, PHP-varianten och den inbyggda workern
+    Så kommer de fram byte för byte med rätt filtyp

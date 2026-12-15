@@ -12,9 +12,10 @@ if ($path === '/ui/') { header('Content-Type: text/html; charset=utf-8'); readfi
 if (preg_match('#^/(ui|core|store|packs)/[A-Za-z0-9_\-/.]+$#', $path) && !str_contains($path, '..')) {
     $file = realpath(__DIR__ . '/../..' . $path);
     if ($file && is_file($file)) {
-        $types = ['js' => 'text/javascript', 'css' => 'text/css', 'html' => 'text/html', 'json' => 'application/json', 'svg' => 'image/svg+xml'];
+        $types = ['js' => 'text/javascript; charset=utf-8', 'css' => 'text/css; charset=utf-8', 'html' => 'text/html; charset=utf-8',
+            'json' => 'application/json', 'svg' => 'image/svg+xml', 'woff2' => 'font/woff2', 'png' => 'image/png', 'webp' => 'image/webp'];
         $ext = pathinfo($file, PATHINFO_EXTENSION);
-        if (isset($types[$ext])) { header("Content-Type: {$types[$ext]}; charset=utf-8"); readfile($file); return true; }
+        if (isset($types[$ext])) { header("Content-Type: {$types[$ext]}"); readfile($file); return true; }
     }
 }
 http_response_code(404);

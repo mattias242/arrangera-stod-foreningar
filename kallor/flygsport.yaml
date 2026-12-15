@@ -1,0 +1,15 @@
+# Källregister: Svenska Flygsportförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: flygsport
+namn: Svenska Flygsportförbundet
+kortnamn: FSF
+rf-idrott: Flygsport
+
+dokument:
+  - id: generella-tavlingsregler
+    titel: Generella tävlingsregler
+    slag: regler
+    versioner:
+      - { version: "2025-01-01", från: 2025-01-01, url: "https://ballong.org/drupal/system/files/generella_tavlingsregler_for_fsf_giltiga_fran_2025-01-01.pdf", not: Publicerad hos Svenska Ballongfederationen. }

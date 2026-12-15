@@ -1,0 +1,16 @@
+# Källregister: Svenska Innebandyförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: innebandy
+namn: Svenska Innebandyförbundet
+kortnamn: SIBF
+webbplats: https://innebandy.se/
+rf-idrott: Innebandy
+
+dokument:
+  - id: seriekrav-ungdom
+    titel: Seriekrav ungdom och juniorer
+    slag: regler
+    versioner:
+      - { version: "2026-2027", från: 2026-07-01, url: "https://innebandy.se/media/51qom2rk/seriekrav-ungdom-och-juniorer-sasongen-2026-2027.pdf" }

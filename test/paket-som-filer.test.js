@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { packFromYaml, packToModule } from "../scripts/packlib.js";
+import { loadRegisters } from "../scripts/kallorlib.js";
 
 const YAML = `
 id: mini
@@ -55,7 +56,7 @@ test("Genererade paketfiler är i takt med YAML-filerna", () => {
   for (const d of dirs) {
     const yamlUrl = new URL(`../packs/${d.name}/pack.yaml`, import.meta.url);
     if (!existsSync(yamlUrl)) continue;
-    const { pack, errors } = packFromYaml(readFileSync(yamlUrl, "utf8"));
+    const { pack, errors } = packFromYaml(readFileSync(yamlUrl, "utf8"), { registers: loadRegisters() });
     assert.deepEqual(errors, [], d.name);
     const js = readFileSync(new URL(`../packs/${d.name}/pack.js`, import.meta.url), "utf8");
     assert.equal(js, packToModule(pack, `packs/${d.name}/pack.yaml`), `Kör npm run packs (${d.name})`);

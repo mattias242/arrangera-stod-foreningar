@@ -1,0 +1,15 @@
+# Källregister: Svenska Tyngdlyftningsförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: tyngdlyftning
+namn: Svenska Tyngdlyftningsförbundet
+webbplats: https://www.tyngdlyftning.com/
+rf-idrott: Tyngdlyftning
+
+dokument:
+  - id: tavlingsbestammelser
+    titel: Tävlingsbestämmelser
+    slag: regler
+    versioner:
+      - { version: "2026", från: 2026-01-01, url: "https://www.tyngdlyftning.com/download/18.14437dea19afcbb841322303/1766120316516/STF%20T%C3%A4vlingsbest%C3%A4mmelser%202026.pdf" }

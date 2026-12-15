@@ -2,6 +2,7 @@
 // Används av `npm run packs` (skriver packs/<id>/pack.js) och av testerna.
 import { parse } from "yaml";
 import { validatePack } from "../core/core.js";
+import { resolveSource } from "../core/sources.js";
 
 const PHASE = { "före": "f", "under": "u", "efter": "e", f: "f", u: "u", e: "e" };
 const PTYPE = { "tal": "number", "val": "select", "ja/nej": "bool", "text": "text" };
@@ -26,23 +27,36 @@ function rule(r, where, errs) {
   return out;
 }
 
-function source(s, sources, where, errs) {
+const REF = /^[a-z0-9-]+\/[a-z0-9-]+$/;
+
+// En källa är en adress, ett kortnamn under `källor:` eller en hänvisning <förbund>/<dokument> till källregistret.
+// Ett kortnamn kan i sin tur peka på en hänvisning: `anv: soft/anvisningar-ol`.
+function source(s, sources, where, errs, opt) {
   if (s == null) return {};
   if (typeof s === "string" && /^https?:\/\//.test(s)) return { src: s, srcName: s };
-  if (sources[s]) return { src: sources[s].url, srcName: sources[s].namn || sources[s].url };
+  const local = sources[s];
+  const ref = typeof local === "string" ? local : !local && typeof s === "string" && REF.test(s) ? s : null;
+  if (ref) {
+    const r = resolveSource(ref, opt.registers || [], opt.date);
+    if (r.error) { errs.push(`${where}: ${r.error}`); return {}; }
+    return { src: r.url, srcName: r.name, srcRef: ref, srcVersion: r.version };
+  }
+  if (local) return { src: local.url, srcName: local.namn || local.url };
   errs.push(`${where}: okänd källa "${s}"`);
   return {};
 }
 
-/** YAML-text -> { pack, errors }. */
-export function packFromYaml(text) {
+/** YAML-text -> { pack, errors }. `opt.registers` (källregistret) och `opt.date` behövs för hänvisningar <förbund>/<dokument>. */
+export function packFromYaml(text, opt = {}) {
   const errs = [];
   let y;
   try { y = parse(text); } catch (e) { return { pack: null, errors: [`YAML-fel: ${e.message.split("\n")[0]}`] }; }
   if (!y || typeof y !== "object") return { pack: null, errors: ["Paketet är tomt"] };
-  known(y, ["id", "namn", "beskrivning", "ord", "föreningstyper", "föreningar", "parametrar", "typer", "källor",
+  known(y, ["id", "namn", "beskrivning", "ord", "föreningstyper", "föreningar", "parametrar", "typer", "källor", "källdatum",
     "roller", "uppgifter", "händelser", "snabbmeddelanden", "dokument", "aar-frågor"], "paket", errs);
   const sources = y["källor"] || {};
+  // Hänvisningar till källregistret byggs mot den version som gällde på källdatum (så att pack.js blir reproducerbar).
+  opt = { ...opt, date: opt.date || (y["källdatum"] ? String(y["källdatum"]).slice(0, 10) : undefined) };
   const ord = y.ord || {};
 
   const pack = {
@@ -62,7 +76,7 @@ export function packFromYaml(text) {
       if (p.standard !== undefined) out.default = p.standard;
       return out;
     }),
-    kinds: (y.typer || []).map((k, i) => ({ id: k.id, name: k.namn, ...source(k["källa"], sources, `typer[${i}]`, errs) })),
+    kinds: (y.typer || []).map((k, i) => ({ id: k.id, name: k.namn, ...source(k["källa"], sources, `typer[${i}]`, errs, opt) })),
     roles: (y.roller || []).map((r, i) => {
       known(r, ["id", "namn", "beskrivning", "typ", "villkor"], `roller[${i}]`, errs);
       const out = { id: r.id, name: r.namn, desc: r.beskrivning || "" };
@@ -90,7 +104,7 @@ export function packFromYaml(text) {
       known(t, ["fas", "dagar", "text", "regelkrav", "källa", "villkor", "typ", "utgången"], where, errs);
       const ph = PHASE[t.fas];
       if (!ph) errs.push(`${where}: fas måste vara före, under eller efter`);
-      const out = { ph, days: t.dagar, text: t.text, ...source(t["källa"], sources, where, errs) };
+      const out = { ph, days: t.dagar, text: t.text, ...source(t["källa"], sources, where, errs, opt) };
       if (t.regelkrav) out.req = true; else out.assumption = true;
       if (t.typ) out.kind = t.typ;
       const w = rule(t.villkor, where, errs);

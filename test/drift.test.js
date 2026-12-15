@@ -21,7 +21,7 @@ test("Node-servern serverar appen och klubbrum-API:t", async () => {
   await withNode(async base => {
     const home = await fetch(base + "/");
     assert.equal(home.status, 200);
-    assert.match(await home.text(), /<main id="app">/);
+    assert.match(await home.text(), /<div id="app">/);
     const call = api(base);
     assert.equal((await call("PUT", "/api/doc", { path: "events/e1", data: { name: "KM" } })).status, 200);
     assert.equal((await call("GET", "/api/sync?since=0")).json.docs[0].data.name, "KM");
@@ -59,8 +59,57 @@ test("PHP-varianten följer samma API", { skip: !hasPhp && "php med pdo_sqlite s
     assert.equal((await call("GET", "/api/sync?since=0", null, "kort")).status, 401);
     assert.equal((await call("PUT", "/api/doc", { path: "events/../x", data: {} })).status, 400);
     const home = await fetch(base + "/");
-    assert.match(await home.text(), /<main id="app">/);
+    assert.match(await home.text(), /<div id="app">/);
   } finally {
     php.kill();
+  }
+});
+
+test("Appen kan byggas in i Cloudflare-workern", async () => {
+  const { buildAssets } = await import("../scripts/build-cloudflare.js");
+  const { embeddedFetch } = await import("../worker/cloudflare.js");
+  const { handle } = await import("../worker/worker.js");
+  const { createD1 } = await import("../worker/d1-node.js");
+  const assets = buildAssets();
+  assert.ok(assets["/ui/index.html"] && assets["/core/core.js"] && assets["/packs/orientering/pack.js"]);
+  assert.ok(!Object.keys(assets).some(p => /\.(yaml|md|sql)$|^\/(server|test|worker)\//.test(p)));
+  const env = { DB: createD1(), ASSETS_BASE: "local:" };
+  const res = await handle(new Request("https://x.test/packs/orientering/pack.js"), env, { fetch: embeddedFetch(assets) });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /javascript/);
+  assert.match(await res.text(), /orientering/);
+});
+
+test("Temats typsnitt och logga följer med i alla driftsätt", async () => {
+  const { readFileSync } = await import("node:fs");
+  const files = { "/ui/fonts/inter-latin-wght-normal.woff2": "font/woff2", "/ui/fonts/archivo-latin-800-normal.woff2": "font/woff2", "/ui/logo.svg": "image/svg+xml" };
+  const check = async (get, label) => {
+    for (const [path, type] of Object.entries(files)) {
+      const res = await get(path);
+      assert.equal(res.status, 200, `${label} ${path}`);
+      assert.equal(res.headers.get("content-type").split(";")[0], type, `${label} ${path}`);
+      assert.deepEqual(Buffer.from(await res.arrayBuffer()), readFileSync(new URL(`..${path}`, import.meta.url)), `${label} ${path}`);
+    }
+  };
+  await withNode(base => check(p => fetch(base + p), "Node"));
+
+  const { buildAssets } = await import("../scripts/build-cloudflare.js");
+  const { embeddedFetch } = await import("../worker/cloudflare.js");
+  const { handle } = await import("../worker/worker.js");
+  const assets = JSON.parse(JSON.stringify(buildAssets()));
+  await check(p => handle(new Request(`https://x.test${p}`), { ASSETS_BASE: "local:" }, { fetch: embeddedFetch(assets) }), "Worker");
+
+  if (hasPhp) {
+    const port = 19000 + Math.floor(Math.random() * 1000);
+    const router = new URL("../server/php/router.php", import.meta.url).pathname;
+    const root = new URL("..", import.meta.url).pathname;
+    const php = spawn("php", ["-S", `127.0.0.1:${port}`, "-t", root, router], { stdio: "ignore" });
+    try {
+      const base = `http://127.0.0.1:${port}`;
+      for (let i = 0; i < 50; i++) { try { await fetch(base + "/ui/logo.svg"); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
+      await check(p => fetch(base + p), "PHP");
+    } finally {
+      php.kill();
+    }
   }
 });

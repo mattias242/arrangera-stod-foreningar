@@ -1,0 +1,15 @@
+# Källregister: Svenska Rugbyförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: rugby
+namn: Svenska Rugbyförbundet
+webbplats: https://rugby.se/
+rf-idrott: Rugby
+
+dokument:
+  - id: tavlingsbestammelser
+    titel: Tävlingsbestämmelser
+    slag: regler
+    versioner:
+      - { version: "2026", från: 2026-04-01, url: "https://rugby.se/wp-content/uploads/2026/04/SRF-TB-2026.pdf" }

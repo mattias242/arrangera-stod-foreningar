@@ -1,0 +1,16 @@
+# Källregister: Svenska Motorcykel- och Snöskoterförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: svemo
+namn: Svenska Motorcykel- och Snöskoterförbundet
+kortnamn: Svemo
+webbplats: https://www.svemo.se/
+rf-idrott: Motorcykel och Snöskoter
+
+dokument:
+  - id: sm-manual-supermoto
+    titel: SM-manual supermoto
+    slag: handbok
+    versioner:
+      - { version: "2024", från: 2024-03-01, url: "https://cms.svemo.se/wp-content/uploads/2024/03/SM-Manual_Supermoto2024.pdf" }

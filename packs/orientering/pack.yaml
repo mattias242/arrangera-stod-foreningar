@@ -65,16 +65,21 @@ parametrar:
       - { id: ola, namn: OLA }
       - { id: annat, namn: Annat eller inte bestämt }
 
+# Källor hänvisar till källregistret (kallor/soft.yaml), så att uppgifterna alltid pekar på gällande utgåva.
+# Byggt mot de versioner som gällde på källdatum. Kör `npm run kallor:oversyn` för att se vad som har ändrats sedan dess.
+källdatum: 2026-12-15
 källor:
-  anv: { url: "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf", namn: "SOFT: Anvisningar OL-tävlingar 2025" }
-  tl: { url: "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx", namn: "SOFT: Checklista för tävlingsledare/tävlingskontrollant" }
-  bl: { url: "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf", namn: "SOFT: Banläggar-PM" }
-  bk: { url: "https://www.orientering.se/media/x0basjjq/bankontrollant-pm.pdf", namn: "SOFT: Bankontrollant-PM" }
-  plan: { url: "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf", namn: "SOFT: TL-utbildning, planering av tävlingen" }
-  rapport: { url: "https://www.orientering.se/media/kvykqgdi/tävlingsledarrapport.docx", namn: "SOFT: Tävlingsledarrapport (mall)" }
+  regler: soft/regelverket-ol
+  anv: soft/anvisningar-ol
+  pm: soft/pm-arrangorer
+  tl: soft/checklista-tl
+  bl: soft/banlaggar-pm
+  bk: soft/bankontrollant-pm
+  plan: soft/tl-planering
+  rapport: soft/tavlingsledarrapport
+  eventor: soft/eventor-api
   meos: { url: "https://www.melin.nu/meos/", namn: "MeOS" }
   eventorguide: { url: "https://eventor.orientering.se/Documents/Guide_Eventor_-_Lagga_till_och_administrera_en_tavling.pdf", namn: "Eventor: lägga till och administrera en tävling" }
-  eventor: { url: "https://eventor.orientering.se/Documents/Guide_Eventor_-_Get_data_via_API.pdf", namn: "Eventor: hämta data via API" }
 
 typer:
   - { id: sprint, namn: Sprint, källa: anv }

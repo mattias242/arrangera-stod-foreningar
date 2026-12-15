@@ -1,0 +1,15 @@
+# Källregister: Svenska Skyttesportförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: skyttesport
+namn: Svenska Skyttesportförbundet
+webbplats: https://www.skyttesport.se/
+rf-idrott: Skyttesport
+
+dokument:
+  - id: allmanna-bestammelser
+    titel: Allmänna bestämmelser
+    slag: regler
+    versioner:
+      - { version: "2024-12-17", från: 2024-12-17, url: "https://skyttesport.se/media/oxmlspwd/allmaenna-bestaemmelser-2024-12-17.pdf" }

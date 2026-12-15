@@ -40,9 +40,11 @@ Gäller alla som bidrar till repot, människor som AI-agenter. `CLAUDE.md` pekar
 
 - **Ingen byggkedja i klienten.** Ren HTML/CSS/JS som ES-moduler, inga ramverk, inga beroenden i webbläsaren.
 - **`core/` har ingen DOM.** All logik som går att testa ligger där. `ui/` gör bara rendering och händelser.
-- **`store/`** är datalagret med utbytbar bakända (minne, localStorage, klubbrum-API).
-- **`worker/`** är klubbrum-API:t (Cloudflare Worker + D1). Testas mot `node:sqlite`.
-- **`packs/`** innehåller ett paket per förening/idrott. Paket är data plus små funktioner, aldrig egen UI.
+- **`store/`** är datalagret med utbytbar lagring lokalt och utbytbar transport (eget klubbrum-API eller Supabase).
+- **Leverantörsneutral drift.** Klubbrum-API:t finns i `worker/` (Cloudflare, även körd av `server/node.js` och Docker), `server/php/` (webbhotell) och `supabase/klubbrum.sql`. Alla följer samma API, beskrivet i `docs/openapi.yaml`; ändras API:t ska specifikationen, alla varianter och deras tester ändras i samma commit.
+- **Tema:** färger, typsnitt, namn och logga är variabler (`core/theme.js`, sätts i `ui/config.js`). `ui/style.css` använder bara variablerna, aldrig fasta färger utom vitt på röd/grön. Nya utbytbara delar läggs till i `COMPONENTS` och `ui/components.js` med test. Se `docs/TEMA.md`.
+- **`packs/`** innehåller ett paket per förening/idrott som YAML (data, inte kod), aldrig egen UI.
+- **`types/`** ska hållas i takt med de exporterade funktionerna i `core/` och `store/`, eftersom Lovable- och React-appar använder dem.
 - **Säkerhet:** all data är text. Använd `textContent`/`esc()`, aldrig rå `innerHTML` med data.
 
 ## Regler för paket
@@ -52,6 +54,7 @@ Gäller alla som bidrar till repot, människor som AI-agenter. `CLAUDE.md` pekar
 - **Villkor som data** (`villkor: { parameter: level, inte: nar }`, `minst`, `typ`, `alla`, `någon`, `ingen`), inte kod eller enbokstavsflaggor. Kod (en funktion) tillåts bara för specialfall som inte går att uttrycka som data.
 - **Rapporter som Markdown-mallar** (`mall:` med `{{ev.name}}`, `{{#log.Rapportnamn}}…{{/log.Rapportnamn}}`).
 - **Källa per uppgift** (`källa:`). Det som inte är `regelkrav: true` visas som klubbens förslag.
+- **Förbundens dokument via källregistret.** Alla RF:s förbund finns i `kallor/`; de som saknar dokument har `status: ej inventerat`. Hänvisa med `<förbund>/<dokument>` till `kallor/<förbund>.yaml` i stället för fasta adresser, och sätt `källdatum`. Registret innehåller bara hänvisningar och versioner, aldrig dokumentens text. Ta aldrig bort en version; lägg en ny sist med `från:`. Kör `npm run kallor` efter ändringar. Se `docs/KALLREGISTER.md`.
 - **Ingen förbundsbranding.** Appen utger sig aldrig för att vara förbundets.
 - **Respektera förbundens data.** Inga anrop till interna tjänster eller skrapning utan skriftligt medgivande.
 
@@ -64,8 +67,14 @@ Låg digital vana och hög medelålder: stora tryckytor (minst 44 px), 16 px i f
 ```sh
 npm install     # en gång: utvecklingsberoenden (YAML-tolken för paketen)
 npm test        # alla tester + kontroll att varje scenario har ett test
-npm run packs   # översätt packs/*/pack.yaml till pack.js
+npm run packs   # översätt packs/*/pack.yaml till pack.js (kör även npm run kallor)
+npm run kallor  # kontrollera kallor/*.yaml och skriv kallor/index.json
+npm run kallor:oversyn  # paketuppgifter byggda mot en äldre utgåva
 npm run dev     # lokal server med klubbrum-API på http://localhost:8787
+
+npm run lovable # startpaketet för Lovable -> dist/arrangera-lovable-start.zip
+
+# Guider: docs/DRIFT.md, docs/LOVABLE.md, docs/BYGG-SJALV.md, docs/TEMA.md, docs/KALLREGISTER.md
 ```
 
 ## Licens och bidrag

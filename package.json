@@ -3,18 +3,80 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Generiskt skal för föreningar som arrangerar tävlingar, prov och evenemang med många funktionärsroller.",
+  "description": "Generiskt skal för föreningar som arrangerar tävlingar och evenemang: checklistor per roll, beredskap, meddelanden, rapporter och AAR. Idrotter läggs till som paket i YAML.",
   "scripts": {
     "test": "node --test --no-warnings test/*.test.js && node scripts/scenarios.js",
     "dev": "node --no-warnings scripts/dev.js",
-    "packs": "node scripts/packs.js",
-    "start": "node --no-warnings server/node.js"
+    "packs": "node scripts/kallor.js && node scripts/packs.js",
+    "start": "node --no-warnings server/node.js",
+    "build:cloudflare": "node scripts/build-cloudflare.js",
+    "lovable": "node scripts/lovable-start.js",
+    "kallor": "node scripts/kallor.js",
+    "kallor:oversyn": "node scripts/kallor-oversyn.js"
   },
   "engines": {
     "node": ">=22.5"
   },
   "license": "MPL-2.0",
-  "devDependencies": {
+  "main": "core/core.js",
+  "types": "types/core.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/core.d.ts",
+      "default": "./core/core.js"
+    },
+    "./store": {
+      "types": "./types/store.d.ts",
+      "default": "./store/store.js"
+    },
+    "./theme": {
+      "types": "./types/theme.d.ts",
+      "default": "./core/theme.js"
+    },
+    "./transports": {
+      "types": "./types/store.d.ts",
+      "default": "./store/transports.js"
+    },
+    "./packs": {
+      "types": "./types/packs.d.ts",
+      "default": "./packs/index.js"
+    },
+    "./packs/*": {
+      "types": "./types/pack.d.ts",
+      "default": "./packs/*/pack.js"
+    },
+    "./yaml": {
+      "types": "./types/yaml.d.ts",
+      "default": "./scripts/packlib.js"
+    },
+    "./supabase/klubbrum.sql": "./supabase/klubbrum.sql",
+    "./ui/style.css": "./ui/style.css",
+    "./sources": {
+      "types": "./types/sources.d.ts",
+      "default": "./core/sources.js"
+    },
+    "./kallor/index.json": "./kallor/index.json"
+  },
+  "files": [
+    "core",
+    "store",
+    "packs",
+    "kallor",
+    "scripts/kallorlib.js",
+    "types",
+    "scripts/packlib.js",
+    "supabase",
+    "ui",
+    "worker",
+    "server",
+    "LICENSE",
+    "README.md"
+  ],
+  "dependencies": {
     "yaml": "^2.9.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mattias242/arrangera-stod-foreningar.git"
   }
 }

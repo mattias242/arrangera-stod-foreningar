@@ -1,0 +1,15 @@
+# Källregister: Svenska Baseboll- och Softbollförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: baseboll-softboll
+namn: Svenska Baseboll- och Softbollförbundet
+webbplats: https://baseboll-softboll.se/
+rf-idrott: Baseboll och Softboll
+
+dokument:
+  - id: tavlingsbestammelser
+    titel: Tävlingsbestämmelser
+    slag: regler
+    versioner:
+      - { version: "2019", från: 2019-01-01, url: "https://Baseboll-softboll.se/download/18.42b8a9cb184849f5a90c66ac/1669103144472/tb2019.pdf", not: Senaste utgåvan som hittades; nyare kan finnas. }

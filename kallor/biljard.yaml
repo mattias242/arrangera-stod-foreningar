@@ -1,0 +1,20 @@
+# Källregister: Svenska Biljardförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: biljard
+namn: Svenska Biljardförbundet
+webbplats: https://www.biljardforbundet.se/
+rf-idrott: Biljard
+
+dokument:
+  - id: tb-carambole
+    titel: Tävlingsbestämmelser Carambole
+    slag: regler
+    versioner:
+      - { version: "2026", från: 2026-01-01, url: "https://www.biljardforbundet.se/download/18.4fc1922119b7dd7c5545458a/1767611547948/T%C3%A4vlingsbest%C3%A4mmelser%20Carambole%202026.pdf" }
+  - id: poolbestammelser
+    titel: Nationella poolbestämmelser
+    slag: regler
+    versioner:
+      - { version: "2023-11-09", från: 2023-11-09, url: "https://www.biljardforbundet.se/download/18.4120c6d418baba197c54b335/1699607267780/Nationella%20poolbest%C3%A4mmelser%202023-11-09.pdf" }

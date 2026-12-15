@@ -1,0 +1,20 @@
+# Källregister: Svenska Padelförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: padel
+namn: Svenska Padelförbundet
+webbplats: https://svenskpadel.se/
+rf-idrott: Padel
+
+dokument:
+  - id: tb-barn-ungdom
+    titel: Tävlingsbestämmelser barn och ungdom
+    slag: regler
+    versioner:
+      - { version: "2026", från: 2026-01-01, url: "https://svenskpadel.se/wp-content/uploads/2025/12/Tavlingsbestammelser-BU-2026.pdf" }
+  - id: tavlingshandbok
+    titel: Tävlingshandbok
+    slag: handbok
+    versioner:
+      - { version: "2024-11", från: 2024-11-01, url: "https://svenskpadel.se/wp-content/uploads/2024/11/Tavlingshandbok202411_3.pdf" }

@@ -132,31 +132,41 @@ export default {
       "id": "sprint",
       "name": "Sprint",
       "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-      "srcName": "SOFT: Anvisningar OL-tävlingar 2025"
+      "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+      "srcRef": "soft/anvisningar-ol",
+      "srcVersion": "2025"
     },
     {
       "id": "medel",
       "name": "Medeldistans",
       "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-      "srcName": "SOFT: Anvisningar OL-tävlingar 2025"
+      "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+      "srcRef": "soft/anvisningar-ol",
+      "srcVersion": "2025"
     },
     {
       "id": "lang",
       "name": "Långdistans",
       "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-      "srcName": "SOFT: Anvisningar OL-tävlingar 2025"
+      "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+      "srcRef": "soft/anvisningar-ol",
+      "srcVersion": "2025"
     },
     {
       "id": "stafett",
       "name": "Stafett",
       "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-      "srcName": "SOFT: Anvisningar OL-tävlingar 2025"
+      "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+      "srcRef": "soft/anvisningar-ol",
+      "srcVersion": "2025"
     },
     {
       "id": "natt",
       "name": "Nattorientering",
       "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-      "srcName": "SOFT: Anvisningar OL-tävlingar 2025"
+      "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+      "srcRef": "soft/anvisningar-ol",
+      "srcVersion": "2025"
     }
   ],
   "roles": [
@@ -281,7 +291,9 @@ export default {
         "days": -365,
         "text": "Ansök om tävlingen hos distriktet och lägg upp den i Eventor",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -290,6 +302,8 @@ export default {
         "text": "Utse funktionärer till alla roller och fördela ansvaret",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -298,6 +312,8 @@ export default {
         "text": "Gör budget och sätt avgifter",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -305,7 +321,9 @@ export default {
         "days": -90,
         "text": "Publicera inbjudan i Eventor",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -313,7 +331,9 @@ export default {
         "days": -30,
         "text": "Håll funktionärsmöte och gå igenom checklistorna",
         "src": "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx",
-        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant",
+        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant (2024-02-28)",
+        "srcRef": "soft/checklista-tl",
+        "srcVersion": "2024-02-28",
         "assumption": true
       },
       {
@@ -321,7 +341,9 @@ export default {
         "days": -7,
         "text": "Publicera PM till de tävlande",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -329,7 +351,9 @@ export default {
         "days": 0,
         "text": "Leda tävlingen och fatta beslut vid störningar",
         "src": "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx",
-        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant",
+        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant (2024-02-28)",
+        "srcRef": "soft/checklista-tl",
+        "srcVersion": "2024-02-28",
         "assumption": true
       },
       {
@@ -337,7 +361,9 @@ export default {
         "days": 0,
         "text": "Hantera protester enligt tävlingsreglerna",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -346,6 +372,8 @@ export default {
         "text": "Skriv tävlingsledarrapport",
         "src": "https://www.orientering.se/media/kvykqgdi/tävlingsledarrapport.docx",
         "srcName": "SOFT: Tävlingsledarrapport (mall)",
+        "srcRef": "soft/tavlingsledarrapport",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -354,6 +382,8 @@ export default {
         "text": "Samla in AAR och skicka tack till funktionärerna",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -362,6 +392,8 @@ export default {
         "text": "Gör ekonomisk slutredovisning",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       }
     ],
@@ -371,7 +403,9 @@ export default {
         "days": -60,
         "text": "Gå igenom tävlingsledarens checklista och ta över delar",
         "src": "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx",
-        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant",
+        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant (2024-02-28)",
+        "srcRef": "soft/checklista-tl",
+        "srcVersion": "2024-02-28",
         "assumption": true
       },
       {
@@ -379,7 +413,9 @@ export default {
         "days": 0,
         "text": "Vara kontaktperson på arenan när tävlingsledaren är upptagen",
         "src": "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx",
-        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant",
+        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant (2024-02-28)",
+        "srcRef": "soft/checklista-tl",
+        "srcVersion": "2024-02-28",
         "assumption": true
       }
     ],
@@ -390,6 +426,8 @@ export default {
         "text": "Rekognosera terrängen och välj tävlingsområde",
         "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
         "srcName": "SOFT: Banläggar-PM",
+        "srcRef": "soft/banlaggar-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -398,6 +436,8 @@ export default {
         "text": "Lägg banskisser och stäm av med bankontrollanten",
         "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
         "srcName": "SOFT: Banläggar-PM",
+        "srcRef": "soft/banlaggar-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -406,6 +446,8 @@ export default {
         "text": "Beställ kartor",
         "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
         "srcName": "SOFT: Banläggar-PM",
+        "srcRef": "soft/banlaggar-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -414,6 +456,8 @@ export default {
         "text": "Kontrollera banor i terrängen",
         "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
         "srcName": "SOFT: Banläggar-PM",
+        "srcRef": "soft/banlaggar-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -422,6 +466,8 @@ export default {
         "text": "Placera ut kontroller",
         "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
         "srcName": "SOFT: Banläggar-PM",
+        "srcRef": "soft/banlaggar-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -430,6 +476,8 @@ export default {
         "text": "Vara tillgänglig vid frågor om kontroller",
         "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
         "srcName": "SOFT: Banläggar-PM",
+        "srcRef": "soft/banlaggar-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -438,6 +486,8 @@ export default {
         "text": "Ta in alla kontroller och sätt tillbaka märkning",
         "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
         "srcName": "SOFT: Banläggar-PM",
+        "srcRef": "soft/banlaggar-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -446,6 +496,8 @@ export default {
         "text": "Tänd och kontrollera reflexer på nattkontroller",
         "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
         "srcName": "SOFT: Banläggar-PM",
+        "srcRef": "soft/banlaggar-pm",
+        "srcVersion": "odaterad",
         "assumption": true,
         "kind": "natt"
       },
@@ -455,6 +507,8 @@ export default {
         "text": "Exportera banorna som IOF XML och lämna dem till tävlingsadministrationen",
         "src": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
         "srcName": "SOFT: Banläggar-PM",
+        "srcRef": "soft/banlaggar-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       }
     ],
@@ -465,6 +519,8 @@ export default {
         "text": "Granska banskisserna",
         "src": "https://www.orientering.se/media/x0basjjq/bankontrollant-pm.pdf",
         "srcName": "SOFT: Bankontrollant-PM",
+        "srcRef": "soft/bankontrollant-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -473,6 +529,8 @@ export default {
         "text": "Kontrollera kontrollpunkterna i terrängen",
         "src": "https://www.orientering.se/media/x0basjjq/bankontrollant-pm.pdf",
         "srcName": "SOFT: Bankontrollant-PM",
+        "srcRef": "soft/bankontrollant-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -481,6 +539,8 @@ export default {
         "text": "Kontrollera utplacerade kontroller",
         "src": "https://www.orientering.se/media/x0basjjq/bankontrollant-pm.pdf",
         "srcName": "SOFT: Bankontrollant-PM",
+        "srcRef": "soft/bankontrollant-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -489,6 +549,8 @@ export default {
         "text": "Lämna bankontrollantens rapport",
         "src": "https://www.orientering.se/media/x0basjjq/bankontrollant-pm.pdf",
         "srcName": "SOFT: Bankontrollant-PM",
+        "srcRef": "soft/bankontrollant-pm",
+        "srcVersion": "odaterad",
         "assumption": true
       }
     ],
@@ -498,7 +560,9 @@ export default {
         "days": -30,
         "text": "Gå igenom tävlingens förberedelser med tävlingsledaren",
         "src": "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx",
-        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant",
+        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant (2024-02-28)",
+        "srcRef": "soft/checklista-tl",
+        "srcVersion": "2024-02-28",
         "assumption": true
       },
       {
@@ -506,7 +570,9 @@ export default {
         "days": 0,
         "text": "Kontrollera genomförandet på tävlingsdagen",
         "src": "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx",
-        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant",
+        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant (2024-02-28)",
+        "srcRef": "soft/checklista-tl",
+        "srcVersion": "2024-02-28",
         "assumption": true
       },
       {
@@ -514,7 +580,9 @@ export default {
         "days": 7,
         "text": "Skriv tävlingskontrollantens rapport",
         "src": "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx",
-        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant",
+        "srcName": "SOFT: Checklista för tävlingsledare/tävlingskontrollant (2024-02-28)",
+        "srcRef": "soft/checklista-tl",
+        "srcVersion": "2024-02-28",
         "assumption": true
       }
     ],
@@ -524,7 +592,9 @@ export default {
         "days": -60,
         "text": "Öppna anmälan i Eventor",
         "src": "https://eventor.orientering.se/Documents/Guide_Eventor_-_Get_data_via_API.pdf",
-        "srcName": "Eventor: hämta data via API",
+        "srcName": "SOFT: Eventor, hämta data via API",
+        "srcRef": "soft/eventor-api",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -532,7 +602,9 @@ export default {
         "days": -5,
         "text": "Stäng ordinarie anmälan och exportera anmälningslista",
         "src": "https://eventor.orientering.se/Documents/Guide_Eventor_-_Get_data_via_API.pdf",
-        "srcName": "Eventor: hämta data via API",
+        "srcName": "SOFT: Eventor, hämta data via API",
+        "srcRef": "soft/eventor-api",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -540,7 +612,9 @@ export default {
         "days": 0,
         "text": "Ta emot efteranmälningar och lämna ut hyrbrickor",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -548,7 +622,9 @@ export default {
         "days": 3,
         "text": "Fakturera klubbar och följ upp saknade hyrbrickor",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       }
     ],
@@ -558,7 +634,9 @@ export default {
         "days": -3,
         "text": "Skriv ut startlistor",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -566,7 +644,9 @@ export default {
         "days": 0,
         "text": "Bygg startfållan och synka startklockan",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -574,7 +654,9 @@ export default {
         "days": 0,
         "text": "Rapportera ej startande till mål och sekretariat",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       }
     ],
@@ -584,7 +666,9 @@ export default {
         "days": -7,
         "text": "Testa stämplingsutrustning och utläsning",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -592,7 +676,9 @@ export default {
         "days": 0,
         "text": "Läs ut brickor och kontrollera felstämplingar",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -600,7 +686,9 @@ export default {
         "days": 0,
         "text": "Kontrollera att alla startade löpare är i mål (alla ute ur skogen)",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -634,7 +722,9 @@ export default {
         "days": 0,
         "text": "Publicera preliminära resultat på arenan",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -642,7 +732,9 @@ export default {
         "days": 1,
         "text": "Ladda upp resultat till Eventor",
         "src": "https://eventor.orientering.se/Documents/Guide_Eventor_-_Get_data_via_API.pdf",
-        "srcName": "Eventor: hämta data via API",
+        "srcName": "SOFT: Eventor, hämta data via API",
+        "srcRef": "soft/eventor-api",
+        "srcVersion": "odaterad",
         "assumption": true
       }
     ],
@@ -653,6 +745,8 @@ export default {
         "text": "Planera arenan: start, mål, toaletter, el och skyltning",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -661,6 +755,8 @@ export default {
         "text": "Bygg arenan och sätt upp vägvisning",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -669,6 +765,8 @@ export default {
         "text": "Riva arenan och städa",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       }
     ],
@@ -679,6 +777,8 @@ export default {
         "text": "Ordna parkeringsplats och eventuellt tillstånd",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -687,6 +787,8 @@ export default {
         "text": "Dirigera parkering",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       }
     ],
@@ -697,6 +799,8 @@ export default {
         "text": "Planera meny och handla",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -705,6 +809,8 @@ export default {
         "text": "Redovisa kassan",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       }
     ],
@@ -715,6 +821,8 @@ export default {
         "text": "Bemanna sjukvården och ta fram larmplan",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -723,6 +831,8 @@ export default {
         "text": "Ha första hjälpen-utrustning på arenan",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       },
       {
@@ -731,6 +841,8 @@ export default {
         "text": "Rapportera olyckor och tillbud",
         "src": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
         "srcName": "SOFT: TL-utbildning, planering av tävlingen",
+        "srcRef": "soft/tl-planering",
+        "srcVersion": "odaterad",
         "assumption": true
       }
     ],
@@ -740,7 +852,9 @@ export default {
         "days": -270,
         "text": "Inhämta markägarnas tillstånd",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -748,7 +862,9 @@ export default {
         "days": -180,
         "text": "Kontakta jakträttshavare om tidpunkten",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -756,7 +872,9 @@ export default {
         "days": -90,
         "text": "Samråd med kommun/länsstyrelse vid behov",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true,
         "if": {
           "param": "starters",
@@ -768,7 +886,9 @@ export default {
         "days": 14,
         "text": "Skicka rapport och tack till markägarna",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       }
     ],
@@ -778,7 +898,9 @@ export default {
         "days": -180,
         "text": "Kontrollera skyddade områden och viltvård",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -786,7 +908,9 @@ export default {
         "days": 3,
         "text": "Följ upp eventuella markskador",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       }
     ],
@@ -796,7 +920,9 @@ export default {
         "days": -14,
         "text": "Planera växlingsfållan",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       },
       {
@@ -804,7 +930,9 @@ export default {
         "days": 0,
         "text": "Bemanna växlingen och kontrollera lagens växlingar",
         "src": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
-        "srcName": "SOFT: Anvisningar OL-tävlingar 2025",
+        "srcName": "SOFT: Anvisningar OL-tävlingar (2025)",
+        "srcRef": "soft/anvisningar-ol",
+        "srcVersion": "2025",
         "assumption": true
       }
     ]
