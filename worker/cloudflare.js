@@ -6,7 +6,9 @@ import { handle } from "./worker.js";
 export function embeddedFetch(assets) {
   return async url => {
     const path = String(url).replace(/^local:/, "");
-    return path in assets ? new Response(assets[path], { status: 200 }) : new Response("", { status: 404 });
+    if (!(path in assets)) return new Response("", { status: 404 });
+    const a = assets[path];
+    return new Response(typeof a === "string" ? a : Uint8Array.from(atob(a.b64), c => c.charCodeAt(0)), { status: 200 });
   };
 }
 

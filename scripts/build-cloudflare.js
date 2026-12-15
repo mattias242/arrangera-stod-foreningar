@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIRS = ["ui", "core", "store", "packs"];
-const EXT = /\.(html|js|css|svg|json)$/;
+const EXT = /\.(html|js|css|svg|json|woff2|png|webp)$/;
+const BINARY = /\.(woff2|png|webp)$/;
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -19,7 +20,12 @@ function walk(dir, out = []) {
 
 export function buildAssets() {
   const assets = {};
-  for (const d of DIRS) for (const f of walk(join(ROOT, d))) assets["/" + relative(ROOT, f).split("\\").join("/")] = readFileSync(f, "utf8");
+  for (const d of DIRS) {
+    for (const f of walk(join(ROOT, d))) {
+      // Typsnitt och bilder lagras som base64 och packas upp av embeddedFetch.
+      assets["/" + relative(ROOT, f).split("\\").join("/")] = BINARY.test(f) ? { b64: readFileSync(f).toString("base64") } : readFileSync(f, "utf8");
+    }
+  }
   return assets;
 }
 
