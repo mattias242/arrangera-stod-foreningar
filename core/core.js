@@ -216,3 +216,18 @@ export function freezeResult(tally, at) {
   return { ja: tally.ja, nej: tally.nej, total: tally.total, at };
 }
 
+// ---------- AAR ----------
+
+export function summarizeAar(aars) {
+  const list = Object.values(aars || {}).filter(a => a && a.rating);
+  const dist = [0, 0, 0, 0, 0];
+  for (const a of list) {
+    const r = Math.min(5, Math.max(1, Math.round(Number(a.rating))));
+    dist[r - 1]++;
+  }
+  const n = list.length;
+  const avg = n ? Math.round((list.reduce((s, a) => s + Number(a.rating), 0) / n) * 10) / 10 : null;
+  const pick = k => list.filter(a => (a[k] || "").trim()).map(a => ({ name: a.name, role: a.role, text: a[k].trim() }));
+  return { n, avg, dist, keep: pick("good"), improve: pick("improve") };
+}
+
