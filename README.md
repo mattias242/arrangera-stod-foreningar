@@ -15,6 +15,8 @@ Underlaget och idéerna bakom finns i [docs/GENERISKT-SKAL.md](docs/GENERISKT-SK
 
 Utgå från funktionären, inte från systemen. Låg digital vana: stora tryckytor, få steg, **inga konton**. Allt går att skriva ut, papperet följer med som reserv. Varje uppgift visar sin källa, och det som inte är regelkrav märks som förslag. Appen utger sig aldrig för att vara ett förbunds.
 
+**Pilot:** https://arrangera-klubbrum.mattias-wahlberg.workers.dev/ (Cloudflare, för test).
+
 ## Tre sätt att få en app för din förening
 
 1. **Utan kod:** skriv ett paket för din idrott i YAML (`packs/<id>/pack.yaml`): roller, checklistor, villkor och rapportmallar. Se [CONTRIBUTING.md](CONTRIBUTING.md).

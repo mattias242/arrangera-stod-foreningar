@@ -72,6 +72,10 @@ Lägg en omvänd proxy med HTTPS framför (Caddy, nginx eller värdens egen). Ut
 
 För större skala, eller när en plattform driftar åt många föreningar, passar Supabase eller egen Postgres med samma SQL som i nivå 1b.
 
+## Pilotmiljön
+
+Pilotversionen körs på **https://arrangera-klubbrum.mattias-wahlberg.workers.dev/** (Cloudflare Worker `arrangera-klubbrum` med D1-databasen `arrangera-klubbrum`, västra Europa). Workern serverar appens filer från en fast commit på GitHub via `ASSETS_BASE`, så en ny version av appen kräver en ny driftsättning med uppdaterad commit.
+
 ## Säkerhetskopior
 
 - **Cloudflare D1:** Time Travel ger återställning 30 dagar bakåt. Export: `npx wrangler d1 export arrangera-klubbrum --remote --output=backup.sql`.
