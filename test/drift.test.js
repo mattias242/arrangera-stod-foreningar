@@ -21,7 +21,7 @@ test("Node-servern serverar appen och klubbrum-API:t", async () => {
   await withNode(async base => {
     const home = await fetch(base + "/");
     assert.equal(home.status, 200);
-    assert.match(await home.text(), /<main id="app">/);
+    assert.match(await home.text(), /<div id="app">/);
     const call = api(base);
     assert.equal((await call("PUT", "/api/doc", { path: "events/e1", data: { name: "KM" } })).status, 200);
     assert.equal((await call("GET", "/api/sync?since=0")).json.docs[0].data.name, "KM");
@@ -59,7 +59,7 @@ test("PHP-varianten följer samma API", { skip: !hasPhp && "php med pdo_sqlite s
     assert.equal((await call("GET", "/api/sync?since=0", null, "kort")).status, 401);
     assert.equal((await call("PUT", "/api/doc", { path: "events/../x", data: {} })).status, 400);
     const home = await fetch(base + "/");
-    assert.match(await home.text(), /<main id="app">/);
+    assert.match(await home.text(), /<div id="app">/);
   } finally {
     php.kill();
   }
