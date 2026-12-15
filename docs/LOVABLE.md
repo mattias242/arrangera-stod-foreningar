@@ -8,6 +8,7 @@ Lovable bygger webbappar i React, Vite och Tailwind med Supabase som databas och
 - **Datalagret** (`arrangera-stod-foreningar/store`): lokal lagring först och synk mot Supabase när nät finns.
 - **Idrottspaketen** (`arrangera-stod-foreningar/packs/<id>`), eller ditt eget paket i YAML.
 - **Databasen** (`supabase/klubbrum.sql`).
+- **API-beskrivningen** i OpenAPI ([openapi.yaml](openapi.yaml)) om appen ska prata med ett eget klubbrum-API i stället för Supabase.
 
 Lovable bygger bara gränssnittet. Reglerna och logiken ligger kvar i kärnan, så förbättringar kan delas tillbaka till alla (se [CONTRIBUTING.md](../CONTRIBUTING.md)).
 

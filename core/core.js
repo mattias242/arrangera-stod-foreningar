@@ -488,9 +488,9 @@ export function buildDocument(pack, docId, ctx) {
 // ---------- Sökvägar i dokumentlagret ----------
 
 const ID = "[A-Za-z0-9_-]{1,64}";
-const PATH_RE = new RegExp(
-  `^events/${ID}(/(checks|people|msgs|log|aar)/${ID}|/answers/${ID}-${ID})?$`
-);
+/** Mönstret för giltiga sökvägar. Samma mönster finns i docs/openapi.yaml, server/php och supabase/. */
+export const PATH_PATTERN = `^events/${ID}(/(checks|people|msgs|log|aar)/${ID}|/answers/${ID}-${ID})?$`;
+const PATH_RE = new RegExp(PATH_PATTERN);
 
 /** Bara kända sökvägar accepteras, både i klienten och i servern. */
 export function validPath(path) {

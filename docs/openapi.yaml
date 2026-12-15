@@ -1,0 +1,258 @@
+openapi: 3.1.0
+info:
+  title: Arrangera klubbrum-API
+  version: 0.1.0
+  summary: Delning utan konton för föreningens arrangemang.
+  description: |
+    Klubbrum-API:t lagrar dokument (arrangemang, avbockningar, funktionärer, meddelanden, svar,
+    händelselogg och AAR) per klubbrum och synkar ändringar mellan funktionärernas enheter.
+
+    **Inga konton.** Ett klubbrum är en hemlig nyckel som delas i inbjudningslänken (`?k=…`).
+    Nyckeln skickas i headern `X-Room-Key`. Servern lagrar bara SHA-256 av nyckeln, och rummen är
+    helt åtskilda.
+
+    **Synk.** Varje skrivning får ett löpnummer (`seq`) som ökar per rum. Klienten sparar senaste
+    `cursor` och hämtar bara ändringar efter den. Borttagna dokument kommer med `deleted: true`.
+
+    Samma API finns i alla driftvarianter: Cloudflare Worker (`worker/`), Node-server och Docker
+    (`server/node.js`) och PHP för webbhotell (`server/php/`). Supabase-varianten har samma modell
+    via funktionerna `arr_sync`, `arr_put` och `arr_del` (se `supabase/klubbrum.sql`).
+  license:
+    name: MPL-2.0
+    identifier: MPL-2.0
+servers:
+  - url: https://arrangera-klubbrum.mattias-wahlberg.workers.dev
+    description: Pilot (Cloudflare)
+  - url: http://localhost:8787
+    description: Lokal utveckling (npm run dev)
+security:
+  - roomKey: []
+tags:
+  - name: Synk
+    description: Hämta och skriva dokument i ett klubbrum.
+  - name: Dokumentation
+    description: Den här API-beskrivningen.
+paths:
+  /api/sync:
+    get:
+      tags: [Synk]
+      operationId: sync
+      summary: Hämta ändringar sedan cursor
+      description: Ger högst 500 ändringar i ordning efter `seq`. Fortsätt med den nya `cursor` så länge `more` är sant.
+      parameters:
+        - name: since
+          in: query
+          description: Senaste `cursor` som klienten har. 0 för allt.
+          schema: { type: integer, minimum: 0, default: 0 }
+      responses:
+        "200":
+          description: Ändringar
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SyncResponse" }
+              example:
+                docs:
+                  - { path: events/k3m9x2, seq: 1, deleted: false, data: { name: Vårtävlingen, pack: orientering, kind: medel, date: "2027-04-18", params: { starters: 300, level: distrikt } } }
+                  - { path: events/k3m9x2/msgs/a1b2c3, seq: 2, deleted: true, data: null }
+                cursor: 2
+                more: false
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /api/doc:
+    put:
+      tags: [Synk]
+      operationId: putDoc
+      summary: Spara ett dokument
+      description: Skapar eller ersätter dokumentet på sökvägen. Hela dokumentet skickas; senaste skrivningen vinner.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [path, data]
+              properties:
+                path: { $ref: "#/components/schemas/Path" }
+                data: { $ref: "#/components/schemas/Data" }
+            example:
+              path: events/k3m9x2/checks/tl-0
+              data: { done: true, na: false, by: Anna, role: tl, at: 1765800000000 }
+      responses:
+        "200": { $ref: "#/components/responses/Written" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "413":
+          description: Dokumentet är större än 64 kB
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    delete:
+      tags: [Synk]
+      operationId: deleteDoc
+      summary: Ta bort ett dokument
+      description: Markerar dokumentet som borttaget så att borttagningen synkas till alla enheter.
+      parameters:
+        - name: path
+          in: query
+          required: true
+          schema: { $ref: "#/components/schemas/Path" }
+      responses:
+        "200": { $ref: "#/components/responses/Written" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /api/openapi.yaml:
+    get:
+      tags: [Dokumentation]
+      operationId: openapi
+      summary: Den här specifikationen
+      security: []
+      responses:
+        "200":
+          description: OpenAPI 3.1 i YAML
+          content: { application/yaml: { schema: { type: string } } }
+        "404":
+          description: Specifikationen finns inte på servern
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+components:
+  securitySchemes:
+    roomKey:
+      type: apiKey
+      in: header
+      name: X-Room-Key
+      description: Klubbrummets hemliga nyckel, 22–128 tecken av A–Z, a–z, 0–9, `-` och `_`.
+  responses:
+    Written:
+      description: Sparat
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [ok, seq]
+            properties:
+              ok: { type: boolean, const: true }
+              seq: { type: integer, description: Skrivningens löpnummer i rummet. }
+    BadRequest:
+      description: Ogiltig sökväg, JSON eller data
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Unauthorized:
+      description: Saknar giltig klubbrumsnyckel
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+  schemas:
+    Path:
+      type: string
+      maxLength: 200
+      description: |
+        Bara kända sökvägar accepteras:
+        `events/{eventId}`, `events/{eventId}/checks/{taskId}`, `events/{eventId}/people/{personKey}`,
+        `events/{eventId}/msgs/{id}`, `events/{eventId}/answers/{msgId}-{personKey}`,
+        `events/{eventId}/log/{id}`, `events/{eventId}/aar/{personKey}`.
+      pattern: "^events/[A-Za-z0-9_-]{1,64}(/(checks|people|msgs|log|aar)/[A-Za-z0-9_-]{1,64}|/answers/[A-Za-z0-9_-]{1,64}-[A-Za-z0-9_-]{1,64})?$"
+    Data:
+      type: object
+      description: Dokumentets innehåll (JSON-objekt, högst 64 kB). Formen beror på sökvägen, se Event, Check, Person, Message, Answer, LogEntry och Aar.
+      oneOf:
+        - $ref: "#/components/schemas/Event"
+        - $ref: "#/components/schemas/Check"
+        - $ref: "#/components/schemas/Person"
+        - $ref: "#/components/schemas/Message"
+        - $ref: "#/components/schemas/Answer"
+        - $ref: "#/components/schemas/LogEntry"
+        - $ref: "#/components/schemas/Aar"
+    SyncDoc:
+      type: object
+      required: [path, data, deleted, seq]
+      properties:
+        path: { $ref: "#/components/schemas/Path" }
+        data:
+          oneOf: [{ $ref: "#/components/schemas/Data" }, { type: "null" }]
+        deleted: { type: boolean }
+        seq: { type: integer }
+    SyncResponse:
+      type: object
+      required: [docs, cursor, more]
+      properties:
+        docs: { type: array, items: { $ref: "#/components/schemas/SyncDoc" } }
+        cursor: { type: integer, description: Skicka som `since` vid nästa synk. }
+        more: { type: boolean, description: Sant om det finns fler ändringar att hämta. }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    Event:
+      type: object
+      description: "events/{eventId}"
+      properties:
+        name: { type: string }
+        pack: { type: string, description: "Paketets id, t.ex. orientering." }
+        kind: { type: string, description: Arrangemangstyp i paketet. }
+        org: { type: string }
+        orgType: { type: [string, "null"] }
+        date: { type: string, format: date }
+        place: { type: string }
+        params: { type: object, additionalProperties: true, description: Paketets parametrar. }
+        skipRoles: { type: array, items: { type: string } }
+        addRoles: { type: array, items: { type: string } }
+        created: { type: integer, description: Millisekunder sedan 1970. }
+    Check:
+      type: object
+      description: "events/{eventId}/checks/{taskId}, där taskId är <roll>-<index>"
+      properties:
+        done: { type: boolean }
+        na: { type: boolean, description: Ej aktuell. }
+        by: { type: string }
+        role: { type: string }
+        at: { type: integer }
+        note: { type: string }
+    Person:
+      type: object
+      description: "events/{eventId}/people/{personKey}"
+      properties:
+        name: { type: string }
+        roles: { type: array, items: { type: string } }
+        at: { type: integer }
+    Message:
+      type: object
+      description: "events/{eventId}/msgs/{id}"
+      properties:
+        to: { type: string, description: "\"all\" eller ett roll-id." }
+        text: { type: string }
+        urgent: { type: boolean }
+        ask: { type: boolean, description: Ja/Nej-fråga. }
+        closed:
+          description: Låst resultat när alla mottagare har svarat.
+          oneOf:
+            - { type: "null" }
+            - type: object
+              properties: { ja: { type: integer }, nej: { type: integer }, total: { type: integer }, at: { type: integer } }
+        fromName: { type: string }
+        fromRole: { type: string }
+        fromKey: { type: string }
+        at: { type: integer }
+    Answer:
+      type: object
+      description: "events/{eventId}/answers/{msgId}-{personKey}"
+      properties:
+        msg: { type: string }
+        key: { type: string }
+        name: { type: string }
+        answer: { type: string, enum: [ja, nej] }
+        at: { type: integer }
+    LogEntry:
+      type: object
+      description: "events/{eventId}/log/{id}"
+      properties:
+        kind: { type: string, description: Händelsetyp i paketet. }
+        text: { type: string }
+        byName: { type: string }
+        byRole: { type: string }
+        at: { type: integer }
+    Aar:
+      type: object
+      description: "events/{eventId}/aar/{personKey}"
+      properties:
+        name: { type: string }
+        role: { type: string }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        expected: { type: string }
+        happened: { type: string }
+        good: { type: string }
+        improve: { type: string }
+        at: { type: integer }

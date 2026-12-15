@@ -78,6 +78,8 @@ PUT    /api/doc   { path, data }  spara dokument
 DELETE /api/doc?path=<path>       ta bort dokument
 ```
 
+Hela API:t är beskrivet i OpenAPI 3.1: [docs/openapi.yaml](docs/openapi.yaml). Servern lämnar ut den på `/api/openapi.yaml`, så den kan öppnas i [Swagger Editor](https://editor.swagger.io/?url=https://arrangera-klubbrum.mattias-wahlberg.workers.dev/api/openapi.yaml) eller läsas in i Postman, Lovable och andra verktyg.
+
 Rummet anges med headern `X-Room-Key`. Servern lagrar bara SHA-256 av nyckeln, rummen är åtskilda och bara kända sökvägar accepteras (`validPath` i `core/core.js`). Supabase-varianten har samma modell via funktionerna `arr_put`, `arr_del` och `arr_sync`.
 
 ```

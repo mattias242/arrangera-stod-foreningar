@@ -16,7 +16,7 @@ PUT    /api/doc   { path, data }  spara ett dokument
 DELETE /api/doc?path=<path>       ta bort ett dokument
 ```
 
-Rummet anges med headern `X-Room-Key` (nyckeln från inbjudningslänken). Servern sparar bara SHA-256 av nyckeln. Bara kända sökvägar accepteras (`validPath` i `core/core.js`). Testerna i `test/klubbrum-api.test.js` och `test/drift.test.js` kör samma scenarier mot Cloudflare-koden, Node-servern och PHP-varianten.
+Fullständig beskrivning i OpenAPI 3.1: [openapi.yaml](openapi.yaml) (lämnas också ut på `/api/openapi.yaml` av Cloudflare- och Node-varianterna). Rummet anges med headern `X-Room-Key` (nyckeln från inbjudningslänken). Servern sparar bara SHA-256 av nyckeln. Bara kända sökvägar accepteras (`validPath` i `core/core.js`). Testerna i `test/klubbrum-api.test.js` och `test/drift.test.js` kör samma scenarier mot Cloudflare-koden, Node-servern och PHP-varianten.
 
 ## Nivå 1a: Cloudflare (Worker + D1)
 

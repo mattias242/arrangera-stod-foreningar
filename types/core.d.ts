@@ -87,6 +87,7 @@ export function buildDocument(pack: Pack, docId: string, ctx: {
   ev: Event; checks?: Record<string, Check>; log?: any[]; aar?: Record<string, any>; people?: Record<string, Person>; msgs?: Message[];
 }): { id: string; name: string; to: string; markdown: string };
 
+export const PATH_PATTERN: string;
 export function validPath(path: string): boolean;
 export function newId(rand?: () => number): string;
 export function validatePack(pack: Pack): string[];

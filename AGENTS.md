@@ -41,7 +41,7 @@ Gäller alla som bidrar till repot, människor som AI-agenter. `CLAUDE.md` pekar
 - **Ingen byggkedja i klienten.** Ren HTML/CSS/JS som ES-moduler, inga ramverk, inga beroenden i webbläsaren.
 - **`core/` har ingen DOM.** All logik som går att testa ligger där. `ui/` gör bara rendering och händelser.
 - **`store/`** är datalagret med utbytbar lagring lokalt och utbytbar transport (eget klubbrum-API eller Supabase).
-- **Leverantörsneutral drift.** Klubbrum-API:t finns i `worker/` (Cloudflare, även körd av `server/node.js` och Docker), `server/php/` (webbhotell) och `supabase/klubbrum.sql`. Alla följer samma API; ändras API:t ska alla varianter och deras tester ändras i samma commit.
+- **Leverantörsneutral drift.** Klubbrum-API:t finns i `worker/` (Cloudflare, även körd av `server/node.js` och Docker), `server/php/` (webbhotell) och `supabase/klubbrum.sql`. Alla följer samma API, beskrivet i `docs/openapi.yaml`; ändras API:t ska specifikationen, alla varianter och deras tester ändras i samma commit.
 - **`packs/`** innehåller ett paket per förening/idrott som YAML (data, inte kod), aldrig egen UI.
 - **`types/`** ska hållas i takt med de exporterade funktionerna i `core/` och `store/`, eftersom Lovable- och React-appar använder dem.
 - **Säkerhet:** all data är text. Använd `textContent`/`esc()`, aldrig rå `innerHTML` med data.

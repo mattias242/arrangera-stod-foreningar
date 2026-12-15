@@ -3,6 +3,7 @@
 //   GET    /api/sync?since=<cursor>   ändringar i rummet sedan cursor
 //   PUT    /api/doc  { path, data }   spara ett dokument
 //   DELETE /api/doc?path=<path>       ta bort ett dokument
+//   GET    /api/openapi.yaml          API-dokumentationen (OpenAPI 3.1), ingen nyckel behövs
 //
 // Rummet anges med headern X-Room-Key (nyckeln från inbjudningslänken).
 // Allt annat serveras som statiska filer från ASSETS_BASE (GitHub vid fast commit).
@@ -100,9 +101,19 @@ async function asset(url, env, fetchFn) {
   });
 }
 
+async function openapi(env, fetchFn) {
+  const res = await fetchFn(`${String(env.ASSETS_BASE || "").replace(/\/$/, "")}/docs/openapi.yaml`);
+  if (!res.ok) return json({ error: "Hittades inte" }, 404);
+  return new Response(res.body, {
+    status: 200,
+    headers: { "content-type": "application/yaml; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "public, max-age=300", ...SECURITY },
+  });
+}
+
 export async function handle(request, env, opts = {}) {
   const url = new URL(request.url);
   try {
+    if (url.pathname === "/api/openapi.yaml" && request.method === "GET") return await openapi(env, opts.fetch || fetch);
     if (url.pathname.startsWith("/api/")) return await api(request, env, url);
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Metoden stöds inte", { status: 405 });
     return await asset(url, env, opts.fetch || fetch);
