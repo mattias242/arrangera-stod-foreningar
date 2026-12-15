@@ -2,7 +2,7 @@
 
 Underlag för ett nytt repo. Sammanfattar idéerna från Utställningskollen (`mattias242/skk-arrange`) så att de kan återanvändas av andra föreningar och idrotter, t.ex. orientering. Skalet ska vara sportneutralt; varje förening eller idrott blir ett **paket** (konfiguration + innehåll) ovanpå.
 
-Senast uppdaterad 2026-12-15.
+Senast uppdaterad 2026-12-15 (paket som low code-data, fri drift, Lovable-väg, pilot i orientering).
 
 ---
 
@@ -101,46 +101,60 @@ events/{eventId}/aar/{personKey}       { name, role, rating, expected, happened,
 
 Skillnad mot skk-arrange: `clubType`, `dogs`, `indoor`, `handling` flyttas in i `params`, vars fält definieras av arrangemangstypen.
 
-## 6. Paketformat (det som gör skalet anpassningsbart)
+## 6. Paketformat: low code (det som gör skalet anpassningsbart)
 
-Ett paket är ren data plus några små funktioner. Förslag:
+Ett paket är **data och dokument, inte kod**. En förening ska kunna göra ett paket för sin idrott utan att programmera: roller, checklistor före/under/efter, villkor, meddelandemallar och rapportmallar skrivs i en YAML-fil med svenska nycklar. Kärnan är den enda koden; den läser paketen och visar dem i appen. Kod i ett paket (en funktion som villkor eller rapport) tillåts bara för specialfall.
 
-```js
-export default {
-  id: "orientering",
-  name: "Orientering",
-  orgTypes: [{ id: "klubb", name: "Klubb" }, { id: "distrikt", name: "Distrikt" }],
-  orgs: [ /* föreningslista: namn + typ */ ],
-  params: [   // fält i "Nytt arrangemang"
-    { id: "starters", label: "Antal startande", type: "number" },
-    { id: "level", label: "Tävlingsklass", type: "select", options: ["nar", "distrikt", "nationell"] },
-    { id: "night", label: "Natt", type: "bool" }
-  ],
-  kinds: [ { id: "medel", name: "Medeldistans", src: "https://…", srcName: "…" } ],
-  roles: [
-    { id: "tl", kind: "*", name: "Tävlingsledare", desc: "…", when: ev => true },
-    { id: "bl", kind: "*", name: "Banläggare", desc: "…" },
-    { id: "bk", kind: "*", name: "Bankontrollant", desc: "…", when: ev => ev.params.level !== "nar" }
-  ],
-  tasks: {    // per roll, stabila id = <roll>-<index>, lägg alltid till sist
-    tl: [ { ph: "f", days: -90, text: "…", req: true, if: ev => ev.params.level === "nationell", src: "…" } ]
-  },
-  logKinds: [ { id: "protest", name: "Protest", rep: "Tävlingsledarrapport" } ],
-  quick: [ "Saknas kontroll ", "Skadad löpare vid " ],
-  documents: [ { id: "tlrapport", name: "Tävlingsledarrapport", to: ev => "Distriktet", build: ctx => "# …" } ],
-  aarQuestions: null  // null = skalets standardfrågor
-};
+`packs/<id>/pack.yaml` översätts med `npm run packs` till `pack.js` som webbläsaren läser utan byggsteg. Fel visas med var de sitter.
+
+```yaml
+id: orientering
+namn: Orientering
+ord: { arrangemangsdag: tävlingsdagen, deltagare: startande, arrangemang: tävling }
+parametrar:
+  - { id: starters, etikett: Antal startande, typ: tal, standard: 200 }
+  - id: level
+    etikett: Tävlingsklass
+    typ: val
+    val: [{ id: nar, namn: Närtävling }, { id: distrikt, namn: Distriktstävling }, { id: nationell, namn: Nationell }]
+källor:
+  anv: { url: "https://orientering.se/…", namn: "SOFT: Anvisningar OL-tävlingar 2025" }
+typer: [{ id: medel, namn: Medeldistans, källa: anv }]
+roller:
+  - { id: tl, namn: Tävlingsledare }
+  - { id: bk, namn: Bankontrollant, villkor: { parameter: level, inte: nar } }
+uppgifter:            # id = <roll>-<plats i listan>; lägg alltid till sist
+  tl:
+    - { fas: före, dagar: -90, text: Publicera inbjudan i Eventor, regelkrav: true, källa: anv }
+händelser: [{ id: protest, namn: Protest, rapport: Tävlingsledarrapport }]
+snabbmeddelanden: ["Saknas kontroll ", "Är alla löpare i mål?"]
+dokument:
+  - id: tlrapport
+    namn: Tävlingsledarrapport
+    mottagare: [{ villkor: { parameter: level, är: nationell }, text: Förbundet }, { text: Distriktet }]
+    mall: |
+      # Tävlingsledarrapport: {{ev.name}}
+      {{#log.Tävlingsledarrapport}}
+      - {{kindName}}: {{text}}
+      {{/log.Tävlingsledarrapport}}
 ```
 
-Lärdomar från skk-arrange att ta med:
-- **Stabila uppgifts-id.** Sparad status pekar på id:t. Lägg nya uppgifter sist, ta aldrig bort, markera utgångna med en flagga.
-- **Villkor som funktioner eller deklarativa regler** i stället för enbokstavsflaggor (`"L"`, `"V"`, `"H"`); flaggorna blev svåra att läsa när typerna blev fler.
-- **Källa per uppgift** och per typ. Antaganden märks som antaganden.
+**Villkor som data:** `parameter` med `är`, `inte`, `en av`, `minst`, `mer än`, `högst`, `mindre än`; `typ` (arrangemangstyp); `alla`, `någon`, `ingen` för att kombinera. Ogiltiga villkor rapporteras vid validering och gäller aldrig.
+
+**Rapportmallar i Markdown** (Mustache-liknande): `{{ev.name}}`, `{{ev.params.x}}`, `{{word.deltagare}}`, `{{aar.avg}}`, listor med `{{#log.<rapport>}}…{{/…}}` och text för tom lista med `{{^…}}`. Användartext escapas.
+
+Lärdomar från skk-arrange som följer med:
+- **Stabila uppgifts-id.** Sparad status pekar på id:t. Lägg nya uppgifter sist, ta aldrig bort, markera utgångna med `utgången: true`.
+- **Villkor som deklarativa regler** i stället för enbokstavsflaggor (`"L"`, `"V"`, `"H"`).
+- **Källa per uppgift** och per typ. Det som inte är `regelkrav: true` visas som förslag.
 - **Ordval per paket** (t.ex. "utställningsdag" / "tävlingsdag" / "provdag", "hundar" / "startande").
 
 ## 7. Exempel: orientering
 
-Utkast att verifiera mot SOFT:s dokument innan något byggs.
+Utkast i `packs/orientering/pack.yaml`. Alla uppgifter är förslag tills de verifierats mot SOFT:s dokument.
+
+**Pilot:** Stenungsunds OK:s tävling i april 2027. Klubbens egna, upparbetade checklistor blir underlag för paketet. Klubben använder WeUnite, som synkar mot Idrottsarenan (medlemmar) och Eventor (tävlingar). Skalet ska vara ett specialverktyg för arrangemanget som synkar mot navet, inte ett nytt register: hämta tävling och funktionärer därifrån, skicka tillbaka det som ska synas utåt.
+
 
 - **Roller:** tävlingsledare, biträdande tävlingsledare, banläggare, bankontrollant (förbundets kontrollant), tävlingskontrollant, sekretariat/anmälan, start, mål och tidtagning (SportIdent/emit), resultat och speaker, arena/bygg, parkering, servering, sjukvård, markägar- och myndighetskontakt, miljö/vilt.
 - **Parametrar:** antal startande, tävlingsklass (närtävling, distriktstävling, nationell), distans/form (sprint, medel, lång, stafett, natt), arenatyp.
@@ -169,27 +183,43 @@ Idéer från hundsporten som kan bli generella moduler senare:
 - **Deltagarkontroll** (ID/vaccination i entrén): importera egen anmälningslista, chipläsare via Bluetooth i tangentbordsläge (iOS Safari saknar Web Bluetooth), foto av papper som reserv. I orientering motsvarar det bricknummerkontroll.
 - **Garantitrappa** för kontroller: 1) foto + regelberäkning, 2) avläsning + logg, 3) signerat digitalt intyg.
 
-## 9. Teknik och arbetssätt (beprövat i skk-arrange)
+## 9. Teknik, drift och arbetssätt
 
-- **Ingen byggkedja i klienten:** ren HTML/CSS/JS, inga ramverk. `core.js` utan DOM (all testbar logik), `app.js` bara rendering och händelser, `store.js` som datalager med utbytbar bakända (localStorage / egen server / Claude-artifact).
-- **Server:** Cloudflare Worker + D1, statiska filer från GitHub vid fast commit (`ASSETS_BASE`). Tester av API:t mot `node:sqlite`.
-- **Säkerhet:** all data är text; `textContent`/`esc()`, aldrig rå `innerHTML`. Ingen förbundsbranding.
-- **Arbetssätt:** trunk based direkt på `main`, inga pull requests. **BDD** med Gherkin på svenska (`# language: sv`) i `features/`, **TDD** med `node:test`. `npm test` grönt före varje commit. README, AGENTS.md och CLAUDE.md uppdateras i samma commit som ändringen.
-- **Föreslagen struktur för nya repot:**
+- **Ingen byggkedja i klienten:** ren HTML/CSS/JS som ES-moduler, inga ramverk. `core/` utan DOM (all testbar logik), `ui/` bara rendering, `store/` som datalager med utbytbar transport.
+- **Leverantörsneutral drift** (se `docs/DRIFT.md`), samma API överallt:
+  1. *Gratis och enkelt:* Cloudflare Worker + D1 (appens filer inbyggda i workern), eller Supabase + valfri statisk hosting.
+  2. *Föreningens webbhotell* (t.ex. HostUp): PHP 8 + SQLite, `server/php/`.
+  3. *Egen server eller större skala:* Docker (Node + SQLite) eller Supabase/Postgres.
+- **Tre sätt att bygga en egen app:**
+  - *Paket utan kod:* skriv `pack.yaml`.
+  - *Lovable:* kärnan används som npm-paket med TypeScript-typer, lagringen via Supabase (`docs/LOVABLE.md` med färdig startprompt).
+  - *Själv med Claude Code, Codex m.fl.:* AGENTS.md styr arbetssättet (`docs/BYGG-SJALV.md`).
+- **Säkerhet:** all data är text; `textContent`, aldrig rå `innerHTML`. Rummet identifieras av SHA-256 av nyckeln. Ingen förbundsbranding.
+- **Arbetssätt:** trunk based direkt på `main` med många små commits. **BDD** med Gherkin på svenska i `features/` och `packs/<id>/features/`, **TDD** med `node:test` där testnamnet är scenariots namn (kontrolleras av `npm test`). README, AGENTS.md och CLAUDE.md uppdateras i samma commit som ändringen.
+- **Licens:** MPL 2.0. Idrottsspecifikt i egna filer får licensieras fritt; ändringar i skalets filer delas tillbaka.
+- **Struktur:**
 
 ```
-core/        Sportneutral logik (gäller, förfallodatum, beredskap, rollförslag, svar, AAR, dokumentmotor)
-ui/          Skalets gränssnitt
-store/       Datalager + synk
-worker/      Klubbrum-API (Cloudflare)
-packs/       Ett paket per förening/idrott (hund-utstallning, hund-sbk, hund-ssrk, orientering …)
+core/        Sportneutral logik (villkor, förfallodatum, beredskap, rollförslag, svar, AAR, mallmotor)
+ui/          Skalets gränssnitt (ui/config.js väljer lagring)
+store/       Datalager + transporter (eget API, Supabase)
+worker/      Klubbrum-API för Cloudflare (samma kod körs av server/node.js)
+server/      Node-server (Docker) och PHP-variant för webbhotell
+supabase/    SQL för Supabase/Postgres
+packs/       Ett paket per förening/idrott som YAML (orientering, allman, …)
+types/       TypeScript-typer för den som bygger i React/Lovable
 features/    Gherkin för skalet; varje paket har egna features/ med sina regler
 ```
 
 ## 10. Öppna frågor till nästa steg
 
-1. Ett repo per paket, eller paketen i samma repo som skalet?
-2. Ska ett klubbrum kunna ha flera paket (en klubb som både har rallylydnad och utställning)?
-3. Ska lärdomar (AAR) automatiskt bli nya uppgifter nästa år?
-4. Behövs nyckelrotation eller adminroll i klubbrummet?
-5. Vilken första sport/förening ska verifiera att skalet är generiskt (orientering föreslås)?
+Besvarade (2026-12-15):
+- *Ett repo per paket eller samma repo?* Samma repo till att börja med (`packs/`). Varje paket är fristående filer och kan flyttas ut senare.
+- *Flera paket i ett klubbrum?* Ja. Varje arrangemang har eget `pack`.
+- *Första sport att verifiera skalet?* Orientering, med Stenungsunds OK:s tävling i april 2027 som pilot.
+
+Kvar:
+1. Ska lärdomar (AAR) automatiskt bli nya uppgifter nästa år?
+2. Behövs nyckelrotation eller adminroll i klubbrummet?
+3. Integration: hämta tävling och funktionärer från Eventor/WeUnite i stället för att mata in dem.
+4. Flytta hundpaketen från skk-arrange till YAML-paket här.

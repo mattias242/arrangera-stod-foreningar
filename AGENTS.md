@@ -40,9 +40,10 @@ Gäller alla som bidrar till repot, människor som AI-agenter. `CLAUDE.md` pekar
 
 - **Ingen byggkedja i klienten.** Ren HTML/CSS/JS som ES-moduler, inga ramverk, inga beroenden i webbläsaren.
 - **`core/` har ingen DOM.** All logik som går att testa ligger där. `ui/` gör bara rendering och händelser.
-- **`store/`** är datalagret med utbytbar bakända (minne, localStorage, klubbrum-API).
-- **`worker/`** är klubbrum-API:t (Cloudflare Worker + D1). Testas mot `node:sqlite`.
-- **`packs/`** innehåller ett paket per förening/idrott. Paket är data plus små funktioner, aldrig egen UI.
+- **`store/`** är datalagret med utbytbar lagring lokalt och utbytbar transport (eget klubbrum-API eller Supabase).
+- **Leverantörsneutral drift.** Klubbrum-API:t finns i `worker/` (Cloudflare, även körd av `server/node.js` och Docker), `server/php/` (webbhotell) och `supabase/klubbrum.sql`. Alla följer samma API; ändras API:t ska alla varianter och deras tester ändras i samma commit.
+- **`packs/`** innehåller ett paket per förening/idrott som YAML (data, inte kod), aldrig egen UI.
+- **`types/`** ska hållas i takt med de exporterade funktionerna i `core/` och `store/`, eftersom Lovable- och React-appar använder dem.
 - **Säkerhet:** all data är text. Använd `textContent`/`esc()`, aldrig rå `innerHTML` med data.
 
 ## Regler för paket
@@ -66,6 +67,8 @@ npm install     # en gång: utvecklingsberoenden (YAML-tolken för paketen)
 npm test        # alla tester + kontroll att varje scenario har ett test
 npm run packs   # översätt packs/*/pack.yaml till pack.js
 npm run dev     # lokal server med klubbrum-API på http://localhost:8787
+
+# Guider: docs/DRIFT.md, docs/LOVABLE.md, docs/BYGG-SJALV.md
 ```
 
 ## Licens och bidrag

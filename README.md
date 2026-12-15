@@ -15,13 +15,25 @@ Underlaget och idéerna bakom finns i [docs/GENERISKT-SKAL.md](docs/GENERISKT-SK
 
 Utgå från funktionären, inte från systemen. Låg digital vana: stora tryckytor, få steg, **inga konton**. Allt går att skriva ut, papperet följer med som reserv. Varje uppgift visar sin källa, och det som inte är regelkrav märks som förslag. Appen utger sig aldrig för att vara ett förbunds.
 
+## Tre sätt att få en app för din förening
+
+1. **Utan kod:** skriv ett paket för din idrott i YAML (`packs/<id>/pack.yaml`): roller, checklistor, villkor och rapportmallar. Se [CONTRIBUTING.md](CONTRIBUTING.md).
+2. **I Lovable:** använd kärnan som npm-paket och Supabase som databas. Färdig startprompt i [docs/LOVABLE.md](docs/LOVABLE.md).
+3. **Själv med en AI-agent** (Claude Code, Codex m.fl.): [docs/BYGG-SJALV.md](docs/BYGG-SJALV.md) och [AGENTS.md](AGENTS.md).
+
+Driften är fri: Cloudflare, Supabase, ett vanligt webbhotell med PHP (t.ex. HostUp) eller egen server med Docker. Se [docs/DRIFT.md](docs/DRIFT.md).
+
 ## Kom igång
 
-Kräver Node 22.5 eller senare. Inga beroenden att installera.
+Kräver Node 22.5 eller senare.
 
 ```sh
-npm test       # alla tester + kontroll att varje Gherkin-scenario har ett test
-npm run dev    # http://localhost:8787 med klubbrum-API och lokal SQLite-databas
+npm install           # YAML-tolken för paketen
+npm test              # alla tester + kontroll att varje Gherkin-scenario har ett test
+npm run dev           # http://localhost:8787 med klubbrum-API och lokal SQLite-databas
+npm run packs         # översätt packs/*/pack.yaml till pack.js efter ändringar
+npm run build:cloudflare   # bygg in appen i Cloudflare-workern
+npm start             # Node-servern för drift (PORT, DB_FILE)
 ```
 
 Öppna sidan, tryck **Skapa klubbrum** och dela inbjudningslänken med funktionärerna. Den som har länken är med; nyckeln sparas lokalt och tas bort ur adressfältet.
@@ -29,33 +41,34 @@ npm run dev    # http://localhost:8787 med klubbrum-API och lokal SQLite-databas
 ## Struktur
 
 ```
-core/        Sportneutral logik utan DOM: förfallodatum, rollförslag, checklistor, beredskap,
-             meddelanden och Ja/Nej-svar, AAR, föreningsval, dokumentmotor, paketvalidering
-store/       Datalager: lokalt först (localStorage), synk mot klubbrummet när nät finns
-worker/      Klubbrum-API (Cloudflare Worker + D1) och D1-adapter för node:sqlite
-ui/          Gränssnitt i ren HTML/CSS/JS, inga ramverk och ingen byggkedja
-packs/       Ett paket per förening/idrott: orientering (utkast), allman (föreningsevenemang)
+core/        Sportneutral logik utan DOM: villkor, förfallodatum, rollförslag, checklistor, beredskap,
+             meddelanden och Ja/Nej-svar, AAR, föreningsval, mallmotor för rapporter, paketvalidering
+store/       Datalager: lokalt först, synk via transport (eget klubbrum-API eller Supabase)
+worker/      Klubbrum-API för Cloudflare Worker + D1 (samma kod körs av Node-servern)
+server/      Node-server (även Docker-imagen) och PHP-variant för webbhotell
+supabase/    SQL för Supabase/Postgres
+ui/          Gränssnitt i ren HTML/CSS/JS, inga ramverk; ui/config.js väljer lagring
+packs/       Ett paket per förening/idrott som YAML: orientering (utkast), allman (föreningsevenemang)
+types/       TypeScript-typer för den som bygger i React/Lovable
 features/    Gherkin på svenska för skalet; paketens egna regler i packs/<paket>/features/
 test/        node:test, ett test per scenario med samma namn
-scripts/     dev-server och scenariokontroll
+docs/        Underlag, driftguide, Lovable-guide, bygga själv
 ```
 
 ## Paket
 
-Ett paket är data plus några små funktioner: roller med villkor (`when`), uppgifter per roll med fas, dagar relativt arrangemangsdagen, villkor (`if`), regelkrav (`req`) eller förslag (`assumption`) och källa (`src`), parametrar som visas i "Nytt arrangemang", händelsetyper, snabbmeddelanden, dokumentmallar och ordval. Se [packs/orientering/index.js](packs/orientering/index.js) och avsnitt 6 i underlaget.
+Ett paket är data: roller med villkor, uppgifter per roll (fas, dagar relativt arrangemangsdagen, villkor, `regelkrav` och `källa`), parametrar som visas i "Nytt arrangemang", händelsetyper, snabbmeddelanden, rapportmallar i Markdown och ordval. Se [packs/orientering/pack.yaml](packs/orientering/pack.yaml) och avsnitt 6 i underlaget.
 
-Viktigt: uppgifternas id är `<roll>-<index>`. Lägg nya uppgifter sist och ta aldrig bort någon; markera utgångna med `retired: true`.
-
-Nuvarande paket:
+Uppgifternas id är `<roll>-<plats i listan>`. Lägg nya uppgifter sist och ta aldrig bort någon; skriv `utgången: true` i stället.
 
 | Paket | Status |
 |---|---|
-| `orientering` | Utkast. Alla uppgifter är märkta som förslag tills de verifierats mot SOFT:s anvisningar. |
+| `orientering` | Utkast. Alla uppgifter är förslag tills de verifierats mot SOFT:s anvisningar. Pilot: Stenungsunds OK, april 2027. |
 | `allman` | Allmänt föreningsevenemang (marknad, fest, turnering). Visar att skalet inte är bundet till idrott. |
 
 Hundpaketen från Utställningskollen (`skk-arrange`) är inte flyttade hit ännu.
 
-## Klubbrum-API
+## Klubbrum-API och datamodell
 
 ```
 GET    /api/sync?since=<cursor>   ändringar sedan cursor (sidor om 500)
@@ -63,29 +76,19 @@ PUT    /api/doc   { path, data }  spara dokument
 DELETE /api/doc?path=<path>       ta bort dokument
 ```
 
-Rummet anges med headern `X-Room-Key`. Servern lagrar bara SHA-256 av nyckeln, rummen är åtskilda och bara kända sökvägar accepteras (se `validPath` i `core/core.js`).
-
-Datamodell:
+Rummet anges med headern `X-Room-Key`. Servern lagrar bara SHA-256 av nyckeln, rummen är åtskilda och bara kända sökvägar accepteras (`validPath` i `core/core.js`). Supabase-varianten har samma modell via funktionerna `arr_put`, `arr_del` och `arr_sync`.
 
 ```
-events/{eventId}                         { name, pack, kind, org, orgType, date, place, params, skipRoles, addRoles, created }
-events/{eventId}/checks/{taskId}         { done, na, by, role, at, note }
-events/{eventId}/people/{personKey}      { name, roles, at }
-events/{eventId}/msgs/{id}               { to, text, urgent, ask, closed, fromName, fromRole, fromKey, at }
+events/{eventId}                           { name, pack, kind, org, orgType, date, place, params, skipRoles, addRoles, created }
+events/{eventId}/checks/{taskId}           { done, na, by, role, at, note }
+events/{eventId}/people/{personKey}        { name, roles, at }
+events/{eventId}/msgs/{id}                 { to, text, urgent, ask, closed, fromName, fromRole, fromKey, at }
 events/{eventId}/answers/{msgId-personKey} { msg, key, name, answer, at }
-events/{eventId}/log/{id}                { kind, text, byName, byRole, at }
-events/{eventId}/aar/{personKey}         { name, role, rating, expected, happened, good, improve, at }
+events/{eventId}/log/{id}                  { kind, text, byName, byRole, at }
+events/{eventId}/aar/{personKey}           { name, role, rating, expected, happened, good, improve, at }
 ```
 
 Varje arrangemang har eget `pack`, så ett klubbrum kan ha arrangemang från flera paket.
-
-### Driftsätta på Cloudflare
-
-1. `cd worker && cp wrangler.toml.example wrangler.toml`
-2. `npx wrangler d1 create arrangera-klubbrum` och fyll i `database_id`.
-3. `npx wrangler d1 execute arrangera-klubbrum --remote --file=schema.sql`
-4. Sätt `ASSETS_BASE` till `https://raw.githubusercontent.com/<ägare>/arrangera-stod-foreningar/<commit>` så serveras klienten från en fast commit.
-5. `npx wrangler deploy`
 
 ## Arbetssätt och bidrag
 
