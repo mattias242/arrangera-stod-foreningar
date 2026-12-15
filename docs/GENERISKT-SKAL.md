@@ -194,6 +194,7 @@ Idéer från hundsporten som kan bli generella moduler senare:
   - *Paket utan kod:* skriv `pack.yaml`.
   - *Lovable:* kärnan används som npm-paket med TypeScript-typer, lagringen via Supabase (`docs/LOVABLE.md` med färdig startprompt).
   - *Själv med Claude Code, Codex m.fl.:* AGENTS.md styr arbetssättet (`docs/BYGG-SJALV.md`).
+- **Tema:** standardtemat är grundlayouten från utställningsappen (mörkt sidhuvud, kort, rundade knappar, bottenmeny på mobil, Archivo + Inter, mörkt läge). Färger, typsnitt, namn och logga är variabler i `ui/config.js`, och sidhuvud, logga, beredskapsruta och sidfot kan bytas mot egna delar (`docs/TEMA.md`). Paket har aldrig eget utseende.
 - **Säkerhet:** all data är text; `textContent`, aldrig rå `innerHTML`. Rummet identifieras av SHA-256 av nyckeln. Ingen förbundsbranding.
 - **Arbetssätt:** trunk based direkt på `main` med många små commits. **BDD** med Gherkin på svenska i `features/` och `packs/<id>/features/`, **TDD** med `node:test` där testnamnet är scenariots namn (kontrolleras av `npm test`). README, AGENTS.md och CLAUDE.md uppdateras i samma commit som ändringen.
 - **Licens:** MPL 2.0. Idrottsspecifikt i egna filer får licensieras fritt; ändringar i skalets filer delas tillbaka.

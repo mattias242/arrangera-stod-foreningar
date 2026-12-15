@@ -8,6 +8,7 @@ Lovable bygger webbappar i React, Vite och Tailwind med Supabase som databas och
 - **Datalagret** (`arrangera-stod-foreningar/store`): lokal lagring först och synk mot Supabase när nät finns.
 - **Idrottspaketen** (`arrangera-stod-foreningar/packs/<id>`), eller ditt eget paket i YAML.
 - **Databasen** (`supabase/klubbrum.sql`).
+- **Temat** (`arrangera-stod-foreningar/theme`): standardutseendet som färgvariabler, så att Lovable-appen kan se ut som skalet med föreningens färger och logga ([TEMA.md](TEMA.md)).
 - **API-beskrivningen** i OpenAPI ([openapi.yaml](openapi.yaml)) om appen ska prata med ett eget klubbrum-API i stället för Supabase.
 
 Lovable bygger bara gränssnittet. Reglerna och logiken ligger kvar i kärnan, så förbättringar kan delas tillbaka till alla (se [CONTRIBUTING.md](../CONTRIBUTING.md)).
@@ -53,6 +54,10 @@ Logg, Dokument (buildDocument, kopiera och ladda ner Markdown), AAR och Funktion
 
 Design för låg digital vana: minst 44 px tryckytor, 16 px text i fält, få steg, hög kontrast,
 allt ska gå att skriva ut. Ingen förbundslogga eller förbundsnamn i appen.
+Utseende: hämta färgerna med themeVars(resolveTheme({ name, logo, colors }).theme) från
+"arrangera-stod-foreningar/theme" och använd dem som Tailwind-färger (brand, brand-deep, accent,
+card, danger, ok). Mörkt sidhuvud med logga och föreningens namn, kort med mjuka hörn,
+rundade knappar, menyn i nederkant på mobilen, rubriker i Archivo och brödtext i Inter.
 ```
 
 ## Bra att veta

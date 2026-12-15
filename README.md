@@ -44,17 +44,18 @@ npm start             # Node-servern för drift (PORT, DB_FILE)
 
 ```
 core/        Sportneutral logik utan DOM: villkor, förfallodatum, rollförslag, checklistor, beredskap,
-             meddelanden och Ja/Nej-svar, AAR, föreningsval, mallmotor för rapporter, paketvalidering
+             meddelanden och Ja/Nej-svar, AAR, föreningsval, mallmotor för rapporter, paketvalidering,
+             tema (core/theme.js)
 store/       Datalager: lokalt först, synk via transport (eget klubbrum-API eller Supabase)
 worker/      Klubbrum-API för Cloudflare Worker + D1 (samma kod körs av Node-servern)
 server/      Node-server (även Docker-imagen) och PHP-variant för webbhotell
 supabase/    SQL för Supabase/Postgres
-ui/          Gränssnitt i ren HTML/CSS/JS, inga ramverk; ui/config.js väljer lagring
+ui/          Gränssnitt i ren HTML/CSS/JS, inga ramverk; ui/config.js väljer lagring, tema och utbytbara delar
 packs/       Ett paket per förening/idrott som YAML: orientering (utkast), allman (föreningsevenemang)
 types/       TypeScript-typer för den som bygger i React/Lovable
 features/    Gherkin på svenska för skalet; paketens egna regler i packs/<paket>/features/
 test/        node:test, ett test per scenario med samma namn
-docs/        Underlag, driftguide, Lovable-guide, bygga själv
+docs/        Underlag, driftguide, Lovable-guide, bygga själv, tema (docs/TEMA.md)
 ```
 
 ## Paket
