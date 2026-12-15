@@ -26,6 +26,10 @@
       "types": "./types/store.d.ts",
       "default": "./store/store.js"
     },
+    "./theme": {
+      "types": "./types/theme.d.ts",
+      "default": "./core/theme.js"
+    },
     "./transports": {
       "types": "./types/store.d.ts",
       "default": "./store/transports.js"
