@@ -364,3 +364,73 @@ export function newId(rand = Math.random) {
   return s;
 }
 
+// ---------- Paketvalidering ----------
+
+/** Returnerar en lista med fel. Tom lista = giltigt paket. */
+export function validatePack(pack) {
+  const errs = [];
+  if (!pack || typeof pack !== "object") return ["Paketet saknas"];
+  if (!/^[a-z0-9-]+$/.test(pack.id || "")) errs.push("id saknas eller är ogiltigt");
+  if (!pack.name) errs.push("name saknas");
+  if (!Array.isArray(pack.kinds) || !pack.kinds.length) errs.push("kinds saknas");
+  const kindIds = new Set((pack.kinds || []).map(k => k.id));
+  const roleIds = new Set();
+  for (const r of pack.roles || []) {
+    if (!r.id || !/^[A-Za-z0-9_]+$/.test(r.id)) errs.push(`Roll med ogiltigt id: ${r.id}`);
+    if (roleIds.has(r.id)) errs.push(`Dubbel roll: ${r.id}`);
+    roleIds.add(r.id);
+    if (!r.name) errs.push(`Roll ${r.id} saknar namn`);
+    const ks = r.kind == null || r.kind === "*" ? [] : [].concat(r.kind);
+    for (const k of ks) if (!kindIds.has(k)) errs.push(`Roll ${r.id} pekar på okänd typ ${k}`);
+  }
+  for (const [roleId, list] of Object.entries(pack.tasks || {})) {
+    if (!roleIds.has(roleId)) errs.push(`Uppgifter för okänd roll: ${roleId}`);
+    (list || []).forEach((t, i) => {
+      const id = taskId(roleId, i);
+      if (!["f", "u", "e"].includes(t.ph)) errs.push(`${id}: ogiltig fas ${t.ph}`);
+      if (typeof t.days !== "number") errs.push(`${id}: days måste vara ett tal`);
+      if (!t.text) errs.push(`${id}: text saknas`);
+      if (t.if != null && typeof t.if !== "function") errs.push(`${id}: if måste vara en funktion`);
+    });
+  }
+  const paramIds = new Set();
+  for (const p of pack.params || []) {
+    if (paramIds.has(p.id)) errs.push(`Dubbel parameter: ${p.id}`);
+    paramIds.add(p.id);
+    if (!["number", "select", "bool", "text"].includes(p.type)) errs.push(`Parameter ${p.id}: okänd typ ${p.type}`);
+    if (p.type === "select" && !(p.options || []).length) errs.push(`Parameter ${p.id}: options saknas`);
+  }
+  const docIds = new Set(SHELL_DOCUMENTS.map(d => d.id));
+  for (const d of pack.documents || []) {
+    if (docIds.has(d.id)) errs.push(`Dubbelt dokument-id: ${d.id}`);
+    docIds.add(d.id);
+    if (typeof d.build !== "function") errs.push(`Dokument ${d.id}: build saknas`);
+  }
+  return errs;
+}
+
+/** Standardvärden för parametrar när ett arrangemang skapas. */
+export function defaultParams(pack) {
+  const out = {};
+  for (const p of pack.params || []) {
+    if (p.default !== undefined) out[p.id] = p.default;
+    else if (p.type === "bool") out[p.id] = false;
+    else if (p.type === "select") out[p.id] = (p.options[0] && (p.options[0].id ?? p.options[0])) ?? "";
+    else if (p.type === "number") out[p.id] = 0;
+    else out[p.id] = "";
+  }
+  return out;
+}
+
+/** Normalisera värden från formulär enligt parametertyp. */
+export function coerceParams(pack, raw) {
+  const out = defaultParams(pack);
+  for (const p of pack.params || []) {
+    if (!(p.id in (raw || {}))) continue;
+    const v = raw[p.id];
+    if (p.type === "number") out[p.id] = Number(v) || 0;
+    else if (p.type === "bool") out[p.id] = v === true || v === "true" || v === "on";
+    else out[p.id] = String(v);
+  }
+  return out;
+}
