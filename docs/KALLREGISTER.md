@@ -74,8 +74,11 @@ Uppgiften får då `src`, `srcName`, `srcRef` och `srcVersion`. När förbundet 
 
 Alla 77 idrotter i RF:s förteckning (rf.se, uppdaterad 2026-11-23) finns i registret, fördelade på 77 förbund.
 
-- **48 förbund har dokument** (82 dokument): tävlingsregler, tävlingsbestämmelser, arrangörshandböcker och anvisningar. SOFT (orientering) är genomgånget. 61 dokument är kontrollerade 2026-12-15: PDF:en eller sidan är hämtad och titel, version och datum är jämförda med registret. Där filen avviker eller en nyare utgåva kan finnas står det i `not`.
-- **29 förbund har `status: ej inventerat`**. Där hittades inga regeldokument, och för en del saknas även kontrollerad webbplats (till exempel Karate, Livräddning och E-sport).
+- **51 förbund har dokument** (87 dokument): tävlingsregler, tävlingsbestämmelser, arrangörshandböcker och anvisningar. SOFT (orientering) är genomgånget.
+- **74 dokument är kontrollerade 2026-12-15**: filen eller sidan är hämtad och titel, version och datum är jämförda med registret. Nya utgåvor som hittades vid kontrollen är inlagda som en ny version sist.
+- **6 dokument har en död länk** och en `not` om det: Bordtennis och Svemo (404, ny adress inte hittad), Korpen (det nationella dokumentet är borta), Triathlon (riktlinjer TD/HD), Styrkelyft och Boxning (webbplatsen svarade inte).
+- Några sidor (Cheerleading, SAFF, Eventor) skyddas mot automatiska anrop och kunde inte hämtas med `curl`.
+- **26 förbund har `status: ej inventerat`**. Webbplatsen är kontrollerad för en del av dem, men inga regeldokument hittades. Flera förbund (bland andra Budo, Karate, Livräddning, Mångkamp, Pistolskytte, SAIF, Skateboard, Sportdykning och Vattenskidor) har ingen bekräftad webbplats i registret.
 - Där bara en äldre utgåva hittades står det i `not`.
 - PDF:erna kontrolleras med `curl` och `pdftotext` (paketet poppler-utils) i en miljö med nätåtkomst till förbundens domäner.
 

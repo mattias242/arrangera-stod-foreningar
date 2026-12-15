@@ -4,6 +4,11 @@
 
 id: casting
 namn: Svenska Castingförbundet
+webbplats: https://www.castingsport.se/
 rf-idrott: Casting
-status: ej inventerat
-dokument: []
+dokument:
+  - id: icsf-tavlingsregler
+    titel: International Tournament Rules for Casting sport (ICSF)
+    slag: regler
+    versioner:
+      - { version: "2026", från: 2026-01-01, url: "https://www.castingsport.se/wp-content/uploads/2026/04/casting-int-2026-regler.pdf", kontrollerad: 2026-12-15, not: "Internationella förbundets regler, publicerade på förbundets webbplats. Svenska tilläggsregler är inte inventerade." }

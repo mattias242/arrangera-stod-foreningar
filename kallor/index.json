@@ -87,8 +87,23 @@
       "rfSports": [
         "Bangolf"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Tävlingsbestämmelser",
+          "kind": "regler",
+          "page": "https://bangolf.se/tavling",
+          "versions": [
+            {
+              "version": "2023-04-15 rev 2026-10-18",
+              "from": "2026-10-18",
+              "url": "https://bangolf.se/download/18.4e8d03c81a163268d7d50146/1792854408140/T%C3%A4vlingsbest%C3%A4mmelser%20beslutade%20261018.pdf",
+              "checked": "2026-12-15",
+              "note": "Under revidering enligt filen; en ny version ska publiceras 2027-04-15."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "baseboll-softboll",
@@ -376,13 +391,28 @@
     {
       "id": "casting",
       "name": "Svenska Castingförbundet",
-      "site": null,
+      "site": "https://www.castingsport.se/",
       "sports": [],
       "rfSports": [
         "Casting"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "icsf-tavlingsregler",
+          "title": "International Tournament Rules for Casting sport (ICSF)",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.castingsport.se/wp-content/uploads/2026/04/casting-int-2026-regler.pdf",
+              "checked": "2026-12-15",
+              "note": "Internationella förbundets regler, publicerade på förbundets webbplats. Svenska tilläggsregler är inte inventerade."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "cheerleading",
@@ -608,7 +638,7 @@
       "id": "esport",
       "name": "Svenska E-sportförbundet",
       "short": "SESF",
-      "site": null,
+      "site": "https://www.svenskesport.se/",
       "sports": [],
       "rfSports": [
         "E-sport"
@@ -952,7 +982,7 @@
     {
       "id": "islandshast",
       "name": "Svenska Islandshästförbundet",
-      "site": null,
+      "site": "https://www.icelandichorse.se/",
       "sports": [],
       "rfSports": [
         "Islandshäst"
@@ -1301,8 +1331,36 @@
       "rfSports": [
         "Rodd"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "tavlingsreglemente",
+          "title": "Tävlingsreglemente",
+          "kind": "regler",
+          "page": "https://www.rodd.se/tavling",
+          "versions": [
+            {
+              "version": "2024-04-28",
+              "from": "2024-04-28",
+              "url": "https://www.rodd.se/download/18.4e0e456f18f37812c2ca9da5/1715161938445/T%C3%A4vlingsreglemente%202024-04-28.pdf",
+              "checked": "2026-12-15"
+            }
+          ]
+        },
+        {
+          "id": "tavlingsreglemente-bilagor",
+          "title": "Tävlingsreglemente, bilagor",
+          "kind": "regler",
+          "page": "https://www.rodd.se/tavling",
+          "versions": [
+            {
+              "version": "2026-06-22",
+              "from": "2026-06-22",
+              "url": "https://www.rodd.se/download/18.1a414dcb19f17b847db5c7f3/1783060774314/Ta%CC%88vlingsreglemente%20bilagor%202026-06-22.pdf",
+              "checked": "2026-12-15"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rugby",
@@ -1951,14 +2009,15 @@
     },
     {
       "id": "swesports",
-      "name": "SweSports",
-      "site": null,
+      "name": "Svenska Skridsko-, Kälk- och Rullidrottsförbundet",
+      "short": "SweSports",
+      "site": "https://www.swesports.org/",
       "sports": [],
       "rfSports": [
         "SweSports"
       ],
       "status": "ej inventerat",
-      "note": "Förbundets namn är inte kontrollerat.",
+      "note": "Namnet kontrollerat på swesports.org 2026-12-15. Regeldokument inte hittade.",
       "docs": []
     },
     {
@@ -2066,7 +2125,7 @@
     {
       "id": "varpa",
       "name": "Svenska Varpaförbundet",
-      "site": null,
+      "site": "https://varpa.se/",
       "sports": [],
       "rfSports": [
         "Varpa"

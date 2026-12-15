@@ -3,8 +3,10 @@
 # Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
 
 id: swesports
-namn: SweSports
+namn: Svenska Skridsko-, Kälk- och Rullidrottsförbundet
+kortnamn: SweSports
+webbplats: https://www.swesports.org/
 rf-idrott: SweSports
 status: ej inventerat
-not: Förbundets namn är inte kontrollerat.
+not: "Namnet kontrollerat på swesports.org 2026-12-15. Regeldokument inte hittade."
 dokument: []

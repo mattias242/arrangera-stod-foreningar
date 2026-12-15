@@ -6,5 +6,10 @@ id: bangolf
 namn: Svenska Bangolfförbundet
 webbplats: https://bangolf.se/
 rf-idrott: Bangolf
-status: ej inventerat
-dokument: []
+dokument:
+  - id: tavlingsbestammelser
+    titel: Tävlingsbestämmelser
+    slag: regler
+    sida: https://bangolf.se/tavling
+    versioner:
+      - { version: "2023-04-15 rev 2026-10-18", från: 2026-10-18, url: "https://bangolf.se/download/18.4e8d03c81a163268d7d50146/1792854408140/T%C3%A4vlingsbest%C3%A4mmelser%20beslutade%20261018.pdf", kontrollerad: 2026-12-15, not: "Under revidering enligt filen; en ny version ska publiceras 2027-04-15." }
