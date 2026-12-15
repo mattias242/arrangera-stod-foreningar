@@ -34,6 +34,8 @@ npm install           # YAML-tolken för paketen
 npm test              # alla tester + kontroll att varje Gherkin-scenario har ett test
 npm run dev           # http://localhost:8787 med klubbrum-API och lokal SQLite-databas
 npm run packs         # översätt packs/*/pack.yaml till pack.js efter ändringar
+npm run kallor        # kontrollera källregistret och skriv kallor/index.json
+npm run kallor:oversyn   # uppgifter som byggts mot en äldre utgåva av förbundets regler
 npm run build:cloudflare   # bygg in appen i Cloudflare-workern
 npm start             # Node-servern för drift (PORT, DB_FILE)
 ```
@@ -52,16 +54,19 @@ server/      Node-server (även Docker-imagen) och PHP-variant för webbhotell
 supabase/    SQL för Supabase/Postgres
 ui/          Gränssnitt i ren HTML/CSS/JS, inga ramverk; ui/config.js väljer lagring, tema och utbytbara delar
 packs/       Ett paket per förening/idrott som YAML: orientering (utkast), allman (föreningsevenemang)
+kallor/      Källregistret: var förbundens regler finns och vilken version som gäller (docs/KALLREGISTER.md)
 types/       TypeScript-typer för den som bygger i React/Lovable
 features/    Gherkin på svenska för skalet; paketens egna regler i packs/<paket>/features/
 test/        node:test, ett test per scenario med samma namn
-docs/        Underlag, driftguide, Lovable-guide, bygga själv, tema (docs/TEMA.md)
+docs/        Underlag, driftguide, Lovable-guide, bygga själv, tema (docs/TEMA.md), källregistret
 lovable/     Startpaketet för Lovable (React + Vite); kärnan kopieras in av npm run lovable
 ```
 
 ## Paket
 
 Ett paket är data: roller med villkor, uppgifter per roll (fas, dagar relativt arrangemangsdagen, villkor, `regelkrav` och `källa`), parametrar som visas i "Nytt arrangemang", händelsetyper, snabbmeddelanden, rapportmallar i Markdown och ordval. Se [packs/orientering/pack.yaml](packs/orientering/pack.yaml) och avsnitt 6 i underlaget.
+
+Källor hänvisar helst till **källregistret** (`källa: soft/anvisningar-ol`), så att uppgiften alltid pekar på förbundets gällande utgåva och det syns när en ny kommer. Registret innehåller inga dokument, bara hänvisningar med version, och kan användas av alla som bygger egna appar. Se [docs/KALLREGISTER.md](docs/KALLREGISTER.md).
 
 Uppgifternas id är `<roll>-<plats i listan>`. Lägg nya uppgifter sist och ta aldrig bort någon; skriv `utgången: true` i stället.
 

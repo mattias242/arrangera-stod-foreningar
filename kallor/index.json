@@ -1,0 +1,144 @@
+{
+  "format": "arrangera-kallregister/1",
+  "description": "Hänvisningar till förbundens regler, anvisningar och handböcker med gällande version. Innehåller inga dokument. Hänvisa med <förbund>/<dokument>.",
+  "federations": [
+    {
+      "id": "soft",
+      "name": "Svenska Orienteringsförbundet",
+      "short": "SOFT",
+      "site": "https://www.orientering.se/",
+      "sports": [
+        "orientering"
+      ],
+      "docs": [
+        {
+          "id": "regelverket-ol",
+          "title": "Tävlingsregler och anvisningar för orienteringslöpning",
+          "kind": "regler",
+          "page": "https://www.orientering.se/utova-och-folj/tavla/dokument-stod/regelverket/",
+          "note": "SOFT publicerar gällande utgåva i en delad mapp per gren (OL, SkidO, MTBO, PreO). Mappen har ingen versionsbeteckning; kontrollera utgåvan i filnamnet.",
+          "versions": [
+            {
+              "version": "gällande i mappen",
+              "from": "2026-12-15",
+              "url": "https://orienteringse.sharepoint.com/:f:/s/SOFT-Externt/IgDVcVtpGHawQKq7jrEaIpgrAUGsLUqcVtQ7Vo7iO1thy6E",
+              "checked": "2026-12-15"
+            }
+          ]
+        },
+        {
+          "id": "anvisningar-ol",
+          "title": "Anvisningar OL-tävlingar",
+          "kind": "anvisning",
+          "page": "https://www.orientering.se/utova-och-folj/tavla/dokument-stod/regelverket/",
+          "versions": [
+            {
+              "version": "2025",
+              "from": "2025-04-01",
+              "url": "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf",
+              "checked": "2026-12-15",
+              "note": "Senaste fristående utgåvan som hittades; nyare kan ligga i regelverksmappen."
+            }
+          ]
+        },
+        {
+          "id": "pm-arrangorer",
+          "title": "PM för orienteringsarrangörer",
+          "kind": "stöd",
+          "page": "https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/",
+          "versions": [
+            {
+              "version": "2025-12-07",
+              "from": "2025-12-07",
+              "url": "https://www.orientering.se/media/qlhhpbhf/p-m-för-orienteringsarrangörer-2025-12-07.pdf",
+              "checked": "2026-12-15"
+            }
+          ]
+        },
+        {
+          "id": "checklista-tl",
+          "title": "Checklista för tävlingsledare/tävlingskontrollant",
+          "kind": "mall",
+          "page": "https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/",
+          "versions": [
+            {
+              "version": "2024-02-28",
+              "from": "2024-02-28",
+              "url": "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx"
+            }
+          ]
+        },
+        {
+          "id": "banlaggar-pm",
+          "title": "Banläggar-PM",
+          "kind": "stöd",
+          "page": "https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/",
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2024-01-01",
+              "url": "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf",
+              "note": "Filen saknar datum; från-datumet är en uppskattning."
+            }
+          ]
+        },
+        {
+          "id": "bankontrollant-pm",
+          "title": "Bankontrollant-PM",
+          "kind": "stöd",
+          "page": "https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/",
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2024-01-01",
+              "url": "https://www.orientering.se/media/x0basjjq/bankontrollant-pm.pdf",
+              "note": "Filen saknar datum; från-datumet är en uppskattning."
+            }
+          ]
+        },
+        {
+          "id": "tl-planering",
+          "title": "TL-utbildning, planering av tävlingen",
+          "kind": "handbok",
+          "page": "https://www.orientering.se/utbildning/",
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2024-01-01",
+              "url": "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf",
+              "note": "Filen saknar datum; från-datumet är en uppskattning."
+            }
+          ]
+        },
+        {
+          "id": "tavlingsledarrapport",
+          "title": "Tävlingsledarrapport (mall)",
+          "kind": "mall",
+          "page": "https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/",
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2024-01-01",
+              "url": "https://www.orientering.se/media/kvykqgdi/tävlingsledarrapport.docx",
+              "note": "Filen saknar datum; från-datumet är en uppskattning."
+            }
+          ]
+        },
+        {
+          "id": "eventor-api",
+          "title": "Eventor, hämta data via API",
+          "kind": "api",
+          "page": "https://eventor.orientering.se/",
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2024-01-01",
+              "url": "https://eventor.orientering.se/Documents/Guide_Eventor_-_Get_data_via_API.pdf",
+              "note": "Filen saknar datum; från-datumet är en uppskattning."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

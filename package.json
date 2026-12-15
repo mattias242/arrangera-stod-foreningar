@@ -7,10 +7,12 @@
   "scripts": {
     "test": "node --test --no-warnings test/*.test.js && node scripts/scenarios.js",
     "dev": "node --no-warnings scripts/dev.js",
-    "packs": "node scripts/packs.js",
+    "packs": "node scripts/kallor.js && node scripts/packs.js",
     "start": "node --no-warnings server/node.js",
     "build:cloudflare": "node scripts/build-cloudflare.js",
-    "lovable": "node scripts/lovable-start.js"
+    "lovable": "node scripts/lovable-start.js",
+    "kallor": "node scripts/kallor.js",
+    "kallor:oversyn": "node scripts/kallor-oversyn.js"
   },
   "engines": {
     "node": ">=22.5"
@@ -48,12 +50,19 @@
       "default": "./scripts/packlib.js"
     },
     "./supabase/klubbrum.sql": "./supabase/klubbrum.sql",
-    "./ui/style.css": "./ui/style.css"
+    "./ui/style.css": "./ui/style.css",
+    "./sources": {
+      "types": "./types/sources.d.ts",
+      "default": "./core/sources.js"
+    },
+    "./kallor/index.json": "./kallor/index.json"
   },
   "files": [
     "core",
     "store",
     "packs",
+    "kallor",
+    "scripts/kallorlib.js",
     "types",
     "scripts/packlib.js",
     "supabase",

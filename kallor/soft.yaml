@@ -1,0 +1,75 @@
+# Källregister: Svenska Orienteringsförbundet (SOFT).
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit.
+# Ny utgåva: lägg till en version sist med "från:" = datum då den börjar gälla. Ta aldrig bort en version.
+# Kör `npm run kallor` efter ändringar. Se docs/KALLREGISTER.md.
+
+id: soft
+namn: Svenska Orienteringsförbundet
+kortnamn: SOFT
+webbplats: https://www.orientering.se/
+idrotter: [orientering]
+
+dokument:
+  - id: regelverket-ol
+    titel: Tävlingsregler och anvisningar för orienteringslöpning
+    slag: regler
+    sida: https://www.orientering.se/utova-och-folj/tavla/dokument-stod/regelverket/
+    not: SOFT publicerar gällande utgåva i en delad mapp per gren (OL, SkidO, MTBO, PreO). Mappen har ingen versionsbeteckning; kontrollera utgåvan i filnamnet.
+    versioner:
+      - { version: gällande i mappen, från: 2026-12-15, url: "https://orienteringse.sharepoint.com/:f:/s/SOFT-Externt/IgDVcVtpGHawQKq7jrEaIpgrAUGsLUqcVtQ7Vo7iO1thy6E", kontrollerad: 2026-12-15 }
+
+  - id: anvisningar-ol
+    titel: Anvisningar OL-tävlingar
+    slag: anvisning
+    sida: https://www.orientering.se/utova-och-folj/tavla/dokument-stod/regelverket/
+    versioner:
+      - { version: "2025", från: 2025-04-01, url: "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf", kontrollerad: 2026-12-15, not: Senaste fristående utgåvan som hittades; nyare kan ligga i regelverksmappen. }
+
+  - id: pm-arrangorer
+    titel: PM för orienteringsarrangörer
+    slag: stöd
+    sida: https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/
+    versioner:
+      - { version: 2025-12-07, från: 2025-12-07, url: "https://www.orientering.se/media/qlhhpbhf/p-m-för-orienteringsarrangörer-2025-12-07.pdf", kontrollerad: 2026-12-15 }
+
+  - id: checklista-tl
+    titel: Checklista för tävlingsledare/tävlingskontrollant
+    slag: mall
+    sida: https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/
+    versioner:
+      - { version: 2024-02-28, från: 2024-02-28, url: "https://orientering.se/media/g45g5tir/checklista-fo-r-ta-vlingsledare-ta-vlingskontrollant-20240228.docx" }
+
+  - id: banlaggar-pm
+    titel: Banläggar-PM
+    slag: stöd
+    sida: https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/
+    versioner:
+      - { version: odaterad, från: 2024-01-01, url: "https://www.orientering.se/media/ar3azwqh/banläggar-pm.pdf", not: Filen saknar datum; från-datumet är en uppskattning. }
+
+  - id: bankontrollant-pm
+    titel: Bankontrollant-PM
+    slag: stöd
+    sida: https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/
+    versioner:
+      - { version: odaterad, från: 2024-01-01, url: "https://www.orientering.se/media/x0basjjq/bankontrollant-pm.pdf", not: Filen saknar datum; från-datumet är en uppskattning. }
+
+  - id: tl-planering
+    titel: TL-utbildning, planering av tävlingen
+    slag: handbok
+    sida: https://www.orientering.se/utbildning/
+    versioner:
+      - { version: odaterad, från: 2024-01-01, url: "https://www.orientering.se/media/wkcbax52/tl-pass4-planering-av-tavlingen.pdf", not: Filen saknar datum; från-datumet är en uppskattning. }
+
+  - id: tavlingsledarrapport
+    titel: Tävlingsledarrapport (mall)
+    slag: mall
+    sida: https://www.orientering.se/utova-och-folj/tavla/dokument-stod/stoddokument-filer/
+    versioner:
+      - { version: odaterad, från: 2024-01-01, url: "https://www.orientering.se/media/kvykqgdi/tävlingsledarrapport.docx", not: Filen saknar datum; från-datumet är en uppskattning. }
+
+  - id: eventor-api
+    titel: Eventor, hämta data via API
+    slag: api
+    sida: https://eventor.orientering.se/
+    versioner:
+      - { version: odaterad, från: 2024-01-01, url: "https://eventor.orientering.se/Documents/Guide_Eventor_-_Get_data_via_API.pdf", not: Filen saknar datum; från-datumet är en uppskattning. }

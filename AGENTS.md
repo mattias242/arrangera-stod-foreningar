@@ -54,6 +54,7 @@ Gäller alla som bidrar till repot, människor som AI-agenter. `CLAUDE.md` pekar
 - **Villkor som data** (`villkor: { parameter: level, inte: nar }`, `minst`, `typ`, `alla`, `någon`, `ingen`), inte kod eller enbokstavsflaggor. Kod (en funktion) tillåts bara för specialfall som inte går att uttrycka som data.
 - **Rapporter som Markdown-mallar** (`mall:` med `{{ev.name}}`, `{{#log.Rapportnamn}}…{{/log.Rapportnamn}}`).
 - **Källa per uppgift** (`källa:`). Det som inte är `regelkrav: true` visas som klubbens förslag.
+- **Förbundens dokument via källregistret.** Hänvisa med `<förbund>/<dokument>` till `kallor/<förbund>.yaml` i stället för fasta adresser, och sätt `källdatum`. Registret innehåller bara hänvisningar och versioner, aldrig dokumentens text. Ta aldrig bort en version; lägg en ny sist med `från:`. Kör `npm run kallor` efter ändringar. Se `docs/KALLREGISTER.md`.
 - **Ingen förbundsbranding.** Appen utger sig aldrig för att vara förbundets.
 - **Respektera förbundens data.** Inga anrop till interna tjänster eller skrapning utan skriftligt medgivande.
 
@@ -66,12 +67,14 @@ Låg digital vana och hög medelålder: stora tryckytor (minst 44 px), 16 px i f
 ```sh
 npm install     # en gång: utvecklingsberoenden (YAML-tolken för paketen)
 npm test        # alla tester + kontroll att varje scenario har ett test
-npm run packs   # översätt packs/*/pack.yaml till pack.js
+npm run packs   # översätt packs/*/pack.yaml till pack.js (kör även npm run kallor)
+npm run kallor  # kontrollera kallor/*.yaml och skriv kallor/index.json
+npm run kallor:oversyn  # paketuppgifter byggda mot en äldre utgåva
 npm run dev     # lokal server med klubbrum-API på http://localhost:8787
 
 npm run lovable # startpaketet för Lovable -> dist/arrangera-lovable-start.zip
 
-# Guider: docs/DRIFT.md, docs/LOVABLE.md, docs/BYGG-SJALV.md, docs/TEMA.md
+# Guider: docs/DRIFT.md, docs/LOVABLE.md, docs/BYGG-SJALV.md, docs/TEMA.md, docs/KALLREGISTER.md
 ```
 
 ## Licens och bidrag

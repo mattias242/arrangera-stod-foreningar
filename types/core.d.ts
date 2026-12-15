@@ -15,7 +15,7 @@ export interface Event {
 }
 export interface Role { id: string; name: string; desc?: string; kind?: string | string[]; when?: Rule; suggested?: boolean }
 export interface Task {
-  ph: Phase; days: number; text: string; req?: boolean; assumption?: boolean; src?: string; srcName?: string;
+  ph: Phase; days: number; text: string; req?: boolean; assumption?: boolean; src?: string; srcName?: string; srcRef?: string; srcVersion?: string;
   kind?: string | string[]; if?: Rule; retired?: boolean;
 }
 export interface ResolvedTask extends Task { id: string; role: string; due: string | null }
@@ -24,7 +24,7 @@ export interface DocumentDef { id: string; name: string; to?: string | Array<{ w
 export interface Pack {
   id: string; name: string; description?: string; words?: Record<string, string>;
   orgTypes?: Array<{ id: string; name: string }>; orgs?: Array<{ name: string; type: string | null }>;
-  params?: Param[]; kinds: Array<{ id: string; name: string; src?: string; srcName?: string }>;
+  params?: Param[]; kinds: Array<{ id: string; name: string; src?: string; srcName?: string; srcRef?: string; srcVersion?: string }>;
   roles: Role[]; tasks: Record<string, Task[]>;
   logKinds?: Array<{ id: string; name: string; rep: string }>; quick?: string[];
   documents?: DocumentDef[]; aarQuestions?: Array<{ id: string; label: string }> | null;
