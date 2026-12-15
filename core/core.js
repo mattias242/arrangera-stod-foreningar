@@ -134,3 +134,38 @@ export function taskStatus(check) {
   return "open";
 }
 
+// ---------- Beredskap ----------
+
+function pct(done, total) {
+  return total === 0 ? 100 : Math.round((done / total) * 100);
+}
+
+/**
+ * Beredskapsöversikt. checks: { [taskId]: { done, na, … } }.
+ * Uppgifter markerade "ej aktuell" räknas inte.
+ */
+export function readiness(pack, ev, checks, today) {
+  checks = checks || {};
+  const tasks = allTasks(pack, ev).filter(t => taskStatus(checks[t.id]) !== "na");
+  const isDone = t => taskStatus(checks[t.id]) === "done";
+  const sum = list => {
+    const done = list.filter(isDone).length;
+    return { total: list.length, done, pct: pct(done, list.length) };
+  };
+  const byPhase = {};
+  for (const p of PHASES) byPhase[p.id] = sum(tasks.filter(t => t.ph === p.id));
+  const byRole = {};
+  for (const r of activeRoles(pack, ev)) byRole[r.id] = sum(tasks.filter(t => t.role === r.id));
+  const horizon = dueDate(today, 14);
+  const overdue = tasks.filter(t => !isDone(t) && t.due && t.due < today);
+  const upcoming = tasks.filter(t => !isDone(t) && t.due && t.due >= today && t.due <= horizon);
+  return {
+    ...sum(tasks),
+    byPhase,
+    byRole,
+    overdue,
+    upcoming,
+    daysLeft: daysLeft(ev.date, today),
+  };
+}
+
