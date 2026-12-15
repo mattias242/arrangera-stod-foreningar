@@ -66,7 +66,10 @@ test("Borttagna dokument synkas som borttagna", async () => {
 test("Statiska filer hämtas vid fast commit", async () => {
   let asked;
   const env = { DB: createD1(), ASSETS_BASE: "https://raw.example/repo/abc123" };
-  const res = await handle(new Request("https://x.test/"), env, {
+  const root = await handle(new Request("https://x.test/"), env);
+  assert.equal(root.status, 302);
+  assert.equal(root.headers.get("location"), "/ui/");
+  const res = await handle(new Request("https://x.test/ui/"), env, {
     fetch: async url => { asked = url; return new Response("<!doctype html>", { status: 200 }); },
   });
   assert.equal(asked, "https://raw.example/repo/abc123/ui/index.html");

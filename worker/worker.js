@@ -86,7 +86,8 @@ async function api(request, env, url) {
 
 async function asset(url, env, fetchFn) {
   let path = url.pathname;
-  if (path === "/" || path === "") path = "/ui/index.html";
+  if (path === "/" || path === "") return new Response(null, { status: 302, headers: { location: "/ui/", ...SECURITY } });
+  if (path === "/ui/" || path === "/ui") path = "/ui/index.html";
   if (path.includes("..") || !/^\/(ui|core|packs|store)\/[A-Za-z0-9_\-/.]+$/.test(path)) {
     return new Response("Hittades inte", { status: 404, headers: SECURITY });
   }

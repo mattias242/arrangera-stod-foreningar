@@ -34,7 +34,9 @@ function makeStore() {
 
 function makeTransport(key) {
   if (config.supabase) return supabaseTransport({ client: supabaseRestClient(config.supabase), key });
-  return httpTransport({ key, base: config.api || "", fetch: (url, init) => fetch(url, init) });
+  // Utan egen adress ligger API:t en nivå upp från ui/, så att appen även fungerar i en undermapp.
+  const base = config.api || new URL("..", location.href).href.replace(/\/$/, "");
+  return httpTransport({ key, base, fetch: (url, init) => fetch(url, init) });
 }
 
 function myKey() {

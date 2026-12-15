@@ -1,0 +1,13 @@
+# Kopiera till webbrotens .htaccess (Apache, vanligt på svenska webbhotell). Se docs/DRIFT.md.
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^$ ui/ [R=302,L]
+RewriteRule ^api/(sync|doc)$ server/php/api.php?route=$1 [QSA,L]
+# Bara appens mappar och API:t ska nås.
+RewriteRule ^(ui|core|store|packs)/ - [L]
+RewriteRule ^server/php/api\.php$ - [L]
+RewriteRule ^ - [R=404,L]
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|yaml|md|sql|toml)$">
+  Require all denied
+</FilesMatch>
