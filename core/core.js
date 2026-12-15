@@ -55,3 +55,82 @@ export function word(pack, key) {
   return (pack && pack.words && pack.words[key]) || DEFAULT_WORDS[key] || key;
 }
 
+// ---------- Roller ----------
+
+function kindMatches(spec, kind) {
+  if (spec == null || spec === "*") return true;
+  if (Array.isArray(spec)) return spec.includes(kind);
+  return spec === kind;
+}
+
+function safeWhen(fn, ev) {
+  if (typeof fn !== "function") return true;
+  try { return !!fn(ev); } catch { return false; }
+}
+
+/** Alla roller som hör till arrangemangets typ, med flagga om de föreslås utifrån parametrarna. */
+export function rolesForKind(pack, ev) {
+  return (pack.roles || [])
+    .filter(r => kindMatches(r.kind, ev.kind))
+    .map(r => ({ ...r, suggested: safeWhen(r.when, ev) }));
+}
+
+/** Föreslagna roller (förslag, inte krav). */
+export function suggestedRoles(pack, ev) {
+  return rolesForKind(pack, ev).filter(r => r.suggested);
+}
+
+/**
+ * Aktiva roller: föreslagna roller som inte valts bort, plus roller som föreningen
+ * uttryckligen lagt till (ev.addRoles) trots att de inte föreslogs.
+ */
+export function activeRoles(pack, ev) {
+  const skip = new Set(ev.skipRoles || []);
+  const add = new Set(ev.addRoles || []);
+  return rolesForKind(pack, ev).filter(r => !skip.has(r.id) && (r.suggested || add.has(r.id)));
+}
+
+// ---------- Uppgifter ----------
+
+export function taskId(roleId, index) {
+  return `${roleId}-${index}`;
+}
+
+/** Gäller uppgiften för arrangemanget? */
+export function taskApplies(task, ev) {
+  if (!task || task.retired) return false;
+  if (!kindMatches(task.kind, ev.kind)) return false;
+  return safeWhen(task.if, ev);
+}
+
+/** Uppgifter för en roll, med stabila id och förfallodatum. Utgångna och ej gällande filtreras bort. */
+export function tasksForRole(pack, ev, roleId) {
+  const list = (pack.tasks && pack.tasks[roleId]) || [];
+  const out = [];
+  list.forEach((t, i) => {
+    if (!taskApplies(t, ev)) return;
+    out.push({
+      ...t,
+      id: taskId(roleId, i),
+      role: roleId,
+      due: dueDate(ev.date, t.days),
+    });
+  });
+  return out;
+}
+
+/** Alla uppgifter för aktiva roller, sorterade på fas och förfallodatum. */
+export function allTasks(pack, ev) {
+  const order = { f: 0, u: 1, e: 2 };
+  return activeRoles(pack, ev)
+    .flatMap(r => tasksForRole(pack, ev, r.id))
+    .sort((a, b) => (order[a.ph] - order[b.ph]) || ((a.days || 0) - (b.days || 0)));
+}
+
+export function taskStatus(check) {
+  if (!check) return "open";
+  if (check.na) return "na";
+  if (check.done) return "done";
+  return "open";
+}
+
