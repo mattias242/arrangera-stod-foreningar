@@ -63,3 +63,7 @@ Låg digital vana och hög medelålder: stora tryckytor (minst 44 px), 16 px i f
 npm test        # alla tester + kontroll att varje scenario har ett test
 npm run dev     # lokal server med klubbrum-API på http://localhost:8787
 ```
+
+## Licens och bidrag
+
+Repot är under MPL 2.0. Idrottsspecifikt läggs i egna filer under `packs/`; generella förbättringar görs i skalet och delas tillbaka. Se [CONTRIBUTING.md](CONTRIBUTING.md).
