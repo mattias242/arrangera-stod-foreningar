@@ -1,0 +1,15 @@
+# Källregister: Svenska Brottningsförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: brottning
+namn: Svenska Brottningsförbundet
+webbplats: https://www.swedewrestling.se/
+rf-idrott: Brottning
+
+dokument:
+  - id: arrangera-tavling
+    titel: Att arrangera en tävling
+    slag: handbok
+    versioner:
+      - { version: "2023-09", från: 2023-09-01, url: "https://www.swedewrestling.se/download/18.62fd98b918b62a7661813bb8/1698225290746/Att%20arrangera%20en%20t%C3%A4vling%20sep%202023.pdf" }

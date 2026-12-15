@@ -17,13 +17,16 @@ export function registerFromYaml(text) {
   let y;
   try { y = parse(text); } catch (e) { return { register: null, errors: [`YAML-fel: ${e.message.split("\n")[0]}`] }; }
   if (!y || typeof y !== "object") return { register: null, errors: ["Registret är tomt"] };
-  known(y, ["id", "namn", "kortnamn", "webbplats", "idrotter", "dokument"], "förbund", errs);
+  known(y, ["id", "namn", "kortnamn", "webbplats", "idrotter", "rf-idrott", "status", "not", "dokument"], "förbund", errs);
   const register = {
     id: y.id,
     name: y.namn,
     ...(y.kortnamn ? { short: y.kortnamn } : {}),
     site: y.webbplats || null,
     sports: y.idrotter || [],
+    ...(y["rf-idrott"] ? { rfSports: [].concat(y["rf-idrott"]) } : {}),
+    ...(y.status ? { status: y.status } : {}),
+    ...(y.not ? { note: y.not } : {}),
     docs: (y.dokument || []).map((d, i) => {
       known(d, ["id", "titel", "slag", "sida", "versioner", "not"], `dokument[${i}]`, errs);
       return {

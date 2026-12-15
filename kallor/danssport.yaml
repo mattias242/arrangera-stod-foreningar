@@ -1,0 +1,15 @@
+# Källregister: Svenska Danssportförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: danssport
+namn: Svenska Danssportförbundet
+webbplats: https://www.danssport.se/
+rf-idrott: Danssport
+
+dokument:
+  - id: reglemente
+    titel: "Reglemente, generellt"
+    slag: regler
+    versioner:
+      - { version: "2026-08-01", från: 2026-08-01, url: "https://www.danssport.se/media/idsliuee/reglemente-generellt-2026-08-01.pdf" }

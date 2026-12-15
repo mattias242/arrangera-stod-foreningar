@@ -1,0 +1,20 @@
+# Källregister: Svenska Badmintonförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: badminton
+namn: Svenska Badmintonförbundet
+webbplats: https://badminton.nu/
+rf-idrott: Badminton
+
+dokument:
+  - id: tavlingsbestammelser
+    titel: Tävlingsbestämmelser (sektion E)
+    slag: regler
+    versioner:
+      - { version: "10.0", från: 2024-07-11, url: "https://badminton.nu/download/18.55f0ff98190a265f93b4e22/1720728238949/sektion%20E%20-%20T%C3%A4vlingsbest%C3%A4mmelser%2010.0.pdf" }
+  - id: spelregler
+    titel: Spelregler (sektion A)
+    slag: regler
+    versioner:
+      - { version: "5.0", från: 2024-07-11, url: "https://badminton.nu/download/18.55f0ff98190a265f93b4e1f/1720728238714/sektion%20A%20-%20Spelregler%205.0.pdf" }

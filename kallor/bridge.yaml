@@ -1,0 +1,15 @@
+# Källregister: Svenska Bridgeförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: bridge
+namn: Svenska Bridgeförbundet
+webbplats: https://www.svenskbridge.se/
+rf-idrott: Bridge
+
+dokument:
+  - id: sm-coc
+    titel: Tävlingsbestämmelser SM (Conditions of Contest)
+    slag: regler
+    versioner:
+      - { version: "2025-2026", från: 2025-11-04, url: "https://www.svenskbridge.se/sites/default/files/official_documents/25-26_sbf_sm_coc_251104.pdf" }

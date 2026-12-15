@@ -1,0 +1,20 @@
+# Källregister: Svenska Klätterförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: klattring
+namn: Svenska Klätterförbundet
+webbplats: https://www.klatterforbundet.se/
+rf-idrott: Klättring
+
+dokument:
+  - id: tavlingsreglemente
+    titel: Tävlingsreglemente
+    slag: regler
+    versioner:
+      - { version: "1.0", från: 2025-01-01, url: "https://www.klatterforbundet.se/wp-content/uploads/2025/01/Tavlingsreglemente-v1.0.pdf" }
+  - id: sakra-tavlingar
+    titel: Rekommendationer för säkra tävlingar
+    slag: stöd
+    versioner:
+      - { version: "2014", från: 2014-02-01, url: "https://www.klatterforbundet.se/app/uploads/2014/02/TK_Rekommendationer_for_sakra_tavlingar.pdf" }

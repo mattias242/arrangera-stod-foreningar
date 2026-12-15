@@ -1,0 +1,20 @@
+# Källregister: Svenska Ishockeyförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: ishockey
+namn: Svenska Ishockeyförbundet
+webbplats: https://www.swehockey.se/
+rf-idrott: Ishockey
+
+dokument:
+  - id: sb
+    titel: Svensk ishockeys bestämmelser (SB)
+    slag: regler
+    versioner:
+      - { version: 2025-2026 version 260122, från: 2026-01-22, url: "https://www.swehockey.se/media/meqh24ft/sb-2025-2026-version-260122.pdf" }
+  - id: andringar-tb
+    titel: Ändringar i tävlingsbestämmelser
+    slag: stöd
+    versioner:
+      - { version: "2026-2027", från: 2026-07-01, url: "https://www.swehockey.se/media/rvun5gy3/aendringar-i-taevlingsbestaemmelser-2026-2027.pdf" }

@@ -30,6 +30,7 @@ namn: Svenska Orienteringsförbundet
 kortnamn: SOFT
 webbplats: https://www.orientering.se/
 idrotter: [orientering]
+rf-idrott: Orientering             # idrottens namn i RF:s förteckning
 dokument:
   - id: anvisningar-ol              # stabilt, ändras aldrig
     titel: Anvisningar OL-tävlingar
@@ -42,7 +43,11 @@ dokument:
 - **Gällande version** är den senaste vars `från` har passerats. En kommande utgåva kan alltså läggas in i förväg.
 - **Ta aldrig bort en version.** Lägg en ny sist. Appar som byggts mot en äldre version ska kunna se vad som ändrats.
 - `kontrollerad` är datumet då någon senast såg att länken och versionen stämde. Saknas den är uppgiften inte kontrollerad.
-- `not` förklarar osäkerheter, till exempel att en fil saknar datum.
+- `not` förklarar osäkerheter, till exempel att en fil saknar datum. Det går också att ange `not` för hela förbundet.
+- `version: löpande` används när adressen är en webbsida som förbundet själv håller aktuell.
+- Ett förbund vars dokument inte har letats fram ännu har `status: ej inventerat` och `dokument: []`.
+
+`kallor/rf-idrotter.txt` är RF:s förteckning över idrotter. Ett test kontrollerar att varje idrott finns hos precis ett förbund via `rf-idrott`.
 
 Kör `npm run kallor` efter ändringar. Det kontrollerar filerna och skriver `kallor/index.json`. Ett test stoppar om index.json inte är i takt med YAML-filerna.
 
@@ -67,8 +72,10 @@ Uppgiften får då `src`, `srcName`, `srcRef` och `srcVersion`. När förbundet 
 
 ## Status
 
-| Förbund | Status |
-|---|---|
-| `soft` (orientering) | 9 dokument. Regelverket ligger numera i SOFT:s delade mappar per gren, så filnamnen där visar utgåvan. |
+Alla 77 idrotter i RF:s förteckning (rf.se, uppdaterad 2026-11-23) finns i registret, fördelade på 77 förbund.
 
-Nästa steg är att lägga in fler av RF:s specialförbund, ett i taget, med regler och arrangörsstöd. Förbund som vill underhålla sin egen fil är välkomna.
+- **40 förbund har dokument** (69 dokument): tävlingsregler, tävlingsbestämmelser, arrangörshandböcker och anvisningar. SOFT (orientering) är genomgånget; övriga är hittade via webbsökning 2026-12-15 och har ingen `kontrollerad`.
+- **37 förbund har `status: ej inventerat`**. Där hittades inga regeldokument vid sökningen, och för en del saknas även kontrollerad webbplats (till exempel Bowling, Karate, Livräddning och E-sport).
+- Där bara en äldre utgåva hittades står det i `not`.
+
+Nästa steg: gå igenom förbunden med status `ej inventerat`, helst tillsammans med förbunden själva, och sätta `kontrollerad` när ett dokument är genomläst.

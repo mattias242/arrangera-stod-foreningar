@@ -1,0 +1,15 @@
+# Källregister: Svenska Boxningsförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: boxning
+namn: Svenska Boxningsförbundet
+webbplats: https://swebox.se/
+rf-idrott: Boxning
+
+dokument:
+  - id: svenska-regler
+    titel: Sammanställning av svenska regler
+    slag: regler
+    versioner:
+      - { version: "2026-04", från: 2026-04-01, url: "https://swebox.se/wp-content/uploads/2026/04/Bilaga-4-Sammanstallning-svenska-regler.pdf", not: Publicerad som bilaga 4. }

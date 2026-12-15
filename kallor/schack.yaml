@@ -1,0 +1,15 @@
+# Källregister: Sveriges Schackförbund.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: schack
+namn: Sveriges Schackförbund
+webbplats: https://schack.se/
+rf-idrott: Schack
+
+dokument:
+  - id: tavlingsbestammelser
+    titel: Tävlingsbestämmelser
+    slag: regler
+    versioner:
+      - { version: "2024-2025", från: 2024-08-27, url: "https://schack.se/wp-content/uploads/2024/08/TB-2024-2025_2024-08-27_slutgiltig.pdf", not: Senaste utgåvan som hittades; nyare kan finnas. }

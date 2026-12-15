@@ -1,0 +1,15 @@
+# Källregister: Svenska Handbollförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: handboll
+namn: Svenska Handbollförbundet
+webbplats: https://svenskhandboll.se/
+rf-idrott: Handboll
+
+dokument:
+  - id: tbbu
+    titel: Tävlingsbestämmelser för barn och ungdom (TBBU)
+    slag: regler
+    versioner:
+      - { version: "2024-2025", från: 2024-07-02, url: "https://svenskhandboll.se/download/18.3d9dcb141906e6e05d31d109/1719937646639/2024-07-02%20TBBU%202024-2025,%20inklusive%20bilagor.pdf", not: Senaste utgåvan som hittades; nyare säsong kan finnas. }

@@ -1,0 +1,20 @@
+# Källregister: Svensk Simidrott.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: simidrott
+namn: Svensk Simidrott
+webbplats: https://svensksimidrott.se/
+rf-idrott: Simidrott
+
+dokument:
+  - id: regler-oppet-vatten
+    titel: Regler för öppet vatten
+    slag: regler
+    versioner:
+      - { version: löpande, från: 2026-12-15, url: "https://svensksimidrott.se/om-oss/styrande-dokument/stadgar-och-regler/regler-simidrotterna/oppet-vatten", not: Webbsida som förbundet håller aktuell. }
+  - id: kungorelse
+    titel: Kungörelse om regeländringar
+    slag: stöd
+    versioner:
+      - { version: "2026-03", från: 2026-03-01, url: "https://svensksimidrott.se/download/18.3b36c2c119d0542fd125f2d1/1774134070874/SSF%20Kung%C3%B6relse%202026-03.pdf" }

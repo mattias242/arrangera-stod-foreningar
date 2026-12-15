@@ -1,0 +1,79 @@
+# Idrotter i RF:s förteckning "Hitta inom idrottsrörelsen" (rf.se, sidan uppdaterad 2026-11-23).
+# Varje rad ska finnas som rf-idrott i något kallor/<förbund>.yaml. Testas av npm test.
+Akademisk Idrott
+Amerikansk Fotboll/Flaggfotboll/Landhockey
+Badminton
+Bandy
+Bangolf
+Baseboll och Softboll
+Basket
+Biljard
+Bilsport
+Bordtennis
+Boule
+Bowling
+Boxning
+Bridge
+Brottning
+Budo & Kampsport
+Bågskytte
+Casting
+Cheerleading
+Cricket
+Curling
+Cykel
+Danssport
+Dart
+Draghundsport
+Dragkamp
+Dövidrott
+E-sport
+Flygsport
+Fotboll
+Friidrott
+Frisbee
+Funktionell fitness
+Fäktning
+Golf
+Gymnastik
+Handboll
+Innebandy
+Ishockey
+Islandshäst
+Issegling
+Judo
+Kanot
+Karate
+Klättring
+Konståkning
+Korpen
+Livräddning
+Motorcykel och Snöskoter
+Mångkamp
+Orientering
+Padel
+Parasport
+Pickleball
+Pistolskytte
+Ridsport
+Rodd
+Rugby
+Schack
+Segling
+Simidrott
+Skateboard
+Skidor
+Skidskytte
+Skolidrott
+Skyttesport
+Sportdykning
+Squash
+Styrkelyft
+SweSports
+Taekwondo
+Tennis
+Triathlon
+Tyngdlyftning
+Varpa
+Vattenskidor och Wakeboard
+Volleyboll

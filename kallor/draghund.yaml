@@ -1,0 +1,15 @@
+# Källregister: Svenska Draghundsportförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: draghund
+namn: Svenska Draghundsportförbundet
+webbplats: https://draghundsport.se/
+rf-idrott: Draghundsport
+
+dokument:
+  - id: ifss-race-rules
+    titel: IFSS Race Rules (internationella tävlingsregler)
+    slag: regler
+    versioner:
+      - { version: "2026-2028", från: 2026-07-29, url: "https://sleddogsport.net/library/Documents/Regulations/Race%20Rules/IFSS_Race_Rules_2026_2028_29072026.pdf", not: Internationella förbundets regler. Nationella tilläggsregler är inte inventerade. }

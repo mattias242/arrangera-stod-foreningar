@@ -2,6 +2,8 @@
 // Ingen DOM och inga nätverksanrop. Registret innehåller aldrig själva dokumenten, bara hänvisningar.
 
 export const DOC_KINDS = ["regler", "anvisning", "handbok", "mall", "stöd", "api"];
+/** Ett förbund utan status är inventerat. "ej inventerat" betyder att dokumenten inte har letats fram ännu. */
+export const REGISTER_STATUS = ["ej inventerat"];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const URL_RE = /^https?:\/\//;
 
@@ -21,6 +23,8 @@ export function validateRegister(r) {
   if (!r.id) errs.push("förbund: id saknas");
   if (!r.name) errs.push("förbund: namn saknas");
   if (r.site && !URL_RE.test(r.site)) errs.push("förbund: webbplats måste vara en adress");
+  if (r.status && !REGISTER_STATUS.includes(r.status)) errs.push(`förbund: okänd status "${r.status}" (använd ${REGISTER_STATUS.join(", ")} eller ingen)`);
+  if (!(r.docs || []).length && r.status !== "ej inventerat") errs.push('förbund: inga dokument; ange status "ej inventerat" tills dokumenten har letats fram');
   const seen = new Set();
   (r.docs || []).forEach((d, i) => {
     const where = `dokument[${i}]${d.id ? ` (${d.id})` : ""}`;

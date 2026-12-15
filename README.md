@@ -54,7 +54,7 @@ server/      Node-server (även Docker-imagen) och PHP-variant för webbhotell
 supabase/    SQL för Supabase/Postgres
 ui/          Gränssnitt i ren HTML/CSS/JS, inga ramverk; ui/config.js väljer lagring, tema och utbytbara delar
 packs/       Ett paket per förening/idrott som YAML: orientering (utkast), allman (föreningsevenemang)
-kallor/      Källregistret: var förbundens regler finns och vilken version som gäller (docs/KALLREGISTER.md)
+kallor/      Källregistret: alla RF:s specialförbund, var deras regler finns och vilken version som gäller (docs/KALLREGISTER.md)
 types/       TypeScript-typer för den som bygger i React/Lovable
 features/    Gherkin på svenska för skalet; paketens egna regler i packs/<paket>/features/
 test/        node:test, ett test per scenario med samma namn

@@ -6,7 +6,16 @@ Egenskap: Källregister för förbundens regler
   och version från registret. När förbundet ger ut en ny version ser varje app vad som ska ses över.
 
   Scenario: Källregistret är giltigt
-    Så har varje förbund i källregistret id, namn och dokument med minst en version
+    Så har varje förbund i källregistret id och namn
+    Och varje inventerat förbund har dokument med minst en version
+
+  Scenario: Förbund som inte är inventerade saknar dokument men är markerade
+    Givet ett förbund utan dokument
+    Så är registret giltigt bara om förbundet har status "ej inventerat"
+
+  Scenario: Alla idrotter i RF:s förteckning finns i källregistret
+    Givet listan över idrotter i RF:s förteckning (kallor/rf-idrotter.txt)
+    Så finns varje idrott hos precis ett förbund i källregistret
 
   Scenario: Gällande version är den senaste som börjat gälla
     Givet ett dokument med en version från 2025 och en som börjar gälla 2027

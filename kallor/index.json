@@ -3,12 +3,1437 @@
   "description": "Hänvisningar till förbundens regler, anvisningar och handböcker med gällande version. Innehåller inga dokument. Hänvisa med <förbund>/<dokument>.",
   "federations": [
     {
+      "id": "badminton",
+      "name": "Svenska Badmintonförbundet",
+      "site": "https://badminton.nu/",
+      "sports": [],
+      "rfSports": [
+        "Badminton"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Tävlingsbestämmelser (sektion E)",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "10.0",
+              "from": "2024-07-11",
+              "url": "https://badminton.nu/download/18.55f0ff98190a265f93b4e22/1720728238949/sektion%20E%20-%20T%C3%A4vlingsbest%C3%A4mmelser%2010.0.pdf"
+            }
+          ]
+        },
+        {
+          "id": "spelregler",
+          "title": "Spelregler (sektion A)",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "5.0",
+              "from": "2024-07-11",
+              "url": "https://badminton.nu/download/18.55f0ff98190a265f93b4e1f/1720728238714/sektion%20A%20-%20Spelregler%205.0.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bagskytte",
+      "name": "Svenska Bågskytteförbundet",
+      "site": "https://www.bagskytte.se/",
+      "sports": [],
+      "rfSports": [
+        "Bågskytte"
+      ],
+      "docs": [
+        {
+          "id": "bok-2",
+          "title": "Tävlingsregler, bok 2 (ändringar)",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2022-06-19",
+              "from": "2022-06-19",
+              "url": "https://www.bagskytte.se/download/18.7d308101185c4e90e3913e7a/1674128896699/SBF%20Bok%202%20%C3%A4ndringar%2020220619.pdf",
+              "note": "Senaste utgåvan som hittades; nyare kan finnas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bandy",
+      "name": "Svenska Bandyförbundet",
+      "site": "https://svenskbandy.se/",
+      "sports": [],
+      "rfSports": [
+        "Bandy"
+      ],
+      "status": "ej inventerat",
+      "note": "Regelboken hittades bara som distriktskopia av 2022/23 års utgåva.",
+      "docs": []
+    },
+    {
+      "id": "bangolf",
+      "name": "Svenska Bangolfförbundet",
+      "site": "https://bangolf.se/",
+      "sports": [],
+      "rfSports": [
+        "Bangolf"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "baseboll-softboll",
+      "name": "Svenska Baseboll- och Softbollförbundet",
+      "site": "https://baseboll-softboll.se/",
+      "sports": [],
+      "rfSports": [
+        "Baseboll och Softboll"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Tävlingsbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2019",
+              "from": "2019-01-01",
+              "url": "https://Baseboll-softboll.se/download/18.42b8a9cb184849f5a90c66ac/1669103144472/tb2019.pdf",
+              "note": "Senaste utgåvan som hittades; nyare kan finnas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basket",
+      "name": "Svenska Basketbollförbundet",
+      "short": "SBBF",
+      "site": "https://www.basket.se/",
+      "sports": [],
+      "rfSports": [
+        "Basket"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Tävlingsbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-2026",
+              "from": "2025-09-16",
+              "url": "https://www.basket.se/wp-content/uploads/2025/09/SBBF-Tavlingsbestammelser-2025-2026_250916.pdf"
+            }
+          ]
+        },
+        {
+          "id": "easy-basket",
+          "title": "Bestämmelser för tävlingsverksamhet Easy Basket",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-04-11",
+              "from": "2025-04-11",
+              "url": "https://www.basket.se/wp-content/uploads/2025/04/Bestammelser-for-tavlingsverksamhet-Easy-Basket-2025-04-11.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biljard",
+      "name": "Svenska Biljardförbundet",
+      "site": "https://www.biljardforbundet.se/",
+      "sports": [],
+      "rfSports": [
+        "Biljard"
+      ],
+      "docs": [
+        {
+          "id": "tb-carambole",
+          "title": "Tävlingsbestämmelser Carambole",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.biljardforbundet.se/download/18.4fc1922119b7dd7c5545458a/1767611547948/T%C3%A4vlingsbest%C3%A4mmelser%20Carambole%202026.pdf"
+            }
+          ]
+        },
+        {
+          "id": "poolbestammelser",
+          "title": "Nationella poolbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2023-11-09",
+              "from": "2023-11-09",
+              "url": "https://www.biljardforbundet.se/download/18.4120c6d418baba197c54b335/1699607267780/Nationella%20poolbest%C3%A4mmelser%202023-11-09.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bordtennis",
+      "name": "Svenska Bordtennisförbundet",
+      "short": "SBTF",
+      "site": "https://sbtf.se/",
+      "sports": [],
+      "rfSports": [
+        "Bordtennis"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsregler",
+          "title": "Tävlingsregler",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2024-06",
+              "from": "2024-06-01",
+              "url": "https://sbtf.se/wp-content/uploads/2024/06/SBTF-Tavlingsregler.pdf",
+              "note": "Förbundsstyrelsen beslutade om svenska tävlingsregler i maj 2026 (FBS 2026-2); kontrollera om en ny utgåva finns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boule",
+      "name": "Svenska Bouleförbundet",
+      "site": "https://www.svenskboule.se/",
+      "sports": [],
+      "rfSports": [
+        "Boule"
+      ],
+      "docs": [
+        {
+          "id": "tb-allmanna",
+          "title": "Tävlingsbestämmelser, allmänna",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026-01-01",
+              "from": "2026-01-01",
+              "url": "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7574/1767129156985/TB%20Allm%C3%A4nna%20ver%202026-01-01.pdf"
+            }
+          ]
+        },
+        {
+          "id": "tb-sm",
+          "title": "Tävlingsbestämmelser SM",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026-01-01",
+              "from": "2026-01-01",
+              "url": "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7575/1767129157059/TB%20SM%20ver%202026-01-01.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bowling",
+      "name": "Svenska Bowlingförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Bowling"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "boxning",
+      "name": "Svenska Boxningsförbundet",
+      "site": "https://swebox.se/",
+      "sports": [],
+      "rfSports": [
+        "Boxning"
+      ],
+      "docs": [
+        {
+          "id": "svenska-regler",
+          "title": "Sammanställning av svenska regler",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026-04",
+              "from": "2026-04-01",
+              "url": "https://swebox.se/wp-content/uploads/2026/04/Bilaga-4-Sammanstallning-svenska-regler.pdf",
+              "note": "Publicerad som bilaga 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Svenska Bridgeförbundet",
+      "site": "https://www.svenskbridge.se/",
+      "sports": [],
+      "rfSports": [
+        "Bridge"
+      ],
+      "docs": [
+        {
+          "id": "sm-coc",
+          "title": "Tävlingsbestämmelser SM (Conditions of Contest)",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-2026",
+              "from": "2025-11-04",
+              "url": "https://www.svenskbridge.se/sites/default/files/official_documents/25-26_sbf_sm_coc_251104.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brottning",
+      "name": "Svenska Brottningsförbundet",
+      "site": "https://www.swedewrestling.se/",
+      "sports": [],
+      "rfSports": [
+        "Brottning"
+      ],
+      "docs": [
+        {
+          "id": "arrangera-tavling",
+          "title": "Att arrangera en tävling",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "2023-09",
+              "from": "2023-09-01",
+              "url": "https://www.swedewrestling.se/download/18.62fd98b918b62a7661813bb8/1698225290746/Att%20arrangera%20en%20t%C3%A4vling%20sep%202023.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budo",
+      "name": "Svenska Budo & Kampsportsförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Budo & Kampsport"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "casting",
+      "name": "Svenska Castingförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Casting"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "cheerleading",
+      "name": "Svenska Cheerleadingförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Cheerleading"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "cricket",
+      "name": "Svenska Cricketförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Cricket"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "curling",
+      "name": "Svenska Curlingförbundet",
+      "site": "https://www.curling.se/",
+      "sports": [],
+      "rfSports": [
+        "Curling"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "cykel",
+      "name": "Svenska Cykelförbundet",
+      "short": "SCF",
+      "site": "https://scf.se/",
+      "sports": [],
+      "rfSports": [
+        "Cykel"
+      ],
+      "docs": [
+        {
+          "id": "motionslopp",
+          "title": "Motionsloppsriktlinjer (samling)",
+          "kind": "anvisning",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026 v2",
+              "from": "2026-05-01",
+              "url": "https://scf.se/forbundet/wp-content/uploads/sites/9/2026/05/SCF-Motionsloppsriktlinjer-samling-2026_vers2.pdf"
+            }
+          ]
+        },
+        {
+          "id": "tavlingsregler-gravel",
+          "title": "Tävlingsregler gravel",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-04-01",
+              "url": "https://scf.se/forbundet/wp-content/uploads/sites/9/2026/04/SCF-Tavlingsregler-Gravel-2026_2.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "danssport",
+      "name": "Svenska Danssportförbundet",
+      "site": "https://www.danssport.se/",
+      "sports": [],
+      "rfSports": [
+        "Danssport"
+      ],
+      "docs": [
+        {
+          "id": "reglemente",
+          "title": "Reglemente, generellt",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026-08-01",
+              "from": "2026-08-01",
+              "url": "https://www.danssport.se/media/idsliuee/reglemente-generellt-2026-08-01.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dart",
+      "name": "Svenska Dartförbundet",
+      "site": "https://dart.se/",
+      "sports": [],
+      "rfSports": [
+        "Dart"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "dovidrott",
+      "name": "Svenska Dövidrottsförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Dövidrott"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "draghund",
+      "name": "Svenska Draghundsportförbundet",
+      "site": "https://draghundsport.se/",
+      "sports": [],
+      "rfSports": [
+        "Draghundsport"
+      ],
+      "docs": [
+        {
+          "id": "ifss-race-rules",
+          "title": "IFSS Race Rules (internationella tävlingsregler)",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026-2028",
+              "from": "2026-07-29",
+              "url": "https://sleddogsport.net/library/Documents/Regulations/Race%20Rules/IFSS_Race_Rules_2026_2028_29072026.pdf",
+              "note": "Internationella förbundets regler. Nationella tilläggsregler är inte inventerade."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragkamp",
+      "name": "Svenska Dragkampförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Dragkamp"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "esport",
+      "name": "Svenska E-sportförbundet",
+      "short": "SESF",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "E-sport"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "faktning",
+      "name": "Svenska Fäktförbundet",
+      "site": "https://svenskfaktning.se/",
+      "sports": [],
+      "rfSports": [
+        "Fäktning"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "flygsport",
+      "name": "Svenska Flygsportförbundet",
+      "short": "FSF",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Flygsport"
+      ],
+      "docs": [
+        {
+          "id": "generella-tavlingsregler",
+          "title": "Generella tävlingsregler",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-01-01",
+              "from": "2025-01-01",
+              "url": "https://ballong.org/drupal/system/files/generella_tavlingsregler_for_fsf_giltiga_fran_2025-01-01.pdf",
+              "note": "Publicerad hos Svenska Ballongfederationen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fotboll",
+      "name": "Svenska Fotbollförbundet",
+      "short": "SvFF",
+      "site": "https://www.svenskfotboll.se/",
+      "sports": [],
+      "rfSports": [
+        "Fotboll"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "friidrott",
+      "name": "Svenska Friidrottsförbundet",
+      "short": "SFIF",
+      "site": "https://www.friidrott.se/",
+      "sports": [],
+      "rfSports": [
+        "Friidrott"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsregler",
+          "title": "Tävlingsregler för friidrott",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.friidrott.se/media/hiljffil/ta-vlingsregler-friidrott-2026.pdf",
+              "note": "Ett remissunderlag för nya tävlingsregler publicerades i juni 2026."
+            }
+          ]
+        },
+        {
+          "id": "guide-arrangorer",
+          "title": "Guide för tävlingsarrangörer",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2024-01-01",
+              "url": "https://www.friidrott.se/media/sjicpojg/guide-for-tavlingsarrangorer.pdf",
+              "note": "Filen saknar datum; från-datumet är en uppskattning."
+            }
+          ]
+        },
+        {
+          "id": "handbok-paraklasser",
+          "title": "Handbok för arrangörer av friidrottstävlingar med paraklasser",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2024-01-01",
+              "url": "https://friidrott.se/media/5brcux3c/handbok-for-arrangorer-av-friidrottstavlingar-med-paraklasser-digital.pdf",
+              "note": "Filen saknar datum; från-datumet är en uppskattning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frisbee",
+      "name": "Svenska Frisbeesportförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Frisbee"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "funktionell-fitness",
+      "name": "Förbundet för funktionell fitness",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Funktionell fitness"
+      ],
+      "status": "ej inventerat",
+      "note": "Förbundets namn är inte kontrollerat.",
+      "docs": []
+    },
+    {
+      "id": "golf",
+      "name": "Svenska Golfförbundet",
+      "site": "https://www.golf.se/",
+      "sports": [],
+      "rfSports": [
+        "Golf"
+      ],
+      "docs": [
+        {
+          "id": "spel-och-tavlingshandboken",
+          "title": "Spel- och tävlingshandboken",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2024-01-01",
+              "url": "https://www.golf.se/globalassets/tavling/spel--och-tavlingshandboken.pdf",
+              "note": "Filnamnet saknar utgåva; från-datumet är en uppskattning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gymnastik",
+      "name": "Svenska Gymnastikförbundet",
+      "site": "https://www.gymnastik.se/",
+      "sports": [],
+      "rfSports": [
+        "Gymnastik"
+      ],
+      "docs": [
+        {
+          "id": "andringar-2026",
+          "title": "Sammanställning av stora ändringar i reglementena inför 2026",
+          "kind": "stöd",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.gymnastik.se/download/18.10b2fcca19b353e143097e23/1766487029642/Sammanst%C3%A4llning%20av%20stora%20%C3%A4ndringar%20i%20reglementena%20inf%C3%B6r%202026.pdf"
+            }
+          ]
+        },
+        {
+          "id": "tb-trupp",
+          "title": "Tävlingsbestämmelser trupp",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.gymnastik.se/download/18.375682c919c0e908f3768580/1770134453273/T%C3%A4vlingsbest%C3%A4mmelser%20Trupp%202026_2.pdf"
+            }
+          ]
+        },
+        {
+          "id": "tb-mag",
+          "title": "Tävlingsbestämmelser manlig artistisk gymnastik",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.gymnastik.se/download/18.7994a95119b200b1bf32bad0/1765882255658/T%C3%A4vlingsbest%C3%A4mmelser%20MAG%202026.pdf"
+            }
+          ]
+        },
+        {
+          "id": "arrangorsreglemente-hopprep",
+          "title": "Arrangörsreglemente hopprep",
+          "kind": "anvisning",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.gymnastik.se/download/18.5a7ce78219afcca950a974be/1765535797333/Arrang%C3%B6rsreglemente%20Hopprep%202026.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handboll",
+      "name": "Svenska Handbollförbundet",
+      "site": "https://svenskhandboll.se/",
+      "sports": [],
+      "rfSports": [
+        "Handboll"
+      ],
+      "docs": [
+        {
+          "id": "tbbu",
+          "title": "Tävlingsbestämmelser för barn och ungdom (TBBU)",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2024-2025",
+              "from": "2024-07-02",
+              "url": "https://svenskhandboll.se/download/18.3d9dcb141906e6e05d31d109/1719937646639/2024-07-02%20TBBU%202024-2025,%20inklusive%20bilagor.pdf",
+              "note": "Senaste utgåvan som hittades; nyare säsong kan finnas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "innebandy",
+      "name": "Svenska Innebandyförbundet",
+      "short": "SIBF",
+      "site": "https://innebandy.se/",
+      "sports": [],
+      "rfSports": [
+        "Innebandy"
+      ],
+      "docs": [
+        {
+          "id": "seriekrav-ungdom",
+          "title": "Seriekrav ungdom och juniorer",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026-2027",
+              "from": "2026-07-01",
+              "url": "https://innebandy.se/media/51qom2rk/seriekrav-ungdom-och-juniorer-sasongen-2026-2027.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ishockey",
+      "name": "Svenska Ishockeyförbundet",
+      "site": "https://www.swehockey.se/",
+      "sports": [],
+      "rfSports": [
+        "Ishockey"
+      ],
+      "docs": [
+        {
+          "id": "sb",
+          "title": "Svensk ishockeys bestämmelser (SB)",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-2026 version 260122",
+              "from": "2026-01-22",
+              "url": "https://www.swehockey.se/media/meqh24ft/sb-2025-2026-version-260122.pdf"
+            }
+          ]
+        },
+        {
+          "id": "andringar-tb",
+          "title": "Ändringar i tävlingsbestämmelser",
+          "kind": "stöd",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026-2027",
+              "from": "2026-07-01",
+              "url": "https://www.swehockey.se/media/rvun5gy3/aendringar-i-taevlingsbestaemmelser-2026-2027.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "islandshast",
+      "name": "Svenska Islandshästförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Islandshäst"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "issegling",
+      "name": "Svenska Issegelförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Issegling"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "judo",
+      "name": "Svenska Judoförbundet",
+      "site": "https://judo.se/",
+      "sports": [],
+      "rfSports": [
+        "Judo"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "kanot",
+      "name": "Svenska Kanotförbundet",
+      "site": "https://kanot.com/",
+      "sports": [],
+      "rfSports": [
+        "Kanot"
+      ],
+      "docs": [
+        {
+          "id": "allmanna-tavlingsregler",
+          "title": "Allmänna tävlingsregler",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2024-06-13",
+              "from": "2024-06-13",
+              "url": "https://kanot.com/download/18.5a4afc091903de58b7b3f1e7/1719301454170/Allma%CC%88nna%20ta%CC%88vlingsregler%202024-06-13.pdf"
+            }
+          ]
+        },
+        {
+          "id": "regler-kanotsprint",
+          "title": "Tävlingsregler kanotsprint",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026-05",
+              "from": "2026-05-05",
+              "url": "https://kanot.com/download/18.7fe708a319ddcb8246dc9050/1777989312956/TT%20Regler%20Kanotsprint.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "karate",
+      "name": "Svenska Karateförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Karate"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "klattring",
+      "name": "Svenska Klätterförbundet",
+      "site": "https://www.klatterforbundet.se/",
+      "sports": [],
+      "rfSports": [
+        "Klättring"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsreglemente",
+          "title": "Tävlingsreglemente",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "1.0",
+              "from": "2025-01-01",
+              "url": "https://www.klatterforbundet.se/wp-content/uploads/2025/01/Tavlingsreglemente-v1.0.pdf"
+            }
+          ]
+        },
+        {
+          "id": "sakra-tavlingar",
+          "title": "Rekommendationer för säkra tävlingar",
+          "kind": "stöd",
+          "page": null,
+          "versions": [
+            {
+              "version": "2014",
+              "from": "2014-02-01",
+              "url": "https://www.klatterforbundet.se/app/uploads/2014/02/TK_Rekommendationer_for_sakra_tavlingar.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "konstakning",
+      "name": "Svenska Konståkningsförbundet",
+      "site": "https://www.skatesweden.se/",
+      "sports": [],
+      "rfSports": [
+        "Konståkning"
+      ],
+      "docs": [
+        {
+          "id": "arrangorsanvisning-synkro",
+          "title": "Arrangörsanvisning nationell synkrotävling",
+          "kind": "anvisning",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-11",
+              "from": "2025-11-11",
+              "url": "https://www.skatesweden.se/download/18.1df9c4a7198bb8ccf47264dc/1762887006185/Arrang%C3%B6rsanvisning%20Nationell%20Synkrot%C3%A4vling.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korpen",
+      "name": "Korpen Svenska Motionsidrottsförbundet",
+      "site": "https://www.korpen.se/",
+      "sports": [],
+      "rfSports": [
+        "Korpen"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "livraddning",
+      "name": "Svenska Livräddningssällskapet",
+      "short": "SLS",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Livräddning"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "mangkamp",
+      "name": "Svenska Mångkampförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Mångkamp"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "padel",
+      "name": "Svenska Padelförbundet",
+      "site": "https://svenskpadel.se/",
+      "sports": [],
+      "rfSports": [
+        "Padel"
+      ],
+      "docs": [
+        {
+          "id": "tb-barn-ungdom",
+          "title": "Tävlingsbestämmelser barn och ungdom",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://svenskpadel.se/wp-content/uploads/2025/12/Tavlingsbestammelser-BU-2026.pdf"
+            }
+          ]
+        },
+        {
+          "id": "tavlingshandbok",
+          "title": "Tävlingshandbok",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "2024-11",
+              "from": "2024-11-01",
+              "url": "https://svenskpadel.se/wp-content/uploads/2024/11/Tavlingshandbok202411_3.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parasport",
+      "name": "Parasport Sverige",
+      "site": "https://www.parasport.se/",
+      "sports": [],
+      "rfSports": [
+        "Parasport"
+      ],
+      "docs": [
+        {
+          "id": "allmanna-tb",
+          "title": "Allmänna tävlingsbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2022-08-29",
+              "from": "2022-08-29",
+              "url": "https://paralympics.se/download/18.b96dd81182e93dd4497cef/1662033571438/Allm%C3%A4nna%20T%C3%A4vlingsbest%C3%A4mmelser%202022-08-29.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pickleball",
+      "name": "Svenska Pickleballförbundet",
+      "site": "https://www.pickleballsweden.org/",
+      "sports": [],
+      "rfSports": [
+        "Pickleball"
+      ],
+      "status": "ej inventerat",
+      "note": "Förbundets namn är inte kontrollerat.",
+      "docs": []
+    },
+    {
+      "id": "pistolskytte",
+      "name": "Svenska Pistolskytteförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Pistolskytte"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "ridsport",
+      "name": "Svenska Ridsportförbundet",
+      "site": "https://ridsport.se/",
+      "sports": [],
+      "rfSports": [
+        "Ridsport"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "rodd",
+      "name": "Svenska Roddförbundet",
+      "site": "https://www.rodd.se/",
+      "sports": [],
+      "rfSports": [
+        "Rodd"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "rugby",
+      "name": "Svenska Rugbyförbundet",
+      "site": "https://rugby.se/",
+      "sports": [],
+      "rfSports": [
+        "Rugby"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Tävlingsbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-04-01",
+              "url": "https://rugby.se/wp-content/uploads/2026/04/SRF-TB-2026.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saff",
+      "name": "Svenska Amerikansk Fotbollförbundet",
+      "short": "SAFF",
+      "site": "https://swe3.se/",
+      "sports": [],
+      "rfSports": [
+        "Amerikansk Fotboll/Flaggfotboll/Landhockey"
+      ],
+      "docs": [
+        {
+          "id": "arrangemangsmanual",
+          "title": "Arrangemangsmanual amerikansk fotboll",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-03",
+              "from": "2025-03-01",
+              "url": "https://amerikanskfotboll.swe3.se/wp-content/uploads/sites/4/2025/03/Arrangemangsmanual.pdf"
+            }
+          ]
+        },
+        {
+          "id": "pewe-regler",
+          "title": "Regler för PeeWee-spel i Sverige",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2024-06",
+              "from": "2024-06-01",
+              "url": "https://amerikanskfotboll.swe3.se/wp-content/uploads/sites/4/2024/06/Regler-for-PeWe-spel-i-Sverige.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saif",
+      "name": "Svenska Akademiska Idrottsförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Akademisk Idrott"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "sbf-bil",
+      "name": "Svenska Bilsportförbundet",
+      "short": "SBF",
+      "site": "https://www.sbf.se/",
+      "sports": [],
+      "rfSports": [
+        "Bilsport"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsregler-rally",
+          "title": "Tävlingsregler rally 2025–2027",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "version A 2024",
+              "from": "2025-01-01",
+              "url": "https://www.sbf.se/download/18.49cd01b6192e5542f1b6a9ea/1730716127810/T%C3%A4vlingsregler%20Rally%202025-2027%20version%20A%202024.pdf",
+              "note": "Ändringar kommer som bulletiner, senast hittad: Bulletin 6 (2026-04-08)."
+            }
+          ]
+        },
+        {
+          "id": "tavlingsregler-crosskart",
+          "title": "Tävlingsregler crosskart",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.sbf.se/download/18.487ad9fc19c2c611b01312f3/1770390243200/CK_Ta%CC%88vlingsregler_2026%20-klar.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schack",
+      "name": "Sveriges Schackförbund",
+      "site": "https://schack.se/",
+      "sports": [],
+      "rfSports": [
+        "Schack"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Tävlingsbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2024-2025",
+              "from": "2024-08-27",
+              "url": "https://schack.se/wp-content/uploads/2024/08/TB-2024-2025_2024-08-27_slutgiltig.pdf",
+              "note": "Senaste utgåvan som hittades; nyare kan finnas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "segling",
+      "name": "Svenska Seglarförbundet",
+      "site": "https://svensksegling.se/",
+      "sports": [],
+      "rfSports": [
+        "Segling"
+      ],
+      "docs": [
+        {
+          "id": "kappseglingsregler",
+          "title": "Kappseglingsreglerna",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-2028",
+              "from": "2025-01-01",
+              "url": "https://svensksegling.se/om-oss/dokumentbanken/883-kappseglingsregler2025-2028.pdf"
+            }
+          ]
+        },
+        {
+          "id": "tavlingsreglemente",
+          "title": "Tävlingsreglemente",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025",
+              "from": "2025-03-03",
+              "url": "https://svensksegling.se/om-oss/dokumentbanken/952-tavlingsreglemente-2025250303.pdf"
+            }
+          ]
+        },
+        {
+          "id": "handbok-seglingsledare",
+          "title": "Handbok för seglingsledare",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-01-23",
+              "from": "2025-01-23",
+              "url": "https://svensksegling.se/om-oss/dokumentbanken/907-handbok-seglingsledare250123.pdf"
+            }
+          ]
+        },
+        {
+          "id": "handbok-sakerhetsledare",
+          "title": "Handbok för säkerhetsledare",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-01-23",
+              "from": "2025-01-23",
+              "url": "https://svensksegling.se/om-oss/dokumentbanken/906-handbok-sakerhetsledare250123.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simidrott",
+      "name": "Svensk Simidrott",
+      "site": "https://svensksimidrott.se/",
+      "sports": [],
+      "rfSports": [
+        "Simidrott"
+      ],
+      "docs": [
+        {
+          "id": "regler-oppet-vatten",
+          "title": "Regler för öppet vatten",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "löpande",
+              "from": "2026-12-15",
+              "url": "https://svensksimidrott.se/om-oss/styrande-dokument/stadgar-och-regler/regler-simidrotterna/oppet-vatten",
+              "note": "Webbsida som förbundet håller aktuell."
+            }
+          ]
+        },
+        {
+          "id": "kungorelse",
+          "title": "Kungörelse om regeländringar",
+          "kind": "stöd",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026-03",
+              "from": "2026-03-01",
+              "url": "https://svensksimidrott.se/download/18.3b36c2c119d0542fd125f2d1/1774134070874/SSF%20Kung%C3%B6relse%202026-03.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skateboard",
+      "name": "Sveriges Skateboardförbund",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Skateboard"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "skidor",
+      "name": "Svenska Skidförbundet",
+      "site": "https://www.skidor.com/",
+      "sports": [],
+      "rfSports": [
+        "Skidor"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "skidskytte",
+      "name": "Svenska Skidskytteförbundet",
+      "site": "https://www.skidskytte.se/",
+      "sports": [],
+      "rfSports": [
+        "Skidskytte"
+      ],
+      "docs": [
+        {
+          "id": "nationella-tavlingsregler",
+          "title": "Nationella tävlingsregler",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2023-2024",
+              "from": "2023-05-16",
+              "url": "https://www.skidskytte.se/download/18.2727069018813bdc24160a4c/1684220510461/Nationella%20t%C3%A4vlingsregler%202023-2024%20final.pdf",
+              "note": "Senaste utgåvan som hittades; nyare säsong kan finnas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skolidrott",
+      "name": "Svenska Skolidrottsförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Skolidrott"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "skyttesport",
+      "name": "Svenska Skyttesportförbundet",
+      "site": "https://www.skyttesport.se/",
+      "sports": [],
+      "rfSports": [
+        "Skyttesport"
+      ],
+      "docs": [
+        {
+          "id": "allmanna-bestammelser",
+          "title": "Allmänna bestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2024-12-17",
+              "from": "2024-12-17",
+              "url": "https://skyttesport.se/media/oxmlspwd/allmaenna-bestaemmelser-2024-12-17.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "soft",
       "name": "Svenska Orienteringsförbundet",
       "short": "SOFT",
       "site": "https://www.orientering.se/",
       "sports": [
         "orientering"
+      ],
+      "rfSports": [
+        "Orientering"
       ],
       "docs": [
         {
@@ -135,6 +1560,232 @@
               "from": "2024-01-01",
               "url": "https://eventor.orientering.se/Documents/Guide_Eventor_-_Get_data_via_API.pdf",
               "note": "Filen saknar datum; från-datumet är en uppskattning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sportdykning",
+      "name": "Svenska Sportdykarförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Sportdykning"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "squash",
+      "name": "Svenska Squashförbundet",
+      "site": "https://squash.se/",
+      "sports": [],
+      "rfSports": [
+        "Squash"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "styrkelyft",
+      "name": "Svenska Styrkelyftförbundet",
+      "site": "https://www.styrkelyft.se/",
+      "sports": [],
+      "rfSports": [
+        "Styrkelyft"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Tävlingsbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.styrkelyft.se/uploaded_files/tavlingsbestammelser26.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "svemo",
+      "name": "Svenska Motorcykel- och Snöskoterförbundet",
+      "short": "Svemo",
+      "site": "https://www.svemo.se/",
+      "sports": [],
+      "rfSports": [
+        "Motorcykel och Snöskoter"
+      ],
+      "docs": [
+        {
+          "id": "sm-manual-supermoto",
+          "title": "SM-manual supermoto",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "2024",
+              "from": "2024-03-01",
+              "url": "https://cms.svemo.se/wp-content/uploads/2024/03/SM-Manual_Supermoto2024.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swesports",
+      "name": "SweSports",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "SweSports"
+      ],
+      "status": "ej inventerat",
+      "note": "Förbundets namn är inte kontrollerat.",
+      "docs": []
+    },
+    {
+      "id": "taekwondo",
+      "name": "Svenska Taekwondoförbundet",
+      "site": "https://www.svensktaekwondo.se/",
+      "sports": [],
+      "rfSports": [
+        "Taekwondo"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "tennis",
+      "name": "Svenska Tennisförbundet",
+      "site": "https://www.tennis.se/",
+      "sports": [],
+      "rfSports": [
+        "Tennis"
+      ],
+      "docs": [
+        {
+          "id": "tavlingshandbok",
+          "title": "Tävlingshandbok",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "2019-04",
+              "from": "2019-04-01",
+              "url": "https://www.tennis.se/wp-content/uploads/2019/04/Ta%CC%88vlingshandbok.pdf",
+              "note": "Senaste utgåvan som hittades; nyare kan finnas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triathlon",
+      "name": "Svenska Triathlonförbundet",
+      "site": "https://www.svensktriathlon.org/",
+      "sports": [],
+      "rfSports": [
+        "Triathlon"
+      ],
+      "docs": [
+        {
+          "id": "riktlinjer-td-hd",
+          "title": "Riktlinjer för teknisk delegat och huvuddomare",
+          "kind": "anvisning",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025-06-16",
+              "from": "2025-06-16",
+              "url": "https://www.svensktriathlon.org/download/18.2155f1a319762655bdfa32cb/1750098321866/Riktlinjer%20TD_HD_2025-06-16.pdf"
+            }
+          ]
+        },
+        {
+          "id": "arrangorsstod-paratriathlon",
+          "title": "Arrangörsstöd paratriathlon",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "2025",
+              "from": "2025-12-18",
+              "url": "https://www.svensktriathlon.org/download/18.4e5ebeaa19b2befcb6425f20/1766061117510/Arrang%C3%B6rsst%C3%B6d%20Paratriathlon_2025.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tyngdlyftning",
+      "name": "Svenska Tyngdlyftningsförbundet",
+      "site": "https://www.tyngdlyftning.com/",
+      "sports": [],
+      "rfSports": [
+        "Tyngdlyftning"
+      ],
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Tävlingsbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://www.tyngdlyftning.com/download/18.14437dea19afcbb841322303/1766120316516/STF%20T%C3%A4vlingsbest%C3%A4mmelser%202026.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varpa",
+      "name": "Svenska Varpaförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Varpa"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "vattenskidor",
+      "name": "Svenska Vattenskid- och Wakeboardförbundet",
+      "site": null,
+      "sports": [],
+      "rfSports": [
+        "Vattenskidor och Wakeboard"
+      ],
+      "status": "ej inventerat",
+      "docs": []
+    },
+    {
+      "id": "volleyboll",
+      "name": "Svenska Volleybollförbundet",
+      "site": "https://volleyboll.se/",
+      "sports": [],
+      "rfSports": [
+        "Volleyboll"
+      ],
+      "docs": [
+        {
+          "id": "regelkommentarer",
+          "title": "Regelkommentarer",
+          "kind": "stöd",
+          "page": null,
+          "versions": [
+            {
+              "version": "2026",
+              "from": "2026-04-16",
+              "url": "https://volleyboll.se/download/18.5edf6deb19d8be7da7a403ef/1776320924289/Regelkommentarer%202026.pdf"
             }
           ]
         }

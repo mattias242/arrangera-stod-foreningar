@@ -1,0 +1,15 @@
+# Källregister: Svenska Bågskytteförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: bagskytte
+namn: Svenska Bågskytteförbundet
+webbplats: https://www.bagskytte.se/
+rf-idrott: Bågskytte
+
+dokument:
+  - id: bok-2
+    titel: "Tävlingsregler, bok 2 (ändringar)"
+    slag: regler
+    versioner:
+      - { version: "2022-06-19", från: 2022-06-19, url: "https://www.bagskytte.se/download/18.7d308101185c4e90e3913e7a/1674128896699/SBF%20Bok%202%20%C3%A4ndringar%2020220619.pdf", not: Senaste utgåvan som hittades; nyare kan finnas. }

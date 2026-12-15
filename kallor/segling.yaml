@@ -1,0 +1,30 @@
+# Källregister: Svenska Seglarförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: segling
+namn: Svenska Seglarförbundet
+webbplats: https://svensksegling.se/
+rf-idrott: Segling
+
+dokument:
+  - id: kappseglingsregler
+    titel: Kappseglingsreglerna
+    slag: regler
+    versioner:
+      - { version: "2025-2028", från: 2025-01-01, url: "https://svensksegling.se/om-oss/dokumentbanken/883-kappseglingsregler2025-2028.pdf" }
+  - id: tavlingsreglemente
+    titel: Tävlingsreglemente
+    slag: regler
+    versioner:
+      - { version: "2025", från: 2025-03-03, url: "https://svensksegling.se/om-oss/dokumentbanken/952-tavlingsreglemente-2025250303.pdf" }
+  - id: handbok-seglingsledare
+    titel: Handbok för seglingsledare
+    slag: handbok
+    versioner:
+      - { version: "2025-01-23", från: 2025-01-23, url: "https://svensksegling.se/om-oss/dokumentbanken/907-handbok-seglingsledare250123.pdf" }
+  - id: handbok-sakerhetsledare
+    titel: Handbok för säkerhetsledare
+    slag: handbok
+    versioner:
+      - { version: "2025-01-23", från: 2025-01-23, url: "https://svensksegling.se/om-oss/dokumentbanken/906-handbok-sakerhetsledare250123.pdf" }

@@ -54,7 +54,7 @@ Gäller alla som bidrar till repot, människor som AI-agenter. `CLAUDE.md` pekar
 - **Villkor som data** (`villkor: { parameter: level, inte: nar }`, `minst`, `typ`, `alla`, `någon`, `ingen`), inte kod eller enbokstavsflaggor. Kod (en funktion) tillåts bara för specialfall som inte går att uttrycka som data.
 - **Rapporter som Markdown-mallar** (`mall:` med `{{ev.name}}`, `{{#log.Rapportnamn}}…{{/log.Rapportnamn}}`).
 - **Källa per uppgift** (`källa:`). Det som inte är `regelkrav: true` visas som klubbens förslag.
-- **Förbundens dokument via källregistret.** Hänvisa med `<förbund>/<dokument>` till `kallor/<förbund>.yaml` i stället för fasta adresser, och sätt `källdatum`. Registret innehåller bara hänvisningar och versioner, aldrig dokumentens text. Ta aldrig bort en version; lägg en ny sist med `från:`. Kör `npm run kallor` efter ändringar. Se `docs/KALLREGISTER.md`.
+- **Förbundens dokument via källregistret.** Alla RF:s förbund finns i `kallor/`; de som saknar dokument har `status: ej inventerat`. Hänvisa med `<förbund>/<dokument>` till `kallor/<förbund>.yaml` i stället för fasta adresser, och sätt `källdatum`. Registret innehåller bara hänvisningar och versioner, aldrig dokumentens text. Ta aldrig bort en version; lägg en ny sist med `från:`. Kör `npm run kallor` efter ändringar. Se `docs/KALLREGISTER.md`.
 - **Ingen förbundsbranding.** Appen utger sig aldrig för att vara förbundets.
 - **Respektera förbundens data.** Inga anrop till interna tjänster eller skrapning utan skriftligt medgivande.
 

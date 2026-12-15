@@ -8,6 +8,7 @@ namn: Svenska Orienteringsförbundet
 kortnamn: SOFT
 webbplats: https://www.orientering.se/
 idrotter: [orientering]
+rf-idrott: Orientering
 
 dokument:
   - id: regelverket-ol

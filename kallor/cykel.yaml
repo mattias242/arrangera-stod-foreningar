@@ -1,0 +1,21 @@
+# Källregister: Svenska Cykelförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: cykel
+namn: Svenska Cykelförbundet
+kortnamn: SCF
+webbplats: https://scf.se/
+rf-idrott: Cykel
+
+dokument:
+  - id: motionslopp
+    titel: Motionsloppsriktlinjer (samling)
+    slag: anvisning
+    versioner:
+      - { version: 2026 v2, från: 2026-05-01, url: "https://scf.se/forbundet/wp-content/uploads/sites/9/2026/05/SCF-Motionsloppsriktlinjer-samling-2026_vers2.pdf" }
+  - id: tavlingsregler-gravel
+    titel: Tävlingsregler gravel
+    slag: regler
+    versioner:
+      - { version: "2026", från: 2026-04-01, url: "https://scf.se/forbundet/wp-content/uploads/sites/9/2026/04/SCF-Tavlingsregler-Gravel-2026_2.pdf" }

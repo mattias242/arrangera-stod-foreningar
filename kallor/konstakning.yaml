@@ -1,0 +1,15 @@
+# Källregister: Svenska Konståkningsförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: konstakning
+namn: Svenska Konståkningsförbundet
+webbplats: https://www.skatesweden.se/
+rf-idrott: Konståkning
+
+dokument:
+  - id: arrangorsanvisning-synkro
+    titel: Arrangörsanvisning nationell synkrotävling
+    slag: anvisning
+    versioner:
+      - { version: "2025-11", från: 2025-11-11, url: "https://www.skatesweden.se/download/18.1df9c4a7198bb8ccf47264dc/1762887006185/Arrang%C3%B6rsanvisning%20Nationell%20Synkrot%C3%A4vling.pdf" }

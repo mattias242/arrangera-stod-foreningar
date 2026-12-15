@@ -1,0 +1,21 @@
+# Källregister: Svenska Basketbollförbundet.
+# Bara hänvisningar: dokumenten ägs av förbundet och kopieras aldrig hit. Se docs/KALLREGISTER.md.
+# Inventerat 2026-12-15 via webbsökning; dokument utan "kontrollerad" är hittade men inte genomlästa.
+
+id: basket
+namn: Svenska Basketbollförbundet
+kortnamn: SBBF
+webbplats: https://www.basket.se/
+rf-idrott: Basket
+
+dokument:
+  - id: tavlingsbestammelser
+    titel: Tävlingsbestämmelser
+    slag: regler
+    versioner:
+      - { version: "2025-2026", från: 2025-09-16, url: "https://www.basket.se/wp-content/uploads/2025/09/SBBF-Tavlingsbestammelser-2025-2026_250916.pdf" }
+  - id: easy-basket
+    titel: Bestämmelser för tävlingsverksamhet Easy Basket
+    slag: regler
+    versioner:
+      - { version: "2025-04-11", från: 2025-04-11, url: "https://www.basket.se/wp-content/uploads/2025/04/Bestammelser-for-tavlingsverksamhet-Easy-Basket-2025-04-11.pdf" }
