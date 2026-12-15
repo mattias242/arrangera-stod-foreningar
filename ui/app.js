@@ -5,6 +5,8 @@ import {
   resolveOrg, resolveTo, documentsFor, buildDocument, coerceParams, defaultParams, newId,
 } from "../core/core.js";
 import { createStore, localStorageBackend, keyFromUrl, newRoomKey, inviteLink } from "../store/store.js";
+import { httpTransport, supabaseTransport, supabaseRestClient } from "../store/transports.js";
+import config from "./config.js";
 import { PACKS, getPack } from "../packs/index.js";
 import { h, clear, todayIso, timeStr, copyText, download } from "./dom.js";
 
@@ -24,11 +26,15 @@ let store = makeStore();
 function makeStore() {
   const s = createStore({
     backend: localStorageBackend(LS, roomKey ? `arrangera.room.${roomKey.slice(0, 8)}` : "arrangera.local"),
-    key: roomKey,
-    fetch: (url, init) => fetch(url, init),
+    transport: roomKey ? makeTransport(roomKey) : null,
   });
   s.subscribe(() => scheduleRender());
   return s;
+}
+
+function makeTransport(key) {
+  if (config.supabase) return supabaseTransport({ client: supabaseRestClient(config.supabase), key });
+  return httpTransport({ key, base: config.api || "", fetch: (url, init) => fetch(url, init) });
 }
 
 function myKey() {

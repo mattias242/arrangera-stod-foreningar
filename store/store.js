@@ -2,6 +2,9 @@
 // Bakändan är utbytbar (minne, localStorage). Ingen DOM här.
 
 import { validPath } from "../core/core.js";
+import { httpTransport } from "./transports.js";
+
+export { httpTransport, supabaseTransport } from "./transports.js";
 
 export function memoryBackend(initial) {
   let saved = initial ? JSON.parse(JSON.stringify(initial)) : null;
@@ -19,10 +22,12 @@ export function localStorageBackend(storage, name = "arrangera") {
 }
 
 /**
- * createStore({ backend, key, fetch, base })
- *   key: klubbrummets nyckel. Utan nyckel sparas allt bara lokalt.
+ * createStore({ backend, transport })
+ *   transport: httpTransport(...) eller supabaseTransport(...). Utan transport sparas allt bara lokalt.
+ *   Kortform: createStore({ backend, key, fetch, base }) ger en httpTransport.
  */
-export function createStore({ backend = memoryBackend(), key = null, fetch: fetchFn, base = "" } = {}) {
+export function createStore({ backend = memoryBackend(), transport = null, key = null, fetch: fetchFn, base = "" } = {}) {
+  if (!transport && key && fetchFn) transport = httpTransport({ key, fetch: fetchFn, base });
   const state = backend.load() || { docs: {}, cursor: 0, pending: {} };
   const listeners = new Set();
   let syncing = null;
@@ -59,28 +64,18 @@ export function createStore({ backend = memoryBackend(), key = null, fetch: fetc
       .map(k => ({ id: k.slice(p.length), ...state.docs[k] }));
   }
 
-  async function request(method, url, body) {
-    const res = await fetchFn(base + url, {
-      method,
-      headers: { "content-type": "application/json", "x-room-key": key },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  }
-
   async function doSync() {
-    if (!key || !fetchFn) return { ok: false, reason: "lokalt" };
+    if (!transport) return { ok: false, reason: "lokalt" };
     try {
       for (const [path, p] of Object.entries(state.pending)) {
-        if (p.op === "del") await request("DELETE", `/api/doc?path=${encodeURIComponent(path)}`);
-        else if (path in state.docs) await request("PUT", "/api/doc", { path, data: state.docs[path] });
+        if (p.op === "del") await transport.del(path);
+        else if (path in state.docs) await transport.put(path, state.docs[path]);
         delete state.pending[path];
         persist();
       }
       const changed = [];
       for (;;) {
-        const r = await request("GET", `/api/sync?since=${state.cursor}`);
+        const r = await transport.pull(state.cursor);
         for (const d of r.docs) {
           if (state.pending[d.path]) continue; // lokal ändring väntar, den vinner
           if (d.deleted) delete state.docs[d.path];
@@ -104,7 +99,7 @@ export function createStore({ backend = memoryBackend(), key = null, fetch: fetc
     pending: () => Object.keys(state.pending),
     sync: () => (syncing ||= doSync().finally(() => { syncing = null; })),
     subscribe: fn => { listeners.add(fn); return () => listeners.delete(fn); },
-    get key() { return key; },
+    get online() { return !!transport; },
   };
 }
 
