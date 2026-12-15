@@ -63,9 +63,59 @@ function kindMatches(spec, kind) {
   return spec === kind;
 }
 
-function safeWhen(fn, ev) {
-  if (typeof fn !== "function") return true;
-  try { return !!fn(ev); } catch { return false; }
+// ---------- Villkor ----------
+// Villkor skrivs som data så att paket kan göras utan kod, t.ex.
+//   { param: "level", not: "nar" }   { param: "starters", gte: 300 }   { kind: ["natt", "sprint"] }
+//   { all: [...] }  { any: [...] }  { none: [...] }
+// En funktion (ev => boolean) är tillåten för specialfall.
+
+const PARAM_OPS = ["is", "not", "in", "gte", "gt", "lte", "lt"];
+const RULE_KEYS = new Set(["param", "kind", "all", "any", "none", ...PARAM_OPS]);
+
+/** Fel i ett villkor (tom lista = giltigt). */
+export function ruleErrors(rule) {
+  if (rule == null || typeof rule === "function") return [];
+  if (typeof rule !== "object" || Array.isArray(rule)) return ["villkoret måste vara ett objekt"];
+  const errs = [];
+  for (const k of Object.keys(rule)) if (!RULE_KEYS.has(k)) errs.push(`okänt villkor: ${k}`);
+  if (PARAM_OPS.some(op => op in rule) && !rule.param) errs.push("param saknas");
+  for (const k of ["all", "any", "none"]) {
+    if (k in rule) {
+      if (!Array.isArray(rule[k])) errs.push(`${k} måste vara en lista`);
+      else for (const r of rule[k]) errs.push(...ruleErrors(r));
+    }
+  }
+  return errs;
+}
+
+/** Gäller villkoret för arrangemanget? Ogiltiga villkor gäller inte. */
+export function evalRule(rule, ev) {
+  if (rule == null) return true;
+  if (typeof rule === "function") {
+    try { return !!rule(ev); } catch { return false; }
+  }
+  if (ruleErrors(rule).length) return false;
+  const checks = [];
+  if ("kind" in rule) checks.push([].concat(rule.kind).includes(ev.kind));
+  if ("param" in rule) {
+    const v = (ev.params || {})[rule.param];
+    const n = Number(v);
+    if ("is" in rule) checks.push(v === rule.is);
+    if ("not" in rule) checks.push(v !== rule.not);
+    if ("in" in rule) checks.push([].concat(rule.in).includes(v));
+    if ("gte" in rule) checks.push(n >= rule.gte);
+    if ("gt" in rule) checks.push(n > rule.gt);
+    if ("lte" in rule) checks.push(n <= rule.lte);
+    if ("lt" in rule) checks.push(n < rule.lt);
+  }
+  if ("all" in rule) checks.push(rule.all.every(r => evalRule(r, ev)));
+  if ("any" in rule) checks.push(rule.any.some(r => evalRule(r, ev)));
+  if ("none" in rule) checks.push(!rule.none.some(r => evalRule(r, ev)));
+  return checks.every(Boolean);
+}
+
+function safeWhen(rule, ev) {
+  return evalRule(rule, ev);
 }
 
 /** Alla roller som hör till arrangemangets typ, med flagga om de föreslås utifrån parametrarna. */
@@ -382,6 +432,7 @@ export function validatePack(pack) {
     if (!r.name) errs.push(`Roll ${r.id} saknar namn`);
     const ks = r.kind == null || r.kind === "*" ? [] : [].concat(r.kind);
     for (const k of ks) if (!kindIds.has(k)) errs.push(`Roll ${r.id} pekar på okänd typ ${k}`);
+    for (const e of ruleErrors(r.when)) errs.push(`Roll ${r.id}: ${e}`);
   }
   for (const [roleId, list] of Object.entries(pack.tasks || {})) {
     if (!roleIds.has(roleId)) errs.push(`Uppgifter för okänd roll: ${roleId}`);
@@ -390,7 +441,7 @@ export function validatePack(pack) {
       if (!["f", "u", "e"].includes(t.ph)) errs.push(`${id}: ogiltig fas ${t.ph}`);
       if (typeof t.days !== "number") errs.push(`${id}: days måste vara ett tal`);
       if (!t.text) errs.push(`${id}: text saknas`);
-      if (t.if != null && typeof t.if !== "function") errs.push(`${id}: if måste vara en funktion`);
+      for (const e of ruleErrors(t.if)) errs.push(`${id}: ${e}`);
     });
   }
   const paramIds = new Set();
