@@ -13,4 +13,10 @@ dokument:
     titel: SM-manual supermoto
     slag: handbok
     versioner:
-      - { version: "2024", från: 2024-03-01, url: "https://cms.svemo.se/wp-content/uploads/2024/03/SM-Manual_Supermoto2024.pdf" }
+      - { version: "2024", från: 2024-03-01, url: "https://cms.svemo.se/wp-content/uploads/2024/03/SM-Manual_Supermoto2024.pdf", kontrollerad: 2026-12-15, not: "Länken gav 404 vid kontroll 2026-12-15." }
+  - id: arrangorsmanual-supermoto
+    titel: Manual för att arrangera tävling i Supermoto
+    slag: mall
+    sida: https://www.svemo.se/vara-sportgrenar/start-supermoto/tavlingar-supermoto/svenska-masterskapen-supermoto/
+    versioner:
+      - { version: "2023-01", från: 2023-01-26, url: "https://www.svemo.se/files/arrangorsmanual-supermoto/", kontrollerad: 2026-12-15, not: "Word-fil som klubben får redigera; senast ändrad 2023-01-26 enligt filen." }

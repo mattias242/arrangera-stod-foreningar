@@ -17,7 +17,8 @@ dokument:
     titel: Tävlingsreglemente
     slag: regler
     versioner:
-      - { version: "2025", från: 2025-03-03, url: "https://svensksegling.se/om-oss/dokumentbanken/952-tavlingsreglemente-2025250303.pdf" }
+      - { version: "2025", från: 2025-03-03, url: "https://svensksegling.se/om-oss/dokumentbanken/952-tavlingsreglemente-2025250303.pdf", kontrollerad: 2026-12-15, not: "Länken leder inte längre till filen (2026-12-15)." }
+      - { version: "2026", från: 2026-03-20, url: "https://www.svensksegling.se/om-oss/dokumentbanken/1226-tavlingsreglemente-2026260320.pdf/", kontrollerad: 2026-12-15, not: "Uppdaterat mars 2026 enligt filen." }
   - id: handbok-seglingsledare
     titel: Handbok för seglingsledare
     slag: handbok

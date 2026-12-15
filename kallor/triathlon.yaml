@@ -12,7 +12,7 @@ dokument:
     titel: Riktlinjer för teknisk delegat och huvuddomare
     slag: anvisning
     versioner:
-      - { version: "2025-06-16", från: 2025-06-16, url: "https://www.svensktriathlon.org/download/18.2155f1a319762655bdfa32cb/1750098321866/Riktlinjer%20TD_HD_2025-06-16.pdf" }
+      - { version: "2025-06-16", från: 2025-06-16, url: "https://www.svensktriathlon.org/download/18.2155f1a319762655bdfa32cb/1750098321866/Riktlinjer%20TD_HD_2025-06-16.pdf", kontrollerad: 2026-12-15, not: "Länken gav 404 vid kontroll 2026-12-15." }
   - id: arrangorsstod-paratriathlon
     titel: Arrangörsstöd paratriathlon
     slag: handbok

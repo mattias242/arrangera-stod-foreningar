@@ -12,4 +12,4 @@ dokument:
     titel: Tävlingsbestämmelser
     slag: regler
     versioner:
-      - { version: odaterad, från: 2024-01-01, url: "https://www.korpen.se/media/fmlfclco/t%C3%A4vlingsbest%C3%A4mmelser.pdf", not: Filen saknar datum; från-datumet är en uppskattning. }
+      - { version: odaterad, från: 2024-01-01, url: "https://www.korpen.se/media/fmlfclco/t%C3%A4vlingsbest%C3%A4mmelser.pdf", kontrollerad: 2026-12-15, not: "Länken gav 404 vid kontroll 2026-12-15." }

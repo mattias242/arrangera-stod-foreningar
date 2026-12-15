@@ -13,3 +13,4 @@ dokument:
     slag: regler
     versioner:
       - { version: "2024-2025", från: 2024-07-02, url: "https://svenskhandboll.se/download/18.3d9dcb141906e6e05d31d109/1719937646639/2024-07-02%20TBBU%202024-2025,%20inklusive%20bilagor.pdf", not: Senaste utgåvan som hittades; nyare säsong kan finnas. }
+      - { version: "2026-2027", från: 2026-07-01, url: "https://svenskhandboll.se/download/18.6db80a0119f17bc9b1e33482/1782936005569/2026-07-01%20TBBU%202026-2027,%20inklusive%20bilagor.pdf", kontrollerad: 2026-12-15 }

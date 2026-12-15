@@ -12,4 +12,4 @@ dokument:
     titel: Sammanställning av svenska regler
     slag: regler
     versioner:
-      - { version: "2026-04", från: 2026-04-01, url: "https://swebox.se/wp-content/uploads/2026/04/Bilaga-4-Sammanstallning-svenska-regler.pdf", not: Publicerad som bilaga 4. }
+      - { version: "2026-04", från: 2026-04-01, url: "https://swebox.se/wp-content/uploads/2026/04/Bilaga-4-Sammanstallning-svenska-regler.pdf", kontrollerad: 2026-12-15, not: "Webbplatsen var inte tillgänglig vid kontroll 2026-12-15." }

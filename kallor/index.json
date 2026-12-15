@@ -215,7 +215,8 @@
               "version": "2024-06",
               "from": "2024-06-01",
               "url": "https://sbtf.se/wp-content/uploads/2024/06/SBTF-Tavlingsregler.pdf",
-              "note": "Förbundsstyrelsen beslutade om svenska tävlingsregler i maj 2026 (FBS 2026-2); kontrollera om en ny utgåva finns."
+              "checked": "2026-12-15",
+              "note": "Länken gav 404 vid kontroll 2026-12-15."
             }
           ]
         }
@@ -304,7 +305,8 @@
               "version": "2026-04",
               "from": "2026-04-01",
               "url": "https://swebox.se/wp-content/uploads/2026/04/Bilaga-4-Sammanstallning-svenska-regler.pdf",
-              "note": "Publicerad som bilaga 4."
+              "checked": "2026-12-15",
+              "note": "Webbplatsen var inte tillgänglig vid kontroll 2026-12-15."
             }
           ]
         }
@@ -549,7 +551,15 @@
               "version": "2026-2028",
               "from": "2026-07-29",
               "url": "https://sleddogsport.net/library/Documents/Regulations/Race%20Rules/IFSS_Race_Rules_2026_2028_29072026.pdf",
-              "note": "Internationella förbundets regler. Nationella tilläggsregler är inte inventerade."
+              "checked": "2026-12-15",
+              "note": "Länken gav 404 vid kontroll 2026-12-15."
+            },
+            {
+              "version": "2026-2028 ver2",
+              "from": "2026-07-29",
+              "url": "https://sleddogsport.net/library/Documents/Regulations/Race%20Rules/IFSS_Race_Rules_2026-2028_ver2.pdf",
+              "checked": "2026-12-15",
+              "note": "Gäller från 2026-07-15 enligt filen."
             }
           ]
         }
@@ -637,7 +647,15 @@
               "version": "2025-01-01",
               "from": "2025-01-01",
               "url": "https://ballong.org/drupal/system/files/generella_tavlingsregler_for_fsf_giltiga_fran_2025-01-01.pdf",
-              "note": "Publicerad hos Svenska Ballongfederationen."
+              "checked": "2026-12-15",
+              "note": "Länken gav 404 vid kontroll 2026-12-15."
+            },
+            {
+              "version": "2026",
+              "from": "2026-03-01",
+              "url": "https://www.flygsport.se/download/18.9be6c7118bfb1e4021b912e/1771863223076/Generella%20t%C3%A4vlingsregler%20f%C3%B6r%20Svenska%20Flygsportf%C3%B6rbundet.pdf",
+              "checked": "2026-12-15",
+              "note": "Fastställda av FSF:s styrelse 2026-02-09."
             }
           ]
         }
@@ -754,7 +772,15 @@
               "version": "odaterad",
               "from": "2024-01-01",
               "url": "https://www.golf.se/globalassets/tavling/spel--och-tavlingshandboken.pdf",
-              "note": "Filnamnet saknar utgåva; från-datumet är en uppskattning."
+              "checked": "2026-12-15",
+              "note": "Länken gav 404 vid kontroll 2026-12-15."
+            },
+            {
+              "version": "2026",
+              "from": "2026-01-01",
+              "url": "https://cdn.strife.app/x6CU5N9RAcqXJXIB60AJq8Uq1ifNyv8fuCFOojPS7_s/raw:t/fn:U3BlbC0gb2NoIHTDpHZsaW5nc2hhbmRib2tlbiAyMDI2LnBkZg:t/aHR0cHM6Ly9zdHJpZmUtdXBsb2FkLXBseXItZWMzZTI0MzIuYi1jZG4ubmV0L2Q5NWMyMGJmLWFhNzYtNDMxNC1hYjBjLTkyYmFlYmNlOTMxNC9vcmlnaW5hbC5wZGY.pdf",
+              "checked": "2026-12-15",
+              "note": "Länkad från golf.se/spela-golf/spel--och-tavlingsformer. Adressen ligger hos en filtjänst och kan ändras; utgå från sidan."
             }
           ]
         }
@@ -847,6 +873,12 @@
               "from": "2024-07-02",
               "url": "https://svenskhandboll.se/download/18.3d9dcb141906e6e05d31d109/1719937646639/2024-07-02%20TBBU%202024-2025,%20inklusive%20bilagor.pdf",
               "note": "Senaste utgåvan som hittades; nyare säsong kan finnas."
+            },
+            {
+              "version": "2026-2027",
+              "from": "2026-07-01",
+              "url": "https://svenskhandboll.se/download/18.6db80a0119f17bc9b1e33482/1782936005569/2026-07-01%20TBBU%202026-2027,%20inklusive%20bilagor.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1058,7 +1090,15 @@
             {
               "version": "2025-11",
               "from": "2025-11-11",
-              "url": "https://www.skatesweden.se/download/18.1df9c4a7198bb8ccf47264dc/1762887006185/Arrang%C3%B6rsanvisning%20Nationell%20Synkrot%C3%A4vling.pdf"
+              "url": "https://www.skatesweden.se/download/18.1df9c4a7198bb8ccf47264dc/1762887006185/Arrang%C3%B6rsanvisning%20Nationell%20Synkrot%C3%A4vling.pdf",
+              "note": "Adressen ger sedan 2026-11-21 utgåvan 2026-2027."
+            },
+            {
+              "version": "2026-2027",
+              "from": "2026-11-21",
+              "url": "https://www.skatesweden.se/download/18.1df9c4a7198bb8ccf47264dc/1762887006185/Arrang%C3%B6rsanvisning%20Nationell%20Synkrot%C3%A4vling.pdf",
+              "checked": "2026-12-15",
+              "note": "Samma adress som förra utgåvan; filen är nu daterad 2026-11-21 och gäller säsong 2026-2027."
             }
           ]
         }
@@ -1083,7 +1123,8 @@
               "version": "odaterad",
               "from": "2024-01-01",
               "url": "https://www.korpen.se/media/fmlfclco/t%C3%A4vlingsbest%C3%A4mmelser.pdf",
-              "note": "Filen saknar datum; från-datumet är en uppskattning."
+              "checked": "2026-12-15",
+              "note": "Länken gav 404 vid kontroll 2026-12-15."
             }
           ]
         }
@@ -1398,7 +1439,14 @@
               "version": "2024-2025",
               "from": "2024-08-27",
               "url": "https://schack.se/wp-content/uploads/2024/08/TB-2024-2025_2024-08-27_slutgiltig.pdf",
-              "note": "Senaste utgåvan som hittades; nyare kan finnas."
+              "checked": "2026-12-15",
+              "note": "Länken gav 404 vid kontroll 2026-12-15. Ersatt av 2026-2027."
+            },
+            {
+              "version": "2026-2027",
+              "from": "2026-08-07",
+              "url": "https://schack.se/wp-content/uploads/2026/08/TB-2627.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1436,7 +1484,16 @@
             {
               "version": "2025",
               "from": "2025-03-03",
-              "url": "https://svensksegling.se/om-oss/dokumentbanken/952-tavlingsreglemente-2025250303.pdf"
+              "url": "https://svensksegling.se/om-oss/dokumentbanken/952-tavlingsreglemente-2025250303.pdf",
+              "checked": "2026-12-15",
+              "note": "Länken leder inte längre till filen (2026-12-15)."
+            },
+            {
+              "version": "2026",
+              "from": "2026-03-20",
+              "url": "https://www.svensksegling.se/om-oss/dokumentbanken/1226-tavlingsreglemente-2026260320.pdf/",
+              "checked": "2026-12-15",
+              "note": "Uppdaterat mars 2026 enligt filen."
             }
           ]
         },
@@ -1602,7 +1659,16 @@
             {
               "version": "2024-12-17",
               "from": "2024-12-17",
-              "url": "https://skyttesport.se/media/oxmlspwd/allmaenna-bestaemmelser-2024-12-17.pdf"
+              "url": "https://skyttesport.se/media/oxmlspwd/allmaenna-bestaemmelser-2024-12-17.pdf",
+              "checked": "2026-12-15",
+              "note": "Länken gav 404 vid kontroll 2026-12-15."
+            },
+            {
+              "version": "2026-03-13",
+              "from": "2026-04-01",
+              "url": "https://www.skyttesport.se/media/farftxti/105-allmaenna-bestaemmelser-2026-03-13.pdf",
+              "checked": "2026-12-15",
+              "note": "Fastställda av FS 2026-03-14 enligt filen."
             }
           ]
         }
@@ -1833,7 +1899,9 @@
             {
               "version": "2026",
               "from": "2026-01-01",
-              "url": "https://www.styrkelyft.se/uploaded_files/tavlingsbestammelser26.pdf"
+              "url": "https://www.styrkelyft.se/uploaded_files/tavlingsbestammelser26.pdf",
+              "checked": "2026-12-15",
+              "note": "Webbplatsen svarade med serverfel och filen gav 404 vid kontroll 2026-12-15."
             }
           ]
         }
@@ -1858,7 +1926,24 @@
             {
               "version": "2024",
               "from": "2024-03-01",
-              "url": "https://cms.svemo.se/wp-content/uploads/2024/03/SM-Manual_Supermoto2024.pdf"
+              "url": "https://cms.svemo.se/wp-content/uploads/2024/03/SM-Manual_Supermoto2024.pdf",
+              "checked": "2026-12-15",
+              "note": "Länken gav 404 vid kontroll 2026-12-15."
+            }
+          ]
+        },
+        {
+          "id": "arrangorsmanual-supermoto",
+          "title": "Manual för att arrangera tävling i Supermoto",
+          "kind": "mall",
+          "page": "https://www.svemo.se/vara-sportgrenar/start-supermoto/tavlingar-supermoto/svenska-masterskapen-supermoto/",
+          "versions": [
+            {
+              "version": "2023-01",
+              "from": "2023-01-26",
+              "url": "https://www.svemo.se/files/arrangorsmanual-supermoto/",
+              "checked": "2026-12-15",
+              "note": "Word-fil som klubben får redigera; senast ändrad 2023-01-26 enligt filen."
             }
           ]
         }
@@ -1931,7 +2016,9 @@
             {
               "version": "2025-06-16",
               "from": "2025-06-16",
-              "url": "https://www.svensktriathlon.org/download/18.2155f1a319762655bdfa32cb/1750098321866/Riktlinjer%20TD_HD_2025-06-16.pdf"
+              "url": "https://www.svensktriathlon.org/download/18.2155f1a319762655bdfa32cb/1750098321866/Riktlinjer%20TD_HD_2025-06-16.pdf",
+              "checked": "2026-12-15",
+              "note": "Länken gav 404 vid kontroll 2026-12-15."
             }
           ]
         },

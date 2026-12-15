@@ -12,4 +12,5 @@ dokument:
     titel: Allmänna bestämmelser
     slag: regler
     versioner:
-      - { version: "2024-12-17", från: 2024-12-17, url: "https://skyttesport.se/media/oxmlspwd/allmaenna-bestaemmelser-2024-12-17.pdf" }
+      - { version: "2024-12-17", från: 2024-12-17, url: "https://skyttesport.se/media/oxmlspwd/allmaenna-bestaemmelser-2024-12-17.pdf", kontrollerad: 2026-12-15, not: "Länken gav 404 vid kontroll 2026-12-15." }
+      - { version: "2026-03-13", från: 2026-04-01, url: "https://www.skyttesport.se/media/farftxti/105-allmaenna-bestaemmelser-2026-03-13.pdf", kontrollerad: 2026-12-15, not: "Fastställda av FS 2026-03-14 enligt filen." }

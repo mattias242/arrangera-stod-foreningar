@@ -12,4 +12,5 @@ dokument:
     titel: Arrangörsanvisning nationell synkrotävling
     slag: anvisning
     versioner:
-      - { version: "2025-11", från: 2025-11-11, url: "https://www.skatesweden.se/download/18.1df9c4a7198bb8ccf47264dc/1762887006185/Arrang%C3%B6rsanvisning%20Nationell%20Synkrot%C3%A4vling.pdf" }
+      - { version: "2025-11", från: 2025-11-11, url: "https://www.skatesweden.se/download/18.1df9c4a7198bb8ccf47264dc/1762887006185/Arrang%C3%B6rsanvisning%20Nationell%20Synkrot%C3%A4vling.pdf", not: "Adressen ger sedan 2026-11-21 utgåvan 2026-2027." }
+      - { version: "2026-2027", från: 2026-11-21, url: "https://www.skatesweden.se/download/18.1df9c4a7198bb8ccf47264dc/1762887006185/Arrang%C3%B6rsanvisning%20Nationell%20Synkrot%C3%A4vling.pdf", kontrollerad: 2026-12-15, not: "Samma adress som förra utgåvan; filen är nu daterad 2026-11-21 och gäller säsong 2026-2027." }

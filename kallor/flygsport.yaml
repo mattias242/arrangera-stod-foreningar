@@ -12,4 +12,5 @@ dokument:
     titel: Generella tävlingsregler
     slag: regler
     versioner:
-      - { version: "2025-01-01", från: 2025-01-01, url: "https://ballong.org/drupal/system/files/generella_tavlingsregler_for_fsf_giltiga_fran_2025-01-01.pdf", not: Publicerad hos Svenska Ballongfederationen. }
+      - { version: "2025-01-01", från: 2025-01-01, url: "https://ballong.org/drupal/system/files/generella_tavlingsregler_for_fsf_giltiga_fran_2025-01-01.pdf", kontrollerad: 2026-12-15, not: "Länken gav 404 vid kontroll 2026-12-15." }
+      - { version: "2026", från: 2026-03-01, url: "https://www.flygsport.se/download/18.9be6c7118bfb1e4021b912e/1771863223076/Generella%20t%C3%A4vlingsregler%20f%C3%B6r%20Svenska%20Flygsportf%C3%B6rbundet.pdf", kontrollerad: 2026-12-15, not: "Fastställda av FSF:s styrelse 2026-02-09." }

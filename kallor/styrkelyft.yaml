@@ -12,4 +12,4 @@ dokument:
     titel: Tävlingsbestämmelser
     slag: regler
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://www.styrkelyft.se/uploaded_files/tavlingsbestammelser26.pdf" }
+      - { version: "2026", från: 2026-01-01, url: "https://www.styrkelyft.se/uploaded_files/tavlingsbestammelser26.pdf", kontrollerad: 2026-12-15, not: "Webbplatsen svarade med serverfel och filen gav 404 vid kontroll 2026-12-15." }

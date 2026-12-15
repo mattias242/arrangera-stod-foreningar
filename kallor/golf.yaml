@@ -12,4 +12,5 @@ dokument:
     titel: Spel- och tävlingshandboken
     slag: handbok
     versioner:
-      - { version: odaterad, från: 2024-01-01, url: "https://www.golf.se/globalassets/tavling/spel--och-tavlingshandboken.pdf", not: Filnamnet saknar utgåva; från-datumet är en uppskattning. }
+      - { version: odaterad, från: 2024-01-01, url: "https://www.golf.se/globalassets/tavling/spel--och-tavlingshandboken.pdf", kontrollerad: 2026-12-15, not: "Länken gav 404 vid kontroll 2026-12-15." }
+      - { version: "2026", från: 2026-01-01, url: "https://cdn.strife.app/x6CU5N9RAcqXJXIB60AJq8Uq1ifNyv8fuCFOojPS7_s/raw:t/fn:U3BlbC0gb2NoIHTDpHZsaW5nc2hhbmRib2tlbiAyMDI2LnBkZg:t/aHR0cHM6Ly9zdHJpZmUtdXBsb2FkLXBseXItZWMzZTI0MzIuYi1jZG4ubmV0L2Q5NWMyMGJmLWFhNzYtNDMxNC1hYjBjLTkyYmFlYmNlOTMxNC9vcmlnaW5hbC5wZGY.pdf", kontrollerad: 2026-12-15, not: "Länkad från golf.se/spela-golf/spel--och-tavlingsformer. Adressen ligger hos en filtjänst och kan ändras; utgå från sidan." }

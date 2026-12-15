@@ -12,4 +12,5 @@ dokument:
     titel: IFSS Race Rules (internationella tävlingsregler)
     slag: regler
     versioner:
-      - { version: "2026-2028", från: 2026-07-29, url: "https://sleddogsport.net/library/Documents/Regulations/Race%20Rules/IFSS_Race_Rules_2026_2028_29072026.pdf", not: Internationella förbundets regler. Nationella tilläggsregler är inte inventerade. }
+      - { version: "2026-2028", från: 2026-07-29, url: "https://sleddogsport.net/library/Documents/Regulations/Race%20Rules/IFSS_Race_Rules_2026_2028_29072026.pdf", kontrollerad: 2026-12-15, not: "Länken gav 404 vid kontroll 2026-12-15." }
+      - { version: "2026-2028 ver2", från: 2026-07-29, url: "https://sleddogsport.net/library/Documents/Regulations/Race%20Rules/IFSS_Race_Rules_2026-2028_ver2.pdf", kontrollerad: 2026-12-15, not: "Gäller från 2026-07-15 enligt filen." }
