@@ -1,0 +1,14 @@
+# Kopiera till wrangler.toml och fyll i. Se README.md.
+name = "arrangera-klubbrum"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Statiska filer från GitHub vid fast commit, t.ex.
+# https://raw.githubusercontent.com/<ägare>/arrangera-stod-foreningar/<commit>
+ASSETS_BASE = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "arrangera-klubbrum"
+database_id = ""
