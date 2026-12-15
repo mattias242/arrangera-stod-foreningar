@@ -2,7 +2,7 @@
 import {
   PHASES, DEFAULT_AAR_QUESTIONS, word, daysLeft, rolesForKind, activeRoles, tasksForRole, allTasks,
   taskStatus, readiness, isForMe, unreadCount, tallyAnswers, freezeResult, summarizeAar, orgSuggestions,
-  resolveOrg, documentsFor, buildDocument, coerceParams, defaultParams, newId,
+  resolveOrg, resolveTo, documentsFor, buildDocument, coerceParams, defaultParams, newId,
 } from "../core/core.js";
 import { createStore, localStorageBackend, keyFromUrl, newRoomKey, inviteLink } from "../store/store.js";
 import { PACKS, getPack } from "../packs/index.js";
@@ -470,8 +470,7 @@ function viewDocuments({ id, ev, pack, data }) {
   };
   return h("div", { class: "stack" },
     h("ul", { class: "cards" }, documentsFor(pack).map(d => {
-      let to = "";
-      try { to = typeof d.to === "function" ? d.to(ev) : d.to || ""; } catch { to = ""; }
+      const to = resolveTo(d.to, ev);
       return h("li", {}, h("button", { class: "card", onclick: () => show(d.id) }, h("strong", {}, d.name), h("span", { class: "muted" }, to)));
     })),
     out);

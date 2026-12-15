@@ -329,6 +329,88 @@ export function mdEscape(s) {
   return String(s == null ? "" : s).replace(/([\\`*_[\]#|<>])/g, "\\$1");
 }
 
+// ---------- Mallar ----------
+// Mustache-liknande Markdown-mallar:
+//   {{ev.name}}                 värde (escapas som Markdown)
+//   {{#lista}}…{{/lista}}       upprepas för varje element, eller en gång om värdet är sant
+//   {{^lista}}…{{/lista}}       visas om listan är tom eller värdet falskt
+// Sökvägar delas på punkt; delarna får innehålla mellanslag och å, ä, ö.
+
+function lookup(stack, path) {
+  if (path === ".") return stack[stack.length - 1];
+  const parts = path.split(".");
+  for (let i = stack.length - 1; i >= 0; i--) {
+    const scope = stack[i];
+    if (scope != null && typeof scope === "object" && parts[0] in scope) {
+      let v = scope;
+      for (const p of parts) v = v == null ? undefined : v[p];
+      return v;
+    }
+  }
+  return undefined;
+}
+
+function parseTemplate(tpl) {
+  const root = { children: [] };
+  const stack = [root];
+  const re = /\{\{\s*([#^/]?)\s*([^}]*?)\s*\}\}/g;
+  let last = 0, m;
+  while ((m = re.exec(tpl))) {
+    const top = stack[stack.length - 1];
+    if (m.index > last) top.children.push(tpl.slice(last, m.index));
+    last = re.lastIndex;
+    const [, sigil, name] = m;
+    if (sigil === "#" || sigil === "^") {
+      const node = { section: name, inverted: sigil === "^", children: [] };
+      top.children.push(node);
+      stack.push(node);
+    } else if (sigil === "/") {
+      if (stack.length > 1 && top.section === name) stack.pop();
+      else throw new Error(`Mallfel: {{/${name}}} saknar början`);
+    } else {
+      top.children.push({ value: name });
+    }
+  }
+  if (stack.length > 1) throw new Error(`Mallfel: {{#${stack[stack.length - 1].section}}} avslutas aldrig`);
+  if (last < tpl.length) root.children.push(tpl.slice(last));
+  return root.children;
+}
+
+function renderNodes(nodes, stack) {
+  let out = "";
+  for (const n of nodes) {
+    if (typeof n === "string") out += n;
+    else if ("value" in n) {
+      const v = lookup(stack, n.value);
+      out += v == null ? "" : mdEscape(v);
+    } else {
+      const v = lookup(stack, n.section);
+      const empty = v == null || v === false || v === "" || (Array.isArray(v) && v.length === 0);
+      if (n.inverted) { if (empty) out += renderNodes(n.children, stack); continue; }
+      if (empty) continue;
+      if (Array.isArray(v)) for (const item of v) out += renderNodes(n.children, [...stack, item]);
+      else out += renderNodes(n.children, typeof v === "object" ? [...stack, v] : stack);
+    }
+  }
+  return out;
+}
+
+export function renderTemplate(tpl, view) {
+  return renderNodes(parseTemplate(String(tpl || "")), [view]);
+}
+
+/** Mottagare: text, lista med { when, text } (första som gäller) eller funktion. */
+export function resolveTo(to, ev) {
+  if (typeof to === "function") {
+    try { return to(ev) || ""; } catch { return ""; }
+  }
+  if (Array.isArray(to)) {
+    const hit = to.find(t => evalRule(t.when, ev));
+    return hit ? hit.text : "";
+  }
+  return to || "";
+}
+
 /** Skalets standarddokument som alla paket får. */
 export const SHELL_DOCUMENTS = [
   {
@@ -390,9 +472,15 @@ export function buildDocument(pack, docId, ctx) {
     aarSummary: summarizeAar(ctx.aar),
     word: k => word(pack, k),
   };
-  let to = "";
-  try { to = typeof doc.to === "function" ? doc.to(ctx.ev) : (doc.to || ""); } catch { to = ""; }
-  return { id: doc.id, name: doc.name, to, markdown: doc.build(full) };
+  const to = resolveTo(doc.to, ctx.ev);
+  if (typeof doc.build === "function") return { id: doc.id, name: doc.name, to, markdown: doc.build(full) };
+  const view = {
+    ev: ctx.ev, params: ctx.ev.params || {}, words: { ...DEFAULT_WORDS, ...(pack.words || {}) },
+    log: full.logByReport, aar: full.aarSummary, roles: full.roles,
+    people: Object.values(full.people || {}),
+  };
+  view.word = view.words;
+  return { id: doc.id, name: doc.name, to, markdown: renderTemplate(doc.template, view) };
 }
 
 // ---------- Sökvägar i dokumentlagret ----------
@@ -455,7 +543,11 @@ export function validatePack(pack) {
   for (const d of pack.documents || []) {
     if (docIds.has(d.id)) errs.push(`Dubbelt dokument-id: ${d.id}`);
     docIds.add(d.id);
-    if (typeof d.build !== "function") errs.push(`Dokument ${d.id}: build saknas`);
+    if (typeof d.build !== "function" && typeof d.template !== "string") errs.push(`Dokument ${d.id}: template saknas`);
+    if (typeof d.template === "string") {
+      try { parseTemplate(d.template); } catch (e) { errs.push(`Dokument ${d.id}: ${e.message}`); }
+    }
+    if (Array.isArray(d.to)) for (const t of d.to) for (const e of ruleErrors(t.when)) errs.push(`Dokument ${d.id}: ${e}`);
   }
   return errs;
 }
