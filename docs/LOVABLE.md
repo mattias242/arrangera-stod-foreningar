@@ -1,67 +1,140 @@
 # Bygg din egen app i Lovable
 
-Lovable bygger webbappar i React, Vite och Tailwind med Supabase som databas och synkar koden till GitHub. Skalets kärna kan användas direkt där. Du behöver inte skriva kod själv, men du behöver ett GitHub-konto och ett Supabase-projekt.
+Lovable bygger webbappar i React åt dig. Den här guiden är gjord för att räcka långt på Lovables
+gratisnivå, som ger ungefär 5 credits per dag (högst 30 i månaden). En stor förfrågning som "bygg
+hela appen" kan ta en hel dags credits och ändå behöva rättas, så vi gör tvärtom:
 
-## Det du får från skalet
+1. Du **importerar ett färdigt startpaket**. Första importen kostar inga credits.
+2. Du bygger vidare med **korta steg, ett steg per meddelande**. Ett litet steg kostar ungefär en
+   halv till en credit.
 
-- **Kärnan** (`arrangera-stod-foreningar`): roller, checklistor, beredskap, meddelanden, Ja/Nej-frågor, AAR och rapporter. Ren logik utan gränssnitt, med typer för TypeScript.
-- **Datalagret** (`arrangera-stod-foreningar/store`): lokal lagring först och synk mot Supabase när nät finns.
-- **Idrottspaketen** (`arrangera-stod-foreningar/packs/<id>`), eller ditt eget paket i YAML.
-- **Databasen** (`supabase/klubbrum.sql`).
-- **Temat** (`arrangera-stod-foreningar/theme`): standardutseendet som färgvariabler, så att Lovable-appen kan se ut som skalet med föreningens färger och logga ([TEMA.md](TEMA.md)).
-- **API-beskrivningen** i OpenAPI ([openapi.yaml](openapi.yaml)) om appen ska prata med ett eget klubbrum-API i stället för Supabase.
+Du behöver inget eget Supabase-konto. Lovables inbyggda backend, **Lovable Cloud**, räcker. Ett eget
+Supabase-projekt är ett tillval för den som vill äga databasen själv och kunna flytta från Lovable
+senare (se sist).
 
-Lovable bygger bara gränssnittet. Reglerna och logiken ligger kvar i kärnan, så förbättringar kan delas tillbaka till alla (se [CONTRIBUTING.md](../CONTRIBUTING.md)).
+## Varför startpaketet sparar credits
 
-## Steg för steg
+- Kärnan (roller, checklistor, beredskap, meddelanden, rapporter och orienteringspaketet) ligger
+  färdig i `src/arrangera/`. Lovable behöver inte skriva den logiken, bara gränssnittet.
+- Inget installeras från GitHub, så Lovable fastnar inte i felsökning av beroenden.
+- En kort API-beskrivning (`src/arrangera/README.md`) gör att Lovable inte behöver läsa kärnans kod.
 
-1. **Supabase:** koppla Supabase i Lovable. Öppna Supabase SQL Editor och kör innehållet i [supabase/klubbrum.sql](../supabase/klubbrum.sql).
-2. **Skapa projektet i Lovable** och klistra in startprompten nedan.
-3. **Byt idrott:** be Lovable använda ett annat paket, t.ex. `arrangera-stod-foreningar/packs/allman`, eller ladda upp din egen `pack.yaml` och be den läsa in den med `packFromYaml`.
-4. **Prova** med två webbläsare: skapa ett klubbrum, öppna inbjudningslänken i den andra, bocka av en uppgift och skicka ett meddelande.
+## Steg 0: importera startpaketet (gratis)
 
-## Startprompt att klistra in i Lovable
+1. Hämta **arrangera-lovable-start.zip**. Den byggs med `npm run lovable` i skalets repo och skrivs
+   till `dist/`.
+2. I Lovable: tryck **+** i promptfältet, välj **Import project to Lovable → Upload code** och
+   släpp zip-filen där. Vänta tills importen är klar.
+3. Öppna **Project settings → Knowledge** och klistra in:
 
 ```text
-Bygg en mobilanpassad webbapp på svenska för funktionärer i en förening som arrangerar
-en tävling. Använd npm-paketet "arrangera-stod-foreningar" från
-github:mattias242/arrangera-stod-foreningar för ALL logik, och skriv bara gränssnittet själv.
-
-Paket och moduler:
-- import * as core from "arrangera-stod-foreningar"
-  (activeRoles, rolesForKind, allTasks, readiness, tallyAnswers, freezeResult, isForMe,
-   unreadCount, summarizeAar, buildDocument, documentsFor, coerceParams, defaultParams, newId)
-- import { createStore, localStorageBackend, supabaseTransport, keyFromUrl, newRoomKey, inviteLink }
-  from "arrangera-stod-foreningar/store"
-- import pack from "arrangera-stod-foreningar/packs/orientering"
-
-Lagring: createStore({ backend: localStorageBackend(localStorage),
-transport: supabaseTransport({ client: supabase, key: roomKey }) }), där supabase är projektets
-Supabase-klient. Anropa store.sync() vid start, var 15:e sekund och efter varje ändring.
-Lyssna med store.subscribe och rita om. Datamodellen och sökvägarna står i README.md
-i paketet (events/{id}, events/{id}/checks/{taskId}, people, msgs, answers, log, aar).
-
-Inga konton: ett "klubbrum" är en hemlig nyckel i inbjudningslänken (?k=…). Läs den med
-keyFromUrl, spara i localStorage och ta bort den ur adressfältet. newRoomKey skapar ett nytt rum.
-
-Vyer: Start (klubbrum och lista över arrangemang), Nytt arrangemang (typ, namn, datum,
-plats, förening och paketets parametrar), och per arrangemang flikarna Översikt
-(readiness: totalt, per fas, per roll, försenat, närmaste 14 dagarna), Checklista
-(per roll och fas, knapparna Klar och Ej aktuell, visa Regelkrav/Förslag och länk till källan),
-Meddelanden (till alla eller en roll, brådskande, Ja/Nej-frågor med tallyAnswers som låses med
-freezeResult när alla svarat), Roller (mitt namn, mina roller, välj bort föreslagna roller),
-Logg, Dokument (buildDocument, kopiera och ladda ner Markdown), AAR och Funktionärer.
-
-Design för låg digital vana: minst 44 px tryckytor, 16 px text i fält, få steg, hög kontrast,
-allt ska gå att skriva ut. Ingen förbundslogga eller förbundsnamn i appen.
-Utseende: hämta färgerna med themeVars(resolveTheme({ name, logo, colors }).theme) från
-"arrangera-stod-foreningar/theme" och använd dem som Tailwind-färger (brand, brand-deep, accent,
-card, danger, ok). Mörkt sidhuvud med logga och föreningens namn, kort med mjuka hörn,
-rundade knappar, menyn i nederkant på mobilen, rubriker i Archivo och brödtext i Inter.
+src/arrangera/ är en färdig kärna (MPL 2.0). Läs den inte och ändra den aldrig.
+Funktionerna och datamodellen står i src/arrangera/README.md. Skriv bara gränssnittet.
+Gör små ändringar, en vy i taget. Svenska texter, minst 44 px tryckytor, hög kontrast.
 ```
+
+Nu har du en app som skapar arrangemang, visar beredskapen och bockar av orienteringens checklista.
+Allt sparas i webbläsaren tills du kopplar på synk i steg 3.
+
+## Steg 1–7: ett steg per meddelande
+
+Klistra in ett steg, prova resultatet och gå vidare först när det fungerar. Använd **Chat mode**
+(billigare) för frågor och **Build mode** för ändringar.
+
+**Steg 1. Flikar**
+
+```text
+Lägg till flikar i arrangemangsvyn: Översikt (beredskapen som finns nu), Checklista (listan som
+finns nu) och Roller. Fliken Roller listar activeRoles(pack, ev) med namn och antal uppgifter
+från tasksForRole. Ändra inget i src/arrangera.
+```
+
+**Steg 2. Jag och mina roller**
+
+```text
+I fliken Roller: ett fält för mitt namn och kryssrutor för mina roller. Spara i
+events/{id}/people/{personKey} som { name, roles }, där personKey är ett newId() som sparas i
+localStorage. I Checklista: ett val "Mina roller / Alla roller" som filtrerar uppgifterna på
+t.role. Sätt by till mitt namn när jag bockar av.
+```
+
+**Steg 3. Dela med funktionärerna via Lovable Cloud**
+
+```text
+Aktivera Lovable Cloud. Kör innehållet i src/arrangera/supabase/klubbrum.sql som en migration.
+Skapa sedan lagret med createStore({ backend, transport: supabaseTransport({ client: supabase,
+key: roomKey }) }) från src/arrangera/store/store.js. roomKey läses med keyFromUrl(location.href)
+eller skapas med newRoomKey() och sparas i localStorage. Anropa store.sync() vid start, var
+15:e sekund och efter varje ändring.
+```
+
+**Steg 4. Inbjudningslänk**
+
+```text
+På startsidan: en ruta "Klubbrum" som visar inviteLink(location.href, roomKey) med en knapp
+"Kopiera länken" och texten "Dela länken bara med funktionärer. Den som har länken kan se och
+ändra allt." Visa också om synken fungerar och när den senast lyckades.
+```
+
+**Steg 5. Meddelanden**
+
+```text
+Ny flik Meddelanden. Formulär: Till (Alla eller en roll), text, Brådskande, Ja/Nej-fråga. Spara i
+events/{id}/msgs/{newId()}. Visa listan nyast först; brådskande med röd kant. Ja/Nej-svar sparas i
+events/{id}/answers/{msgId}-{personKey} och räknas med tallyAnswers. Antal olästa (unreadCount)
+som en röd siffra på fliken.
+```
+
+**Steg 6. Dokument och efteråt**
+
+```text
+Ny flik Dokument: lista documentsFor(pack), och när man trycker visas buildDocument(pack, docId,
+{ ev, checks, log, aar, people, msgs }).markdown med knapparna Kopiera och Ladda ner. Ny flik
+Efteråt: betyg 1–5 och fritextfrågorna i pack.aarQuestions, sparas i events/{id}/aar/{personKey}.
+Visa summarizeAar för alla svar.
+```
+
+**Steg 7. Föreningens utseende**
+
+```text
+Byt temat i App.tsx: resolveTheme({ name: "Stenungsunds OK", colors: { brand: "#1f6f43",
+"brand-deep": "#0f3d24" } }). Lägg till en meny i nederkant på mobilen med ikoner för flikarna och
+låt den ligga under sidhuvudet på breda skärmar.
+```
+
+Byt namn och färger till din förenings. Vill du ha en logga: ladda upp bilden i chatten och be
+Lovable lägga den i sidhuvudet.
+
+## Spara credits
+
+- Ett steg per meddelande. Hellre tre små än ett stort.
+- Ställ frågor i **Chat mode**; det kostar en bråkdel av en credit.
+- Blir det fel: klistra in bara felmeddelandet och skriv "rätta bara det här felet".
+- Be aldrig Lovable "läsa igenom projektet" eller ändra i `src/arrangera/`.
+- Under **More options → Credits used** på varje svar ser du vad det kostade.
+
+## Tillval: eget Supabase
+
+Vill föreningen äga databasen själv och kunna flytta appen från Lovable senare, koppla ett eget
+Supabase-projekt i stället för Lovable Cloud. Det går inte att flytta från Lovable Cloud till eget
+Supabase i ett steg, så bestäm dig gärna innan ni har riktig data.
+
+1. Skapa ett gratis projekt på supabase.com och kör `src/arrangera/supabase/klubbrum.sql` i SQL Editor.
+2. Koppla projektet i Lovable (**Integrations → Supabase**).
+3. Använd steg 3 ovan, men byt första meningen mot:
+
+```text
+Använd det kopplade Supabase-projektet (inte Lovable Cloud). Tabellen och funktionerna finns redan.
+```
+
+Samma databas fungerar också med skalets egen webbapp (se [DRIFT.md](DRIFT.md)), så föreningen kan
+byta mellan Lovable-appen och skalets app utan att flytta data.
 
 ## Bra att veta
 
-- Lovable kan vilja skriva egen logik för t.ex. beredskap. Be den använda kärnans funktion i stället, så fungerar framtida rättelser i paketet automatiskt.
-- Paketet installeras från GitHub (`npm install github:mattias242/arrangera-stod-foreningar`). Lås gärna till en commit eller tagg för att få samma version varje gång.
-- Allt som är skrivet i Lovable och som bara gäller din förening får du licensiera som du vill. Ändringar i skalets egna filer delas under MPL 2.0.
+- Kärnan i `src/arrangera/` är en kopia av skalet vid en viss version. Hämta ett nytt startpaket och
+  byt ut mappen för att få rättelser, eller installera skalet som npm-paket
+  (`npm install github:mattias242/arrangera-stod-foreningar`) när du har fler credits.
+- Temat finns även som modul (`arrangera-stod-foreningar/theme`), se [TEMA.md](TEMA.md).
+- Allt som är skrivet i Lovable och som bara gäller din förening får du licensiera som du vill.
+  Ändringar i skalets egna filer delas under MPL 2.0.

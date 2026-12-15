@@ -1,0 +1,23 @@
+/* Skalets standardtema i kort form. Färgerna sätts som variabler från temat i App.tsx. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-body); }
+h1, h2 { font-family: var(--font-heading); margin: 0 0 .4em; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+main.wrap { padding-top: 20px; padding-bottom: 40px; }
+.top { background: var(--brand-deep); color: var(--on-brand); padding: 14px 0 18px; }
+.brand { all: unset; cursor: pointer; font-weight: 800; }
+.meta { margin: 0; opacity: .85; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; }
+input, select { font: inherit; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: inherit; }
+.btn { white-space: nowrap; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--brand); background: transparent; color: var(--brand); font-weight: 700; cursor: pointer; }
+.btn.primary { background: var(--brand); color: var(--on-brand); }
+.btn.on { background: var(--ok); border-color: var(--ok); color: #fff; }
+.box, .card, .task { background: var(--card); border-radius: var(--radius); padding: 14px 16px; }
+.cards, .tasks { list-style: none; padding: 0; display: grid; gap: 8px; }
+.card { all: unset; display: flex; flex-direction: column; background: var(--card); border-radius: var(--radius); padding: 14px 16px; cursor: pointer; width: 100%; box-sizing: border-box; }
+.task { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.task p { margin: 4px 0 0; }
+.task.done p { text-decoration: line-through; color: var(--muted); }
+.hero { background: var(--brand-deep); color: var(--on-brand); border-radius: calc(var(--radius) + 8px); padding: 20px; margin-bottom: 20px; }
+.hero .big { font-family: var(--font-heading); font-size: 48px; font-weight: 800; margin: 0; }

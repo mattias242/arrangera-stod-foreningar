@@ -20,7 +20,7 @@ Utgå från funktionären, inte från systemen. Låg digital vana: stora tryckyt
 ## Tre sätt att få en app för din förening
 
 1. **Utan kod:** skriv ett paket för din idrott i YAML (`packs/<id>/pack.yaml`): roller, checklistor, villkor och rapportmallar. Se [CONTRIBUTING.md](CONTRIBUTING.md).
-2. **I Lovable:** använd kärnan som npm-paket och Supabase som databas. Färdig startprompt i [docs/LOVABLE.md](docs/LOVABLE.md).
+2. **I Lovable:** importera startpaketet (`npm run lovable` ger en zip med kärnan inbyggd, första importen är gratis) och bygg vidare i korta steg. Lovable Cloud räcker som databas; eget Supabase är ett tillval. Se [docs/LOVABLE.md](docs/LOVABLE.md).
 3. **Själv med en AI-agent** (Claude Code, Codex m.fl.): [docs/BYGG-SJALV.md](docs/BYGG-SJALV.md) och [AGENTS.md](AGENTS.md).
 
 Driften är fri: Cloudflare, Supabase, ett vanligt webbhotell med PHP (t.ex. HostUp) eller egen server med Docker. Se [docs/DRIFT.md](docs/DRIFT.md).
@@ -56,6 +56,7 @@ types/       TypeScript-typer för den som bygger i React/Lovable
 features/    Gherkin på svenska för skalet; paketens egna regler i packs/<paket>/features/
 test/        node:test, ett test per scenario med samma namn
 docs/        Underlag, driftguide, Lovable-guide, bygga själv, tema (docs/TEMA.md)
+lovable/     Startpaketet för Lovable (React + Vite); kärnan kopieras in av npm run lovable
 ```
 
 ## Paket

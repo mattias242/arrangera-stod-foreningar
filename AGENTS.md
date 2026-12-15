@@ -69,7 +69,9 @@ npm test        # alla tester + kontroll att varje scenario har ett test
 npm run packs   # översätt packs/*/pack.yaml till pack.js
 npm run dev     # lokal server med klubbrum-API på http://localhost:8787
 
-# Guider: docs/DRIFT.md, docs/LOVABLE.md, docs/BYGG-SJALV.md
+npm run lovable # startpaketet för Lovable -> dist/arrangera-lovable-start.zip
+
+# Guider: docs/DRIFT.md, docs/LOVABLE.md, docs/BYGG-SJALV.md, docs/TEMA.md
 ```
 
 ## Licens och bidrag

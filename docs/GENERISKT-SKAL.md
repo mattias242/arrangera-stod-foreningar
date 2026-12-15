@@ -192,7 +192,7 @@ Idéer från hundsporten som kan bli generella moduler senare:
   3. *Egen server eller större skala:* Docker (Node + SQLite) eller Supabase/Postgres.
 - **Tre sätt att bygga en egen app:**
   - *Paket utan kod:* skriv `pack.yaml`.
-  - *Lovable:* kärnan används som npm-paket med TypeScript-typer, lagringen via Supabase (`docs/LOVABLE.md` med färdig startprompt).
+  - *Lovable:* ett litet startpaket (React + Vite, kärnan inbyggd) importeras gratis och byggs vidare i korta steg för att räcka på gratisnivåns credits. Lovable Cloud är standard, eget Supabase ett tillval för den som vill kunna flytta (`docs/LOVABLE.md`).
   - *Själv med Claude Code, Codex m.fl.:* AGENTS.md styr arbetssättet (`docs/BYGG-SJALV.md`).
 - **Tema:** standardtemat är grundlayouten från utställningsappen (mörkt sidhuvud, kort, rundade knappar, bottenmeny på mobil, Archivo + Inter, mörkt läge). Färger, typsnitt, namn och logga är variabler i `ui/config.js`, och sidhuvud, logga, beredskapsruta och sidfot kan bytas mot egna delar (`docs/TEMA.md`). Paket har aldrig eget utseende.
 - **Säkerhet:** all data är text; `textContent`, aldrig rå `innerHTML`. Rummet identifieras av SHA-256 av nyckeln. Ingen förbundsbranding.
