@@ -231,3 +231,32 @@ export function summarizeAar(aars) {
   return { n, avg, dist, keep: pick("good"), improve: pick("improve") };
 }
 
+// ---------- Föreningar ----------
+
+export function normalizeName(s) {
+  return String(s || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("sv");
+}
+
+/** Förslag på föreningar ur paketets lista och tidigare arrangemang. */
+export function orgSuggestions(pack, pastEvents, input) {
+  const seen = new Map();
+  for (const o of pack.orgs || []) seen.set(normalizeName(o.name), { name: o.name, type: o.type || null });
+  for (const e of pastEvents || []) {
+    if (!e.org || e.pack !== pack.id) continue;
+    const k = normalizeName(e.org);
+    if (!seen.has(k)) seen.set(k, { name: e.org.trim(), type: e.orgType || null });
+  }
+  const q = normalizeName(input);
+  const all = [...seen.values()];
+  if (!q) return all;
+  return all.filter(o => normalizeName(o.name).includes(q))
+    .sort((a, b) => normalizeName(a.name).indexOf(q) - normalizeName(b.name).indexOf(q));
+}
+
+/** Rätta stavning och sätt typ om namnet finns. Fritext tillåten. */
+export function resolveOrg(pack, pastEvents, input) {
+  const q = normalizeName(input);
+  const hit = orgSuggestions(pack, pastEvents, "").find(o => normalizeName(o.name) === q);
+  return hit ? { ...hit, known: true } : { name: String(input || "").trim(), type: null, known: false };
+}
+
