@@ -1,0 +1,13 @@
+{
+  "name": "arrangera-stod-foreningar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generiskt skal för föreningar som arrangerar tävlingar, prov och evenemang med många funktionärsroller.",
+  "scripts": {
+    "test": "node --test --no-warnings "test/**/*.test.js" && node scripts/scenarios.js",
+    "dev": "node --no-warnings scripts/dev.js"
+  },
+  "engines": { "node": ">=22.5" },
+  "license": "MIT"
+}
