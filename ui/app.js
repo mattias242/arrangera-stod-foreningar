@@ -58,8 +58,10 @@ let syncTimer = null;
 async function sync() {
   if (!roomKey) return;
   const r = await store.sync();
+  const statusChanged = syncState.ok !== r.ok;
   syncState = { ok: r.ok, at: Date.now() };
-  scheduleRender();
+  const onHome = route().length === 0;
+  if ((r.changed && r.changed.length) || statusChanged || onHome) scheduleRender();
 }
 function syncSoon() {
   clearTimeout(syncTimer);
@@ -81,21 +83,27 @@ function remove(path) {
 
 let renderQueued = false;
 let pendingRender = false;
+// Ett formulär som funktionären har börjat fylla i får aldrig ritas om av synk i bakgrunden.
+let dirty = false;
+app.addEventListener("input", e => { if (e.target.closest("form")) dirty = true; });
+app.addEventListener("submit", () => setTimeout(() => { dirty = false; scheduleRender(); }), true);
+
+function typing() {
+  const a = document.activeElement;
+  return a && app.contains(a) && ["INPUT", "TEXTAREA", "SELECT"].includes(a.tagName) && a.type !== "checkbox" && a.type !== "radio";
+}
+
 function scheduleRender() {
   if (renderQueued) return;
   renderQueued = true;
   requestAnimationFrame(() => {
     renderQueued = false;
-    // Rita inte om medan någon skriver; vänta tills fältet lämnas.
-    const a = document.activeElement;
-    if (a && app.contains(a) && ["INPUT", "TEXTAREA", "SELECT"].includes(a.tagName) && a.type !== "checkbox" && a.type !== "radio") {
-      pendingRender = true;
-      return;
-    }
+    if (dirty || typing()) { pendingRender = true; return; }
     render();
   });
 }
-app.addEventListener("focusout", () => { if (pendingRender) { pendingRender = false; setTimeout(scheduleRender, 0); } });
+// Rita om det som väntar när ingen längre skriver (aldrig mitt i ett klick).
+setInterval(() => { if (pendingRender) scheduleRender(); }, 2000);
 window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
 
 function route() {
@@ -105,6 +113,8 @@ function route() {
 
 function render() {
   const [a, id, tab] = route();
+  dirty = false;
+  pendingRender = false;
   clear(app);
   if (a === "ny") return app.append(viewNew());
   if (a === "e" && id) {
