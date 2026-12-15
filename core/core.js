@@ -260,3 +260,88 @@ export function resolveOrg(pack, pastEvents, input) {
   return hit ? { ...hit, known: true } : { name: String(input || "").trim(), type: null, known: false };
 }
 
+// ---------- Händelselogg ----------
+
+export function logByReport(pack, log) {
+  const kinds = new Map((pack.logKinds || []).map(k => [k.id, k]));
+  const out = {};
+  for (const item of log || []) {
+    const k = kinds.get(item.kind);
+    const rep = (k && k.rep) || "Övrigt";
+    (out[rep] = out[rep] || []).push({ ...item, kindName: k ? k.name : item.kind });
+  }
+  return out;
+}
+
+// ---------- Dokument ----------
+
+export function mdEscape(s) {
+  return String(s == null ? "" : s).replace(/([\\`*_[\]#|<>])/g, "\\$1");
+}
+
+/** Skalets standarddokument som alla paket får. */
+export const SHELL_DOCUMENTS = [
+  {
+    id: "checklista",
+    name: "Checklisterapport",
+    to: () => "Föreningen",
+    build: ctx => {
+      const { ev, pack, checks } = ctx;
+      const lines = [`# Checklisterapport: ${mdEscape(ev.name)}`, "",
+        `${mdEscape(ev.org || "")}, ${ev.date}, ${mdEscape(ev.place || "")}`, ""];
+      for (const r of activeRoles(pack, ev)) {
+        const tasks = tasksForRole(pack, ev, r.id);
+        if (!tasks.length) continue;
+        lines.push(`## ${mdEscape(r.name)}`, "");
+        for (const t of tasks) {
+          const st = taskStatus(checks[t.id]);
+          const box = st === "done" ? "[x]" : st === "na" ? "[-]" : "[ ]";
+          const c = checks[t.id];
+          const who = st === "done" && c.by ? ` (${mdEscape(c.by)})` : "";
+          const note = c && c.note ? ` – ${mdEscape(c.note)}` : "";
+          lines.push(`- ${box} ${t.due} ${mdEscape(t.text)}${t.req ? " **(regelkrav)**" : ""}${who}${note}`);
+        }
+        lines.push("");
+      }
+      return lines.join("\n");
+    },
+  },
+  {
+    id: "aar",
+    name: "Lärdomar (AAR)",
+    to: () => "Föreningen och nästa års arrangörer",
+    build: ctx => {
+      const s = summarizeAar(ctx.aar);
+      const lines = [`# Lärdomar: ${mdEscape(ctx.ev.name)}`, ""];
+      if (!s.n) return lines.concat(["Inga svar ännu."]).join("\n");
+      lines.push(`Antal svar: ${s.n}. Snittbetyg: ${s.avg} av 5.`, "");
+      lines.push("Fördelning: " + s.dist.map((n, i) => `${i + 1}: ${n}`).join(", "), "");
+      lines.push("## Behåll", "", ...s.keep.map(k => `- ${mdEscape(k.text)} (${mdEscape(k.role || k.name)})`), "");
+      lines.push("## Förbättra", "", ...s.improve.map(k => `- ${mdEscape(k.text)} (${mdEscape(k.role || k.name)})`));
+      return lines.join("\n");
+    },
+  },
+];
+
+export function documentsFor(pack) {
+  return [...SHELL_DOCUMENTS, ...(pack.documents || [])];
+}
+
+export function buildDocument(pack, docId, ctx) {
+  const doc = documentsFor(pack).find(d => d.id === docId);
+  if (!doc) throw new Error(`Okänt dokument: ${docId}`);
+  const full = {
+    checks: {}, log: [], aar: {}, people: {}, msgs: [],
+    ...ctx,
+    pack,
+    roles: activeRoles(pack, ctx.ev),
+    tasks: allTasks(pack, ctx.ev),
+    logByReport: logByReport(pack, ctx.log),
+    aarSummary: summarizeAar(ctx.aar),
+    word: k => word(pack, k),
+  };
+  let to = "";
+  try { to = typeof doc.to === "function" ? doc.to(ctx.ev) : (doc.to || ""); } catch { to = ""; }
+  return { id: doc.id, name: doc.name, to, markdown: doc.build(full) };
+}
+
