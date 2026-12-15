@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { handle } from "../worker/worker.js";
-import { createD1 } from "./d1-shim.js";
+import { createD1 } from "../worker/d1-node.js";
 
 const KEY = "abcdefghijklmnopqrstuv12";
 const OTHER = "zyxwvutsrqponmlkjihgfe98";

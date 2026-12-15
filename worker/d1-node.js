@@ -1,10 +1,10 @@
-// Minimal D1-liknande adapter ovanpå node:sqlite, för tester och lokal utveckling.
+// Minimal D1-liknande adapter ovanpå node:sqlite, för tester och lokal utveckling (används inte i Cloudflare).
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 
 export function createD1(file = ":memory:") {
   const db = new DatabaseSync(file);
-  db.exec(readFileSync(new URL("../worker/schema.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
   const bound = (sql, args) => ({
     sql, args,
     first() { return Promise.resolve(db.prepare(sql).get(...args) ?? null); },
