@@ -169,3 +169,50 @@ export function readiness(pack, ev, checks, today) {
   };
 }
 
+// ---------- Personer och meddelanden ----------
+
+/** Personer (people-dokument) som ska nås av ett meddelande. */
+export function recipients(msg, people) {
+  const list = Object.entries(people || {}).map(([key, p]) => ({ key, ...p }));
+  if (msg.to === "all") return list.filter(p => p.key !== msg.fromKey);
+  return list.filter(p => (p.roles || []).includes(msg.to));
+}
+
+/** Når meddelandet den här personen? */
+export function isForMe(msg, me) {
+  if (!me) return false;
+  if (msg.fromKey === me.key) return false;
+  return msg.to === "all" || (me.roles || []).includes(msg.to);
+}
+
+export function unreadCount(msgs, me, lastRead) {
+  return (msgs || []).filter(m => isForMe(m, me) && (m.at || 0) > (lastRead || 0)).length;
+}
+
+/**
+ * Räkna svar på en Ja/Nej-fråga. Om frågan är stängd gäller det frysta resultatet,
+ * så att funktionärer som tillkommit efteråt inte ändrar utfallet.
+ */
+export function tallyAnswers(msg, answers, people) {
+  if (msg.closed && typeof msg.closed === "object") return { ...msg.closed, done: true, frozen: true };
+  const expected = recipients(msg, people);
+  const keys = new Set(expected.map(p => p.key));
+  const mine = (answers || []).filter(a => a.msg === msg.id && keys.has(a.key));
+  const latest = new Map();
+  for (const a of mine) {
+    const prev = latest.get(a.key);
+    if (!prev || (a.at || 0) >= (prev.at || 0)) latest.set(a.key, a);
+  }
+  const vals = [...latest.values()];
+  const ja = vals.filter(a => a.answer === "ja").length;
+  const nej = vals.filter(a => a.answer === "nej").length;
+  const total = expected.length;
+  const missing = expected.filter(p => !latest.has(p.key)).map(p => p.name);
+  return { ja, nej, total, missing, done: total > 0 && ja + nej === total, frozen: false };
+}
+
+/** Värde att spara i msg.closed när alla har svarat. */
+export function freezeResult(tally, at) {
+  return { ja: tally.ja, nej: tally.nej, total: tally.total, at };
+}
+
