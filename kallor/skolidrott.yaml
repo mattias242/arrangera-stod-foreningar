@@ -4,6 +4,12 @@
 
 id: skolidrott
 namn: Svenska Skolidrottsförbundet
+webbplats: https://www.skolidrott.se/
 rf-idrott: Skolidrott
-status: ej inventerat
-dokument: []
+
+dokument:
+  - id: pedagogiska-grundregler
+    titel: Pedagogiska grundregler och riktlinjer
+    slag: stöd
+    versioner:
+      - { version: odaterad, från: 2023-07-01, url: "https://www.skolidrott.se/download/18.333a8a4518914b781835e8a5/1688547939314/Pedagogiska-grundregler-och-riktlinjer.pdf", not: Från-datumet är filens uppladdningsdatum. }

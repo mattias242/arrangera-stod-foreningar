@@ -6,5 +6,11 @@ id: ridsport
 namn: Svenska Ridsportförbundet
 webbplats: https://ridsport.se/
 rf-idrott: Ridsport
-status: ej inventerat
-dokument: []
+
+dokument:
+  - id: tavlingsreglemente
+    titel: TR – Tävlingsreglemente
+    slag: regler
+    not: Sidan samlar reglementet per gren (TR I allmänna bestämmelser, TR II–IV m.fl.).
+    versioner:
+      - { version: löpande, från: 2026-12-15, url: "https://ridsport.se/tavling/tr---tavlingsreglemente", kontrollerad: 2026-12-15 }

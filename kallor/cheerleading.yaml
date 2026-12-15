@@ -4,6 +4,17 @@
 
 id: cheerleading
 namn: Svenska Cheerleadingförbundet
+webbplats: https://cheerleading.se/
 rf-idrott: Cheerleading
-status: ej inventerat
-dokument: []
+
+dokument:
+  - id: tavlingsregler
+    titel: Tävlingsregler och tävlingsbestämmelser
+    slag: regler
+    versioner:
+      - { version: löpande, från: 2026-12-15, url: "https://cheerleading.se/tavlingar/regler-bedomning/tavlingsregler-tavlingsbestammelser/", kontrollerad: 2026-12-15 }
+  - id: arrangera-tavling
+    titel: Information till arrangörer
+    slag: anvisning
+    versioner:
+      - { version: löpande, från: 2026-12-15, url: "https://cheerleading.se/tavlingar/information-till-arrangorer/", kontrollerad: 2026-12-15 }

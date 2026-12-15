@@ -6,6 +6,15 @@ id: pickleball
 namn: Svenska Pickleballförbundet
 webbplats: https://www.pickleballsweden.org/
 rf-idrott: Pickleball
-status: ej inventerat
-not: Förbundets namn är inte kontrollerat.
-dokument: []
+
+dokument:
+  - id: spelregler
+    titel: Grundläggande spelregler
+    slag: regler
+    versioner:
+      - { version: löpande, från: 2026-12-15, url: "https://www.pickleballsweden.org/spelregler-pickleball", kontrollerad: 2026-12-15 }
+  - id: arrangera-tavling
+    titel: Arrangera en tävling
+    slag: anvisning
+    versioner:
+      - { version: löpande, från: 2026-12-15, url: "https://www.pickleballsweden.org/arrangera-tävling", kontrollerad: 2026-12-15 }

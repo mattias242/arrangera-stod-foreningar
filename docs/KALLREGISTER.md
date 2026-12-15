@@ -74,8 +74,9 @@ Uppgiften får då `src`, `srcName`, `srcRef` och `srcVersion`. När förbundet 
 
 Alla 77 idrotter i RF:s förteckning (rf.se, uppdaterad 2026-11-23) finns i registret, fördelade på 77 förbund.
 
-- **40 förbund har dokument** (69 dokument): tävlingsregler, tävlingsbestämmelser, arrangörshandböcker och anvisningar. SOFT (orientering) är genomgånget; övriga är hittade via webbsökning 2026-12-15 och har ingen `kontrollerad`.
-- **37 förbund har `status: ej inventerat`**. Där hittades inga regeldokument vid sökningen, och för en del saknas även kontrollerad webbplats (till exempel Bowling, Karate, Livräddning och E-sport).
+- **48 förbund har dokument** (82 dokument): tävlingsregler, tävlingsbestämmelser, arrangörshandböcker och anvisningar. SOFT (orientering) är genomgånget. 11 dokument är kontrollerade (sidan öppnad och läst 2026-12-15), bland andra Bowling, Cheerleading, Ridsport, Squash och Pickleball. Övriga är hittade via webbsökning och har ingen `kontrollerad`.
+- **29 förbund har `status: ej inventerat`**. Där hittades inga regeldokument, och för en del saknas även kontrollerad webbplats (till exempel Karate, Livräddning och E-sport).
 - Där bara en äldre utgåva hittades står det i `not`.
+- PDF-filer på förbundens webbplatser går inte att läsa från den molnmiljö vi bygger i (förbundens domäner är spärrade och webbläsarverktyget öppnar inte PDF). Därför är bara webbsidor kontrollerade. För att kontrollera PDF:erna behövs en miljö med nätåtkomst till förbundens domäner, eller att någon läser dem lokalt.
 
 Nästa steg: gå igenom förbunden med status `ej inventerat`, helst tillsammans med förbunden själva, och sätta `kontrollerad` när ett dokument är genomläst.

@@ -6,5 +6,22 @@ id: squash
 namn: Svenska Squashförbundet
 webbplats: https://squash.se/
 rf-idrott: Squash
-status: ej inventerat
-dokument: []
+
+dokument:
+  - id: tavlingsbestammelser
+    titel: Svenska Squashförbundets tävlingsbestämmelser
+    slag: regler
+    sida: https://squash.se/arrangera-tavling/
+    versioner:
+      - { version: 2026-01-15, från: 2026-01-15, url: "https://squash.se/wp-content/uploads/2024/10/Svenska-Squashforbundets-Tavlingsbestammelser-2026-01-15.pdf", kontrollerad: 2026-12-15, not: Länken hämtad från arrangörssidan 2026-12-15; sidan anger uppdaterade bestämmelser 2026-11-08. }
+  - id: arrangera-tavling
+    titel: Arrangera tävling och seriespel
+    slag: anvisning
+    versioner:
+      - { version: löpande, från: 2026-12-15, url: "https://squash.se/arrangera-tavling/", kontrollerad: 2026-12-15 }
+  - id: checklista-tavling
+    titel: Checklista tävling
+    slag: mall
+    sida: https://squash.se/arrangera-tavling/
+    versioner:
+      - { version: odaterad, från: 2025-04-01, url: "https://squash.se/wp-content/uploads/2025/04/Checklista-Tavling-SSQF-Styrdokument.pdf", not: Länkad från arrangörssidan; från-datumet är uppladdningsmånaden. }

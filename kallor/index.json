@@ -253,13 +253,27 @@
     {
       "id": "bowling",
       "name": "Svenska Bowlingförbundet",
-      "site": null,
+      "site": "https://www.swebowl.se/",
       "sports": [],
       "rfSports": [
         "Bowling"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "bla-boken",
+          "title": "Blå Boken (stadgar, regler och tävlingsbestämmelser)",
+          "kind": "regler",
+          "page": "https://www.swebowl.se/vaar-verksamhet/foerbundet/foerbundsinfo/regelverk/",
+          "versions": [
+            {
+              "version": "löpande",
+              "from": "2026-12-15",
+              "url": "https://www.swebowl.se/vaar-verksamhet/foerbundet/foerbundsinfo/regelverk/blaa-boken/",
+              "checked": "2026-12-15"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "boxning",
@@ -359,18 +373,46 @@
     {
       "id": "cheerleading",
       "name": "Svenska Cheerleadingförbundet",
-      "site": null,
+      "site": "https://cheerleading.se/",
       "sports": [],
       "rfSports": [
         "Cheerleading"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "tavlingsregler",
+          "title": "Tävlingsregler och tävlingsbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "löpande",
+              "from": "2026-12-15",
+              "url": "https://cheerleading.se/tavlingar/regler-bedomning/tavlingsregler-tavlingsbestammelser/",
+              "checked": "2026-12-15"
+            }
+          ]
+        },
+        {
+          "id": "arrangera-tavling",
+          "title": "Information till arrangörer",
+          "kind": "anvisning",
+          "page": null,
+          "versions": [
+            {
+              "version": "löpande",
+              "from": "2026-12-15",
+              "url": "https://cheerleading.se/tavlingar/information-till-arrangorer/",
+              "checked": "2026-12-15"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "cricket",
       "name": "Svenska Cricketförbundet",
-      "site": null,
+      "site": "https://www.cricket.se/",
       "sports": [],
       "rfSports": [
         "Cricket"
@@ -465,7 +507,7 @@
     {
       "id": "dovidrott",
       "name": "Svenska Dövidrottsförbundet",
-      "site": null,
+      "site": "https://www.svenskdovidrott.se/",
       "sports": [],
       "rfSports": [
         "Dövidrott"
@@ -501,13 +543,39 @@
     {
       "id": "dragkamp",
       "name": "Svenska Dragkampförbundet",
-      "site": null,
+      "site": "https://www.svenskdragkamp.se/",
       "sports": [],
       "rfSports": [
         "Dragkamp"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "tavlingsbestammelser-individuell",
+          "title": "Tävlingsbestämmelser individuell dragkamp",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "2022",
+              "from": "2022-01-01",
+              "url": "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20T%C3%A4vl.-best.%20Individuell.%202022%20-1.pdf"
+            }
+          ]
+        },
+        {
+          "id": "arrangorsmanual",
+          "title": "Arrangörsmanual",
+          "kind": "handbok",
+          "page": null,
+          "versions": [
+            {
+              "version": "2017",
+              "from": "2017-01-01",
+              "url": "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20Arrang%C3%B6rsmanual%202017-1.pdf"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "esport",
@@ -972,8 +1040,22 @@
       "rfSports": [
         "Korpen"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Tävlingsbestämmelser",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2024-01-01",
+              "url": "https://www.korpen.se/media/fmlfclco/t%C3%A4vlingsbest%C3%A4mmelser.pdf",
+              "note": "Filen saknar datum; från-datumet är en uppskattning."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "livraddning",
@@ -1067,9 +1149,36 @@
       "rfSports": [
         "Pickleball"
       ],
-      "status": "ej inventerat",
-      "note": "Förbundets namn är inte kontrollerat.",
-      "docs": []
+      "docs": [
+        {
+          "id": "spelregler",
+          "title": "Grundläggande spelregler",
+          "kind": "regler",
+          "page": null,
+          "versions": [
+            {
+              "version": "löpande",
+              "from": "2026-12-15",
+              "url": "https://www.pickleballsweden.org/spelregler-pickleball",
+              "checked": "2026-12-15"
+            }
+          ]
+        },
+        {
+          "id": "arrangera-tavling",
+          "title": "Arrangera en tävling",
+          "kind": "anvisning",
+          "page": null,
+          "versions": [
+            {
+              "version": "löpande",
+              "from": "2026-12-15",
+              "url": "https://www.pickleballsweden.org/arrangera-tävling",
+              "checked": "2026-12-15"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "pistolskytte",
@@ -1090,8 +1199,23 @@
       "rfSports": [
         "Ridsport"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "tavlingsreglemente",
+          "title": "TR – Tävlingsreglemente",
+          "kind": "regler",
+          "page": null,
+          "note": "Sidan samlar reglementet per gren (TR I allmänna bestämmelser, TR II–IV m.fl.).",
+          "versions": [
+            {
+              "version": "löpande",
+              "from": "2026-12-15",
+              "url": "https://ridsport.se/tavling/tr---tavlingsreglemente",
+              "checked": "2026-12-15"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rodd",
@@ -1392,13 +1516,27 @@
     {
       "id": "skolidrott",
       "name": "Svenska Skolidrottsförbundet",
-      "site": null,
+      "site": "https://www.skolidrott.se/",
       "sports": [],
       "rfSports": [
         "Skolidrott"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "pedagogiska-grundregler",
+          "title": "Pedagogiska grundregler och riktlinjer",
+          "kind": "stöd",
+          "page": null,
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2023-07-01",
+              "url": "https://www.skolidrott.se/download/18.333a8a4518914b781835e8a5/1688547939314/Pedagogiska-grundregler-och-riktlinjer.pdf",
+              "note": "Från-datumet är filens uppladdningsdatum."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "skyttesport",
@@ -1584,8 +1722,51 @@
       "rfSports": [
         "Squash"
       ],
-      "status": "ej inventerat",
-      "docs": []
+      "docs": [
+        {
+          "id": "tavlingsbestammelser",
+          "title": "Svenska Squashförbundets tävlingsbestämmelser",
+          "kind": "regler",
+          "page": "https://squash.se/arrangera-tavling/",
+          "versions": [
+            {
+              "version": "2026-01-15",
+              "from": "2026-01-15",
+              "url": "https://squash.se/wp-content/uploads/2024/10/Svenska-Squashforbundets-Tavlingsbestammelser-2026-01-15.pdf",
+              "checked": "2026-12-15",
+              "note": "Länken hämtad från arrangörssidan 2026-12-15; sidan anger uppdaterade bestämmelser 2026-11-08."
+            }
+          ]
+        },
+        {
+          "id": "arrangera-tavling",
+          "title": "Arrangera tävling och seriespel",
+          "kind": "anvisning",
+          "page": null,
+          "versions": [
+            {
+              "version": "löpande",
+              "from": "2026-12-15",
+              "url": "https://squash.se/arrangera-tavling/",
+              "checked": "2026-12-15"
+            }
+          ]
+        },
+        {
+          "id": "checklista-tavling",
+          "title": "Checklista tävling",
+          "kind": "mall",
+          "page": "https://squash.se/arrangera-tavling/",
+          "versions": [
+            {
+              "version": "odaterad",
+              "from": "2025-04-01",
+              "url": "https://squash.se/wp-content/uploads/2025/04/Checklista-Tavling-SSQF-Styrdokument.pdf",
+              "note": "Länkad från arrangörssidan; från-datumet är uppladdningsmånaden."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "styrkelyft",

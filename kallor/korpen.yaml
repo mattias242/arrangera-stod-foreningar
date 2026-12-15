@@ -6,5 +6,10 @@ id: korpen
 namn: Korpen Svenska Motionsidrottsförbundet
 webbplats: https://www.korpen.se/
 rf-idrott: Korpen
-status: ej inventerat
-dokument: []
+
+dokument:
+  - id: tavlingsbestammelser
+    titel: Tävlingsbestämmelser
+    slag: regler
+    versioner:
+      - { version: odaterad, från: 2024-01-01, url: "https://www.korpen.se/media/fmlfclco/t%C3%A4vlingsbest%C3%A4mmelser.pdf", not: Filen saknar datum; från-datumet är en uppskattning. }

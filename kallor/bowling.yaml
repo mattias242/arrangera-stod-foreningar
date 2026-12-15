@@ -4,6 +4,13 @@
 
 id: bowling
 namn: Svenska Bowlingförbundet
+webbplats: https://www.swebowl.se/
 rf-idrott: Bowling
-status: ej inventerat
-dokument: []
+
+dokument:
+  - id: bla-boken
+    titel: Blå Boken (stadgar, regler och tävlingsbestämmelser)
+    slag: regler
+    sida: https://www.swebowl.se/vaar-verksamhet/foerbundet/foerbundsinfo/regelverk/
+    versioner:
+      - { version: löpande, från: 2026-12-15, url: "https://www.swebowl.se/vaar-verksamhet/foerbundet/foerbundsinfo/regelverk/blaa-boken/", kontrollerad: 2026-12-15 }
