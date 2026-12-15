@@ -1,12 +1,12 @@
 # Kopiera till wrangler.toml och fyll i. Se README.md.
 name = "arrangera-klubbrum"
-main = "worker.js"
+main = "cloudflare.js"
 compatibility_date = "2026-12-01"
 
 [vars]
 # Statiska filer från GitHub vid fast commit, t.ex.
 # https://raw.githubusercontent.com/<ägare>/arrangera-stod-foreningar/<commit>
-ASSETS_BASE = ""
+# ASSETS_BASE = ""   (tom = appens filer är inbyggda via npm run build:cloudflare)
 
 [[d1_databases]]
 binding = "DB"

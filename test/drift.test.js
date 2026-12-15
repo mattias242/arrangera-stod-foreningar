@@ -64,3 +64,18 @@ test("PHP-varianten följer samma API", { skip: !hasPhp && "php med pdo_sqlite s
     php.kill();
   }
 });
+
+test("Appen kan byggas in i Cloudflare-workern", async () => {
+  const { buildAssets } = await import("../scripts/build-cloudflare.js");
+  const { embeddedFetch } = await import("../worker/cloudflare.js");
+  const { handle } = await import("../worker/worker.js");
+  const { createD1 } = await import("../worker/d1-node.js");
+  const assets = buildAssets();
+  assert.ok(assets["/ui/index.html"] && assets["/core/core.js"] && assets["/packs/orientering/pack.js"]);
+  assert.ok(!Object.keys(assets).some(p => /\.(yaml|md|sql)$|^\/(server|test|worker)\//.test(p)));
+  const env = { DB: createD1(), ASSETS_BASE: "local:" };
+  const res = await handle(new Request("https://x.test/packs/orientering/pack.js"), env, { fetch: embeddedFetch(assets) });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /javascript/);
+  assert.match(await res.text(), /orientering/);
+});

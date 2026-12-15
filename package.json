@@ -8,7 +8,8 @@
     "test": "node --test --no-warnings test/*.test.js && node scripts/scenarios.js",
     "dev": "node --no-warnings scripts/dev.js",
     "packs": "node scripts/packs.js",
-    "start": "node --no-warnings server/node.js"
+    "start": "node --no-warnings server/node.js",
+    "build:cloudflare": "node scripts/build-cloudflare.js"
   },
   "engines": {
     "node": ">=22.5"
