@@ -12,9 +12,9 @@ dokument:
     titel: Tävlingsbestämmelser individuell dragkamp
     slag: regler
     versioner:
-      - { version: "2022", från: 2022-01-01, url: "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20T%C3%A4vl.-best.%20Individuell.%202022%20-1.pdf" }
+      - { version: "2022", från: 2022-01-01, url: "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20T%C3%A4vl.-best.%20Individuell.%202022%20-1.pdf", kontrollerad: 2026-12-15 }
   - id: arrangorsmanual
     titel: Arrangörsmanual
     slag: handbok
     versioner:
-      - { version: "2017", från: 2017-01-01, url: "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20Arrang%C3%B6rsmanual%202017-1.pdf" }
+      - { version: "2017", från: 2017-01-01, url: "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20Arrang%C3%B6rsmanual%202017-1.pdf", kontrollerad: 2026-12-15 }

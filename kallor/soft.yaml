@@ -24,7 +24,7 @@ dokument:
     slag: anvisning
     sida: https://www.orientering.se/utova-och-folj/tavla/dokument-stod/regelverket/
     versioner:
-      - { version: "2025", från: 2025-04-01, url: "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf", kontrollerad: 2026-12-15, not: Senaste fristående utgåvan som hittades; nyare kan ligga i regelverksmappen. }
+      - { version: "2025", från: 2025-04-01, url: "https://orientering.se/media/111bixvq/anvisningar-ol-tävlingar-2025-250401.pdf", not: Senaste fristående utgåvan som hittades; nyare kan ligga i regelverksmappen., kontrollerad: 2026-12-15 }
 
   - id: pm-arrangorer
     titel: PM för orienteringsarrangörer

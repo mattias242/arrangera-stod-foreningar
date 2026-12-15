@@ -12,7 +12,7 @@ dokument:
     titel: Kappseglingsreglerna
     slag: regler
     versioner:
-      - { version: "2025-2028", från: 2025-01-01, url: "https://svensksegling.se/om-oss/dokumentbanken/883-kappseglingsregler2025-2028.pdf" }
+      - { version: "2025-2028", från: 2025-01-01, url: "https://svensksegling.se/om-oss/dokumentbanken/883-kappseglingsregler2025-2028.pdf", kontrollerad: 2026-12-15 }
   - id: tavlingsreglemente
     titel: Tävlingsreglemente
     slag: regler
@@ -22,9 +22,9 @@ dokument:
     titel: Handbok för seglingsledare
     slag: handbok
     versioner:
-      - { version: "2025-01-23", från: 2025-01-23, url: "https://svensksegling.se/om-oss/dokumentbanken/907-handbok-seglingsledare250123.pdf" }
+      - { version: "2025-01-23", från: 2025-01-23, url: "https://svensksegling.se/om-oss/dokumentbanken/907-handbok-seglingsledare250123.pdf", kontrollerad: 2026-12-15 }
   - id: handbok-sakerhetsledare
     titel: Handbok för säkerhetsledare
     slag: handbok
     versioner:
-      - { version: "2025-01-23", från: 2025-01-23, url: "https://svensksegling.se/om-oss/dokumentbanken/906-handbok-sakerhetsledare250123.pdf" }
+      - { version: "2025-01-23", från: 2025-01-23, url: "https://svensksegling.se/om-oss/dokumentbanken/906-handbok-sakerhetsledare250123.pdf", kontrollerad: 2026-12-15 }

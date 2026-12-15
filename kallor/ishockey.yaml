@@ -12,9 +12,9 @@ dokument:
     titel: Svensk ishockeys bestämmelser (SB)
     slag: regler
     versioner:
-      - { version: 2025-2026 version 260122, från: 2026-01-22, url: "https://www.swehockey.se/media/meqh24ft/sb-2025-2026-version-260122.pdf" }
+      - { version: 2025-2026 version 260122, från: 2026-01-22, url: "https://www.swehockey.se/media/meqh24ft/sb-2025-2026-version-260122.pdf", kontrollerad: 2026-12-15 }
   - id: andringar-tb
     titel: Ändringar i tävlingsbestämmelser
     slag: stöd
     versioner:
-      - { version: "2026-2027", från: 2026-07-01, url: "https://www.swehockey.se/media/rvun5gy3/aendringar-i-taevlingsbestaemmelser-2026-2027.pdf" }
+      - { version: "2026-2027", från: 2026-07-01, url: "https://www.swehockey.se/media/rvun5gy3/aendringar-i-taevlingsbestaemmelser-2026-2027.pdf", kontrollerad: 2026-12-15 }

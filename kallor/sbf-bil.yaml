@@ -13,9 +13,9 @@ dokument:
     titel: Tävlingsregler rally 2025–2027
     slag: regler
     versioner:
-      - { version: version A 2024, från: 2025-01-01, url: "https://www.sbf.se/download/18.49cd01b6192e5542f1b6a9ea/1730716127810/T%C3%A4vlingsregler%20Rally%202025-2027%20version%20A%202024.pdf", not: "Ändringar kommer som bulletiner, senast hittad: Bulletin 6 (2026-04-08)." }
+      - { version: version A 2024, från: 2025-01-01, url: "https://www.sbf.se/download/18.49cd01b6192e5542f1b6a9ea/1730716127810/T%C3%A4vlingsregler%20Rally%202025-2027%20version%20A%202024.pdf", not: "Ändringar kommer som bulletiner, senast hittad: Bulletin 6 (2026-04-08).", kontrollerad: 2026-12-15 }
   - id: tavlingsregler-crosskart
     titel: Tävlingsregler crosskart
     slag: regler
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://www.sbf.se/download/18.487ad9fc19c2c611b01312f3/1770390243200/CK_Ta%CC%88vlingsregler_2026%20-klar.pdf" }
+      - { version: "2026", från: 2026-01-01, url: "https://www.sbf.se/download/18.487ad9fc19c2c611b01312f3/1770390243200/CK_Ta%CC%88vlingsregler_2026%20-klar.pdf", kontrollerad: 2026-12-15 }

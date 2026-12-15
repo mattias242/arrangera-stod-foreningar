@@ -13,7 +13,7 @@ dokument:
     titel: Arrangemangsmanual amerikansk fotboll
     slag: handbok
     versioner:
-      - { version: "2025-03", från: 2025-03-01, url: "https://amerikanskfotboll.swe3.se/wp-content/uploads/sites/4/2025/03/Arrangemangsmanual.pdf" }
+      - { version: "2025-03", från: 2025-03-01, url: "https://amerikanskfotboll.swe3.se/wp-content/uploads/sites/4/2025/03/Arrangemangsmanual.pdf", kontrollerad: 2026-12-15 }
   - id: pewe-regler
     titel: Regler för PeeWee-spel i Sverige
     slag: regler

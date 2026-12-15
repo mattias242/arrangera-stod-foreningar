@@ -13,14 +13,14 @@ dokument:
     titel: Tävlingsregler för friidrott
     slag: regler
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://www.friidrott.se/media/hiljffil/ta-vlingsregler-friidrott-2026.pdf", not: Ett remissunderlag för nya tävlingsregler publicerades i juni 2026. }
+      - { version: "2026", från: 2026-01-01, url: "https://www.friidrott.se/media/hiljffil/ta-vlingsregler-friidrott-2026.pdf", not: Ett remissunderlag för nya tävlingsregler publicerades i juni 2026., kontrollerad: 2026-12-15 }
   - id: guide-arrangorer
     titel: Guide för tävlingsarrangörer
     slag: handbok
     versioner:
-      - { version: odaterad, från: 2024-01-01, url: "https://www.friidrott.se/media/sjicpojg/guide-for-tavlingsarrangorer.pdf", not: Filen saknar datum; från-datumet är en uppskattning. }
+      - { version: odaterad, från: 2024-01-01, url: "https://www.friidrott.se/media/sjicpojg/guide-for-tavlingsarrangorer.pdf", not: Filen saknar datum; från-datumet är en uppskattning., kontrollerad: 2026-12-15 }
   - id: handbok-paraklasser
     titel: Handbok för arrangörer av friidrottstävlingar med paraklasser
     slag: handbok
     versioner:
-      - { version: odaterad, från: 2024-01-01, url: "https://friidrott.se/media/5brcux3c/handbok-for-arrangorer-av-friidrottstavlingar-med-paraklasser-digital.pdf", not: Filen saknar datum; från-datumet är en uppskattning. }
+      - { version: odaterad, från: 2024-01-01, url: "https://friidrott.se/media/5brcux3c/handbok-for-arrangorer-av-friidrottstavlingar-med-paraklasser-digital.pdf", not: Filen saknar datum; från-datumet är en uppskattning., kontrollerad: 2026-12-15 }

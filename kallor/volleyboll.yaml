@@ -12,4 +12,4 @@ dokument:
     titel: Regelkommentarer
     slag: stöd
     versioner:
-      - { version: "2026", från: 2026-04-16, url: "https://volleyboll.se/download/18.5edf6deb19d8be7da7a403ef/1776320924289/Regelkommentarer%202026.pdf" }
+      - { version: "2026", från: 2026-04-16, url: "https://volleyboll.se/download/18.5edf6deb19d8be7da7a403ef/1776320924289/Regelkommentarer%202026.pdf", kontrollerad: 2026-12-15 }

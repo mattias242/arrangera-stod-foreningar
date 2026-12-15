@@ -12,4 +12,4 @@ dokument:
     titel: "Reglemente, generellt"
     slag: regler
     versioner:
-      - { version: "2026-08-01", från: 2026-08-01, url: "https://www.danssport.se/media/idsliuee/reglemente-generellt-2026-08-01.pdf" }
+      - { version: "2026-08-01", från: 2026-08-01, url: "https://www.danssport.se/media/idsliuee/reglemente-generellt-2026-08-01.pdf", kontrollerad: 2026-12-15 }

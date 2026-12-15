@@ -13,9 +13,9 @@ dokument:
     titel: Tävlingsbestämmelser
     slag: regler
     versioner:
-      - { version: "2025-2026", från: 2025-09-16, url: "https://www.basket.se/wp-content/uploads/2025/09/SBBF-Tavlingsbestammelser-2025-2026_250916.pdf" }
+      - { version: "2025-2026", från: 2025-09-16, url: "https://www.basket.se/wp-content/uploads/2025/09/SBBF-Tavlingsbestammelser-2025-2026_250916.pdf", kontrollerad: 2026-12-15 }
   - id: easy-basket
     titel: Bestämmelser för tävlingsverksamhet Easy Basket
     slag: regler
     versioner:
-      - { version: "2025-04-11", från: 2025-04-11, url: "https://www.basket.se/wp-content/uploads/2025/04/Bestammelser-for-tavlingsverksamhet-Easy-Basket-2025-04-11.pdf" }
+      - { version: "2025-04-11", från: 2025-04-11, url: "https://www.basket.se/wp-content/uploads/2025/04/Bestammelser-for-tavlingsverksamhet-Easy-Basket-2025-04-11.pdf", kontrollerad: 2026-12-15 }

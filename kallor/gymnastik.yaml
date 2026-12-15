@@ -12,19 +12,19 @@ dokument:
     titel: Sammanställning av stora ändringar i reglementena inför 2026
     slag: stöd
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://www.gymnastik.se/download/18.10b2fcca19b353e143097e23/1766487029642/Sammanst%C3%A4llning%20av%20stora%20%C3%A4ndringar%20i%20reglementena%20inf%C3%B6r%202026.pdf" }
+      - { version: "2026", från: 2026-01-01, url: "https://www.gymnastik.se/download/18.10b2fcca19b353e143097e23/1766487029642/Sammanst%C3%A4llning%20av%20stora%20%C3%A4ndringar%20i%20reglementena%20inf%C3%B6r%202026.pdf", kontrollerad: 2026-12-15 }
   - id: tb-trupp
     titel: Tävlingsbestämmelser trupp
     slag: regler
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://www.gymnastik.se/download/18.375682c919c0e908f3768580/1770134453273/T%C3%A4vlingsbest%C3%A4mmelser%20Trupp%202026_2.pdf" }
+      - { version: "2026", från: 2026-01-01, url: "https://www.gymnastik.se/download/18.375682c919c0e908f3768580/1770134453273/T%C3%A4vlingsbest%C3%A4mmelser%20Trupp%202026_2.pdf", kontrollerad: 2026-12-15 }
   - id: tb-mag
     titel: Tävlingsbestämmelser manlig artistisk gymnastik
     slag: regler
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://www.gymnastik.se/download/18.7994a95119b200b1bf32bad0/1765882255658/T%C3%A4vlingsbest%C3%A4mmelser%20MAG%202026.pdf" }
+      - { version: "2026", från: 2026-01-01, url: "https://www.gymnastik.se/download/18.7994a95119b200b1bf32bad0/1765882255658/T%C3%A4vlingsbest%C3%A4mmelser%20MAG%202026.pdf", kontrollerad: 2026-12-15 }
   - id: arrangorsreglemente-hopprep
     titel: Arrangörsreglemente hopprep
     slag: anvisning
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://www.gymnastik.se/download/18.5a7ce78219afcca950a974be/1765535797333/Arrang%C3%B6rsreglemente%20Hopprep%202026.pdf" }
+      - { version: "2026", från: 2026-01-01, url: "https://www.gymnastik.se/download/18.5a7ce78219afcca950a974be/1765535797333/Arrang%C3%B6rsreglemente%20Hopprep%202026.pdf", kontrollerad: 2026-12-15 }

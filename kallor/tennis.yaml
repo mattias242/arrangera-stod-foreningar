@@ -12,4 +12,4 @@ dokument:
     titel: Tävlingshandbok
     slag: handbok
     versioner:
-      - { version: "2019-04", från: 2019-04-01, url: "https://www.tennis.se/wp-content/uploads/2019/04/Ta%CC%88vlingshandbok.pdf", not: Senaste utgåvan som hittades; nyare kan finnas. }
+      - { version: "2019-04", från: 2019-04-01, url: "https://www.tennis.se/wp-content/uploads/2019/04/Ta%CC%88vlingshandbok.pdf", kontrollerad: 2026-12-15, not: Filen stämmer med versionen. Om det finns en nyare utgåva är inte kontrollerat. }

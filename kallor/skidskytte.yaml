@@ -12,4 +12,4 @@ dokument:
     titel: Nationella tävlingsregler
     slag: regler
     versioner:
-      - { version: "2023-2024", från: 2023-05-16, url: "https://www.skidskytte.se/download/18.2727069018813bdc24160a4c/1684220510461/Nationella%20t%C3%A4vlingsregler%202023-2024%20final.pdf", not: Senaste utgåvan som hittades; nyare säsong kan finnas. }
+      - { version: "2023-2024", från: 2023-05-16, url: "https://www.skidskytte.se/download/18.2727069018813bdc24160a4c/1684220510461/Nationella%20t%C3%A4vlingsregler%202023-2024%20final.pdf", kontrollerad: 2026-12-15, not: Filen stämmer med versionen. Förbundet har sedan gett ut sammanfattningar av regeländringar (2023-11 och 2024-2025) men ingen ny samlad utgåva hittades. }

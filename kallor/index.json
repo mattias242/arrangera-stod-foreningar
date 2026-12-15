@@ -20,7 +20,8 @@
             {
               "version": "10.0",
               "from": "2024-07-11",
-              "url": "https://badminton.nu/download/18.55f0ff98190a265f93b4e22/1720728238949/sektion%20E%20-%20T%C3%A4vlingsbest%C3%A4mmelser%2010.0.pdf"
+              "url": "https://badminton.nu/download/18.55f0ff98190a265f93b4e22/1720728238949/sektion%20E%20-%20T%C3%A4vlingsbest%C3%A4mmelser%2010.0.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -33,7 +34,8 @@
             {
               "version": "5.0",
               "from": "2024-07-11",
-              "url": "https://badminton.nu/download/18.55f0ff98190a265f93b4e1f/1720728238714/sektion%20A%20-%20Spelregler%205.0.pdf"
+              "url": "https://badminton.nu/download/18.55f0ff98190a265f93b4e1f/1720728238714/sektion%20A%20-%20Spelregler%205.0.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -58,7 +60,8 @@
               "version": "2022-06-19",
               "from": "2022-06-19",
               "url": "https://www.bagskytte.se/download/18.7d308101185c4e90e3913e7a/1674128896699/SBF%20Bok%202%20%C3%A4ndringar%2020220619.pdf",
-              "note": "Senaste utgåvan som hittades; nyare kan finnas."
+              "checked": "2026-12-15",
+              "note": "Filen stämmer med versionen. Om det finns en nyare utgåva är inte kontrollerat."
             }
           ]
         }
@@ -106,7 +109,8 @@
               "version": "2019",
               "from": "2019-01-01",
               "url": "https://Baseboll-softboll.se/download/18.42b8a9cb184849f5a90c66ac/1669103144472/tb2019.pdf",
-              "note": "Senaste utgåvan som hittades; nyare kan finnas."
+              "checked": "2026-12-15",
+              "note": "Filen stämmer med versionen. Om det finns en nyare utgåva är inte kontrollerat."
             }
           ]
         }
@@ -131,7 +135,8 @@
             {
               "version": "2025-2026",
               "from": "2025-09-16",
-              "url": "https://www.basket.se/wp-content/uploads/2025/09/SBBF-Tavlingsbestammelser-2025-2026_250916.pdf"
+              "url": "https://www.basket.se/wp-content/uploads/2025/09/SBBF-Tavlingsbestammelser-2025-2026_250916.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -144,7 +149,8 @@
             {
               "version": "2025-04-11",
               "from": "2025-04-11",
-              "url": "https://www.basket.se/wp-content/uploads/2025/04/Bestammelser-for-tavlingsverksamhet-Easy-Basket-2025-04-11.pdf"
+              "url": "https://www.basket.se/wp-content/uploads/2025/04/Bestammelser-for-tavlingsverksamhet-Easy-Basket-2025-04-11.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -168,7 +174,8 @@
             {
               "version": "2026",
               "from": "2026-01-01",
-              "url": "https://www.biljardforbundet.se/download/18.4fc1922119b7dd7c5545458a/1767611547948/T%C3%A4vlingsbest%C3%A4mmelser%20Carambole%202026.pdf"
+              "url": "https://www.biljardforbundet.se/download/18.4fc1922119b7dd7c5545458a/1767611547948/T%C3%A4vlingsbest%C3%A4mmelser%20Carambole%202026.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -181,7 +188,8 @@
             {
               "version": "2023-11-09",
               "from": "2023-11-09",
-              "url": "https://www.biljardforbundet.se/download/18.4120c6d418baba197c54b335/1699607267780/Nationella%20poolbest%C3%A4mmelser%202023-11-09.pdf"
+              "url": "https://www.biljardforbundet.se/download/18.4120c6d418baba197c54b335/1699607267780/Nationella%20poolbest%C3%A4mmelser%202023-11-09.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -231,7 +239,8 @@
             {
               "version": "2026-01-01",
               "from": "2026-01-01",
-              "url": "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7574/1767129156985/TB%20Allm%C3%A4nna%20ver%202026-01-01.pdf"
+              "url": "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7574/1767129156985/TB%20Allm%C3%A4nna%20ver%202026-01-01.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -244,7 +253,8 @@
             {
               "version": "2026-01-01",
               "from": "2026-01-01",
-              "url": "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7575/1767129157059/TB%20SM%20ver%202026-01-01.pdf"
+              "url": "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7575/1767129157059/TB%20SM%20ver%202026-01-01.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -318,7 +328,8 @@
             {
               "version": "2025-2026",
               "from": "2025-11-04",
-              "url": "https://www.svenskbridge.se/sites/default/files/official_documents/25-26_sbf_sm_coc_251104.pdf"
+              "url": "https://www.svenskbridge.se/sites/default/files/official_documents/25-26_sbf_sm_coc_251104.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -342,7 +353,8 @@
             {
               "version": "2023-09",
               "from": "2023-09-01",
-              "url": "https://www.swedewrestling.se/download/18.62fd98b918b62a7661813bb8/1698225290746/Att%20arrangera%20en%20t%C3%A4vling%20sep%202023.pdf"
+              "url": "https://www.swedewrestling.se/download/18.62fd98b918b62a7661813bb8/1698225290746/Att%20arrangera%20en%20t%C3%A4vling%20sep%202023.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -450,7 +462,8 @@
             {
               "version": "2026 v2",
               "from": "2026-05-01",
-              "url": "https://scf.se/forbundet/wp-content/uploads/sites/9/2026/05/SCF-Motionsloppsriktlinjer-samling-2026_vers2.pdf"
+              "url": "https://scf.se/forbundet/wp-content/uploads/sites/9/2026/05/SCF-Motionsloppsriktlinjer-samling-2026_vers2.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -463,7 +476,8 @@
             {
               "version": "2026",
               "from": "2026-04-01",
-              "url": "https://scf.se/forbundet/wp-content/uploads/sites/9/2026/04/SCF-Tavlingsregler-Gravel-2026_2.pdf"
+              "url": "https://scf.se/forbundet/wp-content/uploads/sites/9/2026/04/SCF-Tavlingsregler-Gravel-2026_2.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -487,7 +501,8 @@
             {
               "version": "2026-08-01",
               "from": "2026-08-01",
-              "url": "https://www.danssport.se/media/idsliuee/reglemente-generellt-2026-08-01.pdf"
+              "url": "https://www.danssport.se/media/idsliuee/reglemente-generellt-2026-08-01.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -558,7 +573,8 @@
             {
               "version": "2022",
               "from": "2022-01-01",
-              "url": "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20T%C3%A4vl.-best.%20Individuell.%202022%20-1.pdf"
+              "url": "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20T%C3%A4vl.-best.%20Individuell.%202022%20-1.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -571,7 +587,8 @@
             {
               "version": "2017",
               "from": "2017-01-01",
-              "url": "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20Arrang%C3%B6rsmanual%202017-1.pdf"
+              "url": "https://www.svenskdragkamp.se/wp-content/uploads/2022/10/Tavlingpdf/SDF%20Arrang%C3%B6rsmanual%202017-1.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -658,6 +675,7 @@
               "version": "2026",
               "from": "2026-01-01",
               "url": "https://www.friidrott.se/media/hiljffil/ta-vlingsregler-friidrott-2026.pdf",
+              "checked": "2026-12-15",
               "note": "Ett remissunderlag för nya tävlingsregler publicerades i juni 2026."
             }
           ]
@@ -672,6 +690,7 @@
               "version": "odaterad",
               "from": "2024-01-01",
               "url": "https://www.friidrott.se/media/sjicpojg/guide-for-tavlingsarrangorer.pdf",
+              "checked": "2026-12-15",
               "note": "Filen saknar datum; från-datumet är en uppskattning."
             }
           ]
@@ -686,6 +705,7 @@
               "version": "odaterad",
               "from": "2024-01-01",
               "url": "https://friidrott.se/media/5brcux3c/handbok-for-arrangorer-av-friidrottstavlingar-med-paraklasser-digital.pdf",
+              "checked": "2026-12-15",
               "note": "Filen saknar datum; från-datumet är en uppskattning."
             }
           ]
@@ -758,7 +778,8 @@
             {
               "version": "2026",
               "from": "2026-01-01",
-              "url": "https://www.gymnastik.se/download/18.10b2fcca19b353e143097e23/1766487029642/Sammanst%C3%A4llning%20av%20stora%20%C3%A4ndringar%20i%20reglementena%20inf%C3%B6r%202026.pdf"
+              "url": "https://www.gymnastik.se/download/18.10b2fcca19b353e143097e23/1766487029642/Sammanst%C3%A4llning%20av%20stora%20%C3%A4ndringar%20i%20reglementena%20inf%C3%B6r%202026.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -771,7 +792,8 @@
             {
               "version": "2026",
               "from": "2026-01-01",
-              "url": "https://www.gymnastik.se/download/18.375682c919c0e908f3768580/1770134453273/T%C3%A4vlingsbest%C3%A4mmelser%20Trupp%202026_2.pdf"
+              "url": "https://www.gymnastik.se/download/18.375682c919c0e908f3768580/1770134453273/T%C3%A4vlingsbest%C3%A4mmelser%20Trupp%202026_2.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -784,7 +806,8 @@
             {
               "version": "2026",
               "from": "2026-01-01",
-              "url": "https://www.gymnastik.se/download/18.7994a95119b200b1bf32bad0/1765882255658/T%C3%A4vlingsbest%C3%A4mmelser%20MAG%202026.pdf"
+              "url": "https://www.gymnastik.se/download/18.7994a95119b200b1bf32bad0/1765882255658/T%C3%A4vlingsbest%C3%A4mmelser%20MAG%202026.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -797,7 +820,8 @@
             {
               "version": "2026",
               "from": "2026-01-01",
-              "url": "https://www.gymnastik.se/download/18.5a7ce78219afcca950a974be/1765535797333/Arrang%C3%B6rsreglemente%20Hopprep%202026.pdf"
+              "url": "https://www.gymnastik.se/download/18.5a7ce78219afcca950a974be/1765535797333/Arrang%C3%B6rsreglemente%20Hopprep%202026.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -847,7 +871,8 @@
             {
               "version": "2026-2027",
               "from": "2026-07-01",
-              "url": "https://innebandy.se/media/51qom2rk/seriekrav-ungdom-och-juniorer-sasongen-2026-2027.pdf"
+              "url": "https://innebandy.se/media/51qom2rk/seriekrav-ungdom-och-juniorer-sasongen-2026-2027.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -871,7 +896,8 @@
             {
               "version": "2025-2026 version 260122",
               "from": "2026-01-22",
-              "url": "https://www.swehockey.se/media/meqh24ft/sb-2025-2026-version-260122.pdf"
+              "url": "https://www.swehockey.se/media/meqh24ft/sb-2025-2026-version-260122.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -884,7 +910,8 @@
             {
               "version": "2026-2027",
               "from": "2026-07-01",
-              "url": "https://www.swehockey.se/media/rvun5gy3/aendringar-i-taevlingsbestaemmelser-2026-2027.pdf"
+              "url": "https://www.swehockey.se/media/rvun5gy3/aendringar-i-taevlingsbestaemmelser-2026-2027.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -941,7 +968,8 @@
             {
               "version": "2024-06-13",
               "from": "2024-06-13",
-              "url": "https://kanot.com/download/18.5a4afc091903de58b7b3f1e7/1719301454170/Allma%CC%88nna%20ta%CC%88vlingsregler%202024-06-13.pdf"
+              "url": "https://kanot.com/download/18.5a4afc091903de58b7b3f1e7/1719301454170/Allma%CC%88nna%20ta%CC%88vlingsregler%202024-06-13.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -954,7 +982,8 @@
             {
               "version": "2026-05",
               "from": "2026-05-05",
-              "url": "https://kanot.com/download/18.7fe708a319ddcb8246dc9050/1777989312956/TT%20Regler%20Kanotsprint.pdf"
+              "url": "https://kanot.com/download/18.7fe708a319ddcb8246dc9050/1777989312956/TT%20Regler%20Kanotsprint.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -989,7 +1018,8 @@
             {
               "version": "1.0",
               "from": "2025-01-01",
-              "url": "https://www.klatterforbundet.se/wp-content/uploads/2025/01/Tavlingsreglemente-v1.0.pdf"
+              "url": "https://www.klatterforbundet.se/wp-content/uploads/2025/01/Tavlingsreglemente-v1.0.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -1002,7 +1032,9 @@
             {
               "version": "2014",
               "from": "2014-02-01",
-              "url": "https://www.klatterforbundet.se/app/uploads/2014/02/TK_Rekommendationer_for_sakra_tavlingar.pdf"
+              "url": "https://www.klatterforbundet.se/app/uploads/2014/02/TK_Rekommendationer_for_sakra_tavlingar.pdf",
+              "checked": "2026-12-15",
+              "note": "Utgåva 1.0, fastställd 2009-08-23 enligt filen; från-datumet i registret är senare."
             }
           ]
         }
@@ -1098,7 +1130,8 @@
             {
               "version": "2026",
               "from": "2026-01-01",
-              "url": "https://svenskpadel.se/wp-content/uploads/2025/12/Tavlingsbestammelser-BU-2026.pdf"
+              "url": "https://svenskpadel.se/wp-content/uploads/2025/12/Tavlingsbestammelser-BU-2026.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -1111,7 +1144,8 @@
             {
               "version": "2024-11",
               "from": "2024-11-01",
-              "url": "https://svenskpadel.se/wp-content/uploads/2024/11/Tavlingshandbok202411_3.pdf"
+              "url": "https://svenskpadel.se/wp-content/uploads/2024/11/Tavlingshandbok202411_3.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1135,7 +1169,8 @@
             {
               "version": "2022-08-29",
               "from": "2022-08-29",
-              "url": "https://paralympics.se/download/18.b96dd81182e93dd4497cef/1662033571438/Allm%C3%A4nna%20T%C3%A4vlingsbest%C3%A4mmelser%202022-08-29.pdf"
+              "url": "https://paralympics.se/download/18.b96dd81182e93dd4497cef/1662033571438/Allm%C3%A4nna%20T%C3%A4vlingsbest%C3%A4mmelser%202022-08-29.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1246,7 +1281,8 @@
             {
               "version": "2026",
               "from": "2026-04-01",
-              "url": "https://rugby.se/wp-content/uploads/2026/04/SRF-TB-2026.pdf"
+              "url": "https://rugby.se/wp-content/uploads/2026/04/SRF-TB-2026.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1271,7 +1307,8 @@
             {
               "version": "2025-03",
               "from": "2025-03-01",
-              "url": "https://amerikanskfotboll.swe3.se/wp-content/uploads/sites/4/2025/03/Arrangemangsmanual.pdf"
+              "url": "https://amerikanskfotboll.swe3.se/wp-content/uploads/sites/4/2025/03/Arrangemangsmanual.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -1321,6 +1358,7 @@
               "version": "version A 2024",
               "from": "2025-01-01",
               "url": "https://www.sbf.se/download/18.49cd01b6192e5542f1b6a9ea/1730716127810/T%C3%A4vlingsregler%20Rally%202025-2027%20version%20A%202024.pdf",
+              "checked": "2026-12-15",
               "note": "Ändringar kommer som bulletiner, senast hittad: Bulletin 6 (2026-04-08)."
             }
           ]
@@ -1334,7 +1372,8 @@
             {
               "version": "2026",
               "from": "2026-01-01",
-              "url": "https://www.sbf.se/download/18.487ad9fc19c2c611b01312f3/1770390243200/CK_Ta%CC%88vlingsregler_2026%20-klar.pdf"
+              "url": "https://www.sbf.se/download/18.487ad9fc19c2c611b01312f3/1770390243200/CK_Ta%CC%88vlingsregler_2026%20-klar.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1383,7 +1422,8 @@
             {
               "version": "2025-2028",
               "from": "2025-01-01",
-              "url": "https://svensksegling.se/om-oss/dokumentbanken/883-kappseglingsregler2025-2028.pdf"
+              "url": "https://svensksegling.se/om-oss/dokumentbanken/883-kappseglingsregler2025-2028.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -1409,7 +1449,8 @@
             {
               "version": "2025-01-23",
               "from": "2025-01-23",
-              "url": "https://svensksegling.se/om-oss/dokumentbanken/907-handbok-seglingsledare250123.pdf"
+              "url": "https://svensksegling.se/om-oss/dokumentbanken/907-handbok-seglingsledare250123.pdf",
+              "checked": "2026-12-15"
             }
           ]
         },
@@ -1422,7 +1463,8 @@
             {
               "version": "2025-01-23",
               "from": "2025-01-23",
-              "url": "https://svensksegling.se/om-oss/dokumentbanken/906-handbok-sakerhetsledare250123.pdf"
+              "url": "https://svensksegling.se/om-oss/dokumentbanken/906-handbok-sakerhetsledare250123.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1447,6 +1489,7 @@
               "version": "löpande",
               "from": "2026-12-15",
               "url": "https://svensksimidrott.se/om-oss/styrande-dokument/stadgar-och-regler/regler-simidrotterna/oppet-vatten",
+              "checked": "2026-12-15",
               "note": "Webbsida som förbundet håller aktuell."
             }
           ]
@@ -1460,7 +1503,8 @@
             {
               "version": "2026-03",
               "from": "2026-03-01",
-              "url": "https://svensksimidrott.se/download/18.3b36c2c119d0542fd125f2d1/1774134070874/SSF%20Kung%C3%B6relse%202026-03.pdf"
+              "url": "https://svensksimidrott.se/download/18.3b36c2c119d0542fd125f2d1/1774134070874/SSF%20Kung%C3%B6relse%202026-03.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1507,7 +1551,8 @@
               "version": "2023-2024",
               "from": "2023-05-16",
               "url": "https://www.skidskytte.se/download/18.2727069018813bdc24160a4c/1684220510461/Nationella%20t%C3%A4vlingsregler%202023-2024%20final.pdf",
-              "note": "Senaste utgåvan som hittades; nyare säsong kan finnas."
+              "checked": "2026-12-15",
+              "note": "Filen stämmer med versionen. Förbundet har sedan gett ut sammanfattningar av regeländringar (2023-11 och 2024-2025) men ingen ny samlad utgåva hittades."
             }
           ]
         }
@@ -1532,6 +1577,7 @@
               "version": "odaterad",
               "from": "2023-07-01",
               "url": "https://www.skolidrott.se/download/18.333a8a4518914b781835e8a5/1688547939314/Pedagogiska-grundregler-och-riktlinjer.pdf",
+              "checked": "2026-12-15",
               "note": "Från-datumet är filens uppladdningsdatum."
             }
           ]
@@ -1762,6 +1808,7 @@
               "version": "odaterad",
               "from": "2025-04-01",
               "url": "https://squash.se/wp-content/uploads/2025/04/Checklista-Tavling-SSQF-Styrdokument.pdf",
+              "checked": "2026-12-15",
               "note": "Länkad från arrangörssidan; från-datumet är uppladdningsmånaden."
             }
           ]
@@ -1859,7 +1906,8 @@
               "version": "2019-04",
               "from": "2019-04-01",
               "url": "https://www.tennis.se/wp-content/uploads/2019/04/Ta%CC%88vlingshandbok.pdf",
-              "note": "Senaste utgåvan som hittades; nyare kan finnas."
+              "checked": "2026-12-15",
+              "note": "Filen stämmer med versionen. Om det finns en nyare utgåva är inte kontrollerat."
             }
           ]
         }
@@ -1896,7 +1944,8 @@
             {
               "version": "2025",
               "from": "2025-12-18",
-              "url": "https://www.svensktriathlon.org/download/18.4e5ebeaa19b2befcb6425f20/1766061117510/Arrang%C3%B6rsst%C3%B6d%20Paratriathlon_2025.pdf"
+              "url": "https://www.svensktriathlon.org/download/18.4e5ebeaa19b2befcb6425f20/1766061117510/Arrang%C3%B6rsst%C3%B6d%20Paratriathlon_2025.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1920,7 +1969,8 @@
             {
               "version": "2026",
               "from": "2026-01-01",
-              "url": "https://www.tyngdlyftning.com/download/18.14437dea19afcbb841322303/1766120316516/STF%20T%C3%A4vlingsbest%C3%A4mmelser%202026.pdf"
+              "url": "https://www.tyngdlyftning.com/download/18.14437dea19afcbb841322303/1766120316516/STF%20T%C3%A4vlingsbest%C3%A4mmelser%202026.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }
@@ -1966,7 +2016,8 @@
             {
               "version": "2026",
               "from": "2026-04-16",
-              "url": "https://volleyboll.se/download/18.5edf6deb19d8be7da7a403ef/1776320924289/Regelkommentarer%202026.pdf"
+              "url": "https://volleyboll.se/download/18.5edf6deb19d8be7da7a403ef/1776320924289/Regelkommentarer%202026.pdf",
+              "checked": "2026-12-15"
             }
           ]
         }

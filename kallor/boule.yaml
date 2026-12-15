@@ -12,9 +12,9 @@ dokument:
     titel: "Tävlingsbestämmelser, allmänna"
     slag: regler
     versioner:
-      - { version: "2026-01-01", från: 2026-01-01, url: "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7574/1767129156985/TB%20Allm%C3%A4nna%20ver%202026-01-01.pdf" }
+      - { version: "2026-01-01", från: 2026-01-01, url: "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7574/1767129156985/TB%20Allm%C3%A4nna%20ver%202026-01-01.pdf", kontrollerad: 2026-12-15 }
   - id: tb-sm
     titel: Tävlingsbestämmelser SM
     slag: regler
     versioner:
-      - { version: "2026-01-01", från: 2026-01-01, url: "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7575/1767129157059/TB%20SM%20ver%202026-01-01.pdf" }
+      - { version: "2026-01-01", från: 2026-01-01, url: "https://www.svenskboule.se/download/18.432c41c319b571d3f88a7575/1767129157059/TB%20SM%20ver%202026-01-01.pdf", kontrollerad: 2026-12-15 }

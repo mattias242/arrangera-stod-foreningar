@@ -12,4 +12,4 @@ dokument:
     titel: "Tävlingsregler, bok 2 (ändringar)"
     slag: regler
     versioner:
-      - { version: "2022-06-19", från: 2022-06-19, url: "https://www.bagskytte.se/download/18.7d308101185c4e90e3913e7a/1674128896699/SBF%20Bok%202%20%C3%A4ndringar%2020220619.pdf", not: Senaste utgåvan som hittades; nyare kan finnas. }
+      - { version: "2022-06-19", från: 2022-06-19, url: "https://www.bagskytte.se/download/18.7d308101185c4e90e3913e7a/1674128896699/SBF%20Bok%202%20%C3%A4ndringar%2020220619.pdf", kontrollerad: 2026-12-15, not: Filen stämmer med versionen. Om det finns en nyare utgåva är inte kontrollerat. }

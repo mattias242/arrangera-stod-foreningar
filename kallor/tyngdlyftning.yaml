@@ -12,4 +12,4 @@ dokument:
     titel: Tävlingsbestämmelser
     slag: regler
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://www.tyngdlyftning.com/download/18.14437dea19afcbb841322303/1766120316516/STF%20T%C3%A4vlingsbest%C3%A4mmelser%202026.pdf" }
+      - { version: "2026", från: 2026-01-01, url: "https://www.tyngdlyftning.com/download/18.14437dea19afcbb841322303/1766120316516/STF%20T%C3%A4vlingsbest%C3%A4mmelser%202026.pdf", kontrollerad: 2026-12-15 }

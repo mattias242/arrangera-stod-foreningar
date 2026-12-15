@@ -12,4 +12,4 @@ dokument:
     titel: Tävlingsbestämmelser SM (Conditions of Contest)
     slag: regler
     versioner:
-      - { version: "2025-2026", från: 2025-11-04, url: "https://www.svenskbridge.se/sites/default/files/official_documents/25-26_sbf_sm_coc_251104.pdf" }
+      - { version: "2025-2026", från: 2025-11-04, url: "https://www.svenskbridge.se/sites/default/files/official_documents/25-26_sbf_sm_coc_251104.pdf", kontrollerad: 2026-12-15 }

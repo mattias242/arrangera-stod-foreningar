@@ -12,4 +12,4 @@ dokument:
     titel: Tävlingsbestämmelser
     slag: regler
     versioner:
-      - { version: "2019", från: 2019-01-01, url: "https://Baseboll-softboll.se/download/18.42b8a9cb184849f5a90c66ac/1669103144472/tb2019.pdf", not: Senaste utgåvan som hittades; nyare kan finnas. }
+      - { version: "2019", från: 2019-01-01, url: "https://Baseboll-softboll.se/download/18.42b8a9cb184849f5a90c66ac/1669103144472/tb2019.pdf", kontrollerad: 2026-12-15, not: Filen stämmer med versionen. Om det finns en nyare utgåva är inte kontrollerat. }

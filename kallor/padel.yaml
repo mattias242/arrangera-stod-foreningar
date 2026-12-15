@@ -12,9 +12,9 @@ dokument:
     titel: Tävlingsbestämmelser barn och ungdom
     slag: regler
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://svenskpadel.se/wp-content/uploads/2025/12/Tavlingsbestammelser-BU-2026.pdf" }
+      - { version: "2026", från: 2026-01-01, url: "https://svenskpadel.se/wp-content/uploads/2025/12/Tavlingsbestammelser-BU-2026.pdf", kontrollerad: 2026-12-15 }
   - id: tavlingshandbok
     titel: Tävlingshandbok
     slag: handbok
     versioner:
-      - { version: "2024-11", från: 2024-11-01, url: "https://svenskpadel.se/wp-content/uploads/2024/11/Tavlingshandbok202411_3.pdf" }
+      - { version: "2024-11", från: 2024-11-01, url: "https://svenskpadel.se/wp-content/uploads/2024/11/Tavlingshandbok202411_3.pdf", kontrollerad: 2026-12-15 }

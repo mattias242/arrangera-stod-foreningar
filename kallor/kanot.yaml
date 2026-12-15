@@ -12,9 +12,9 @@ dokument:
     titel: Allmänna tävlingsregler
     slag: regler
     versioner:
-      - { version: "2024-06-13", från: 2024-06-13, url: "https://kanot.com/download/18.5a4afc091903de58b7b3f1e7/1719301454170/Allma%CC%88nna%20ta%CC%88vlingsregler%202024-06-13.pdf" }
+      - { version: "2024-06-13", från: 2024-06-13, url: "https://kanot.com/download/18.5a4afc091903de58b7b3f1e7/1719301454170/Allma%CC%88nna%20ta%CC%88vlingsregler%202024-06-13.pdf", kontrollerad: 2026-12-15 }
   - id: regler-kanotsprint
     titel: Tävlingsregler kanotsprint
     slag: regler
     versioner:
-      - { version: "2026-05", från: 2026-05-05, url: "https://kanot.com/download/18.7fe708a319ddcb8246dc9050/1777989312956/TT%20Regler%20Kanotsprint.pdf" }
+      - { version: "2026-05", från: 2026-05-05, url: "https://kanot.com/download/18.7fe708a319ddcb8246dc9050/1777989312956/TT%20Regler%20Kanotsprint.pdf", kontrollerad: 2026-12-15 }

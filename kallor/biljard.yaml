@@ -12,9 +12,9 @@ dokument:
     titel: Tävlingsbestämmelser Carambole
     slag: regler
     versioner:
-      - { version: "2026", från: 2026-01-01, url: "https://www.biljardforbundet.se/download/18.4fc1922119b7dd7c5545458a/1767611547948/T%C3%A4vlingsbest%C3%A4mmelser%20Carambole%202026.pdf" }
+      - { version: "2026", från: 2026-01-01, url: "https://www.biljardforbundet.se/download/18.4fc1922119b7dd7c5545458a/1767611547948/T%C3%A4vlingsbest%C3%A4mmelser%20Carambole%202026.pdf", kontrollerad: 2026-12-15 }
   - id: poolbestammelser
     titel: Nationella poolbestämmelser
     slag: regler
     versioner:
-      - { version: "2023-11-09", från: 2023-11-09, url: "https://www.biljardforbundet.se/download/18.4120c6d418baba197c54b335/1699607267780/Nationella%20poolbest%C3%A4mmelser%202023-11-09.pdf" }
+      - { version: "2023-11-09", från: 2023-11-09, url: "https://www.biljardforbundet.se/download/18.4120c6d418baba197c54b335/1699607267780/Nationella%20poolbest%C3%A4mmelser%202023-11-09.pdf", kontrollerad: 2026-12-15 }

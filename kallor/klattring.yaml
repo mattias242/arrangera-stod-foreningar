@@ -12,9 +12,9 @@ dokument:
     titel: Tävlingsreglemente
     slag: regler
     versioner:
-      - { version: "1.0", från: 2025-01-01, url: "https://www.klatterforbundet.se/wp-content/uploads/2025/01/Tavlingsreglemente-v1.0.pdf" }
+      - { version: "1.0", från: 2025-01-01, url: "https://www.klatterforbundet.se/wp-content/uploads/2025/01/Tavlingsreglemente-v1.0.pdf", kontrollerad: 2026-12-15 }
   - id: sakra-tavlingar
     titel: Rekommendationer för säkra tävlingar
     slag: stöd
     versioner:
-      - { version: "2014", från: 2014-02-01, url: "https://www.klatterforbundet.se/app/uploads/2014/02/TK_Rekommendationer_for_sakra_tavlingar.pdf" }
+      - { version: "2014", från: 2014-02-01, url: "https://www.klatterforbundet.se/app/uploads/2014/02/TK_Rekommendationer_for_sakra_tavlingar.pdf", kontrollerad: 2026-12-15, not: "Utgåva 1.0, fastställd 2009-08-23 enligt filen; från-datumet i registret är senare." }
