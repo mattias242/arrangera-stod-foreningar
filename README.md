@@ -6,7 +6,7 @@ Skalet hjälper med det som brukar brista:
 
 - **Vem gör vad och när** före, under och efter arrangemanget (checklistor per roll med förfallodatum).
 - **Överblick**: beredskap totalt, per fas och per roll, försenat och det som förfaller inom 14 dagar.
-- **Kommunikation under dagen**: meddelanden till alla eller till en roll, brådskande-markering och Ja/Nej-frågor som låses när alla svarat.
+- **Kommunikation under dagen**: meddelanden till alla eller till en roll, brådskande-markering och Ja/Nej-frågor som låses när alla svarat. Notiser i telefonen (iPhone och Android) via Web Push, se [docs/NOTISER.md](docs/NOTISER.md).
 - **Efterarbetet**: händelselogg, rapporter som Markdown och AAR (lärdomar) från funktionärerna.
 
 Underlaget och idéerna bakom finns i [docs/GENERISKT-SKAL.md](docs/GENERISKT-SKAL.md).

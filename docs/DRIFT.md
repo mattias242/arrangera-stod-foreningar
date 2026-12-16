@@ -16,6 +16,8 @@ PUT    /api/doc   { path, data }  spara ett dokument
 DELETE /api/doc?path=<path>       ta bort ett dokument
 ```
 
+Valfritt: webbnotiser (`/api/push/key`, `/api/push`) i Cloudflare- och Node-varianterna när servern har VAPID-nycklar. Se [NOTISER.md](NOTISER.md).
+
 Fullständig beskrivning i OpenAPI 3.1: [openapi.yaml](openapi.yaml) (lämnas också ut på `/api/openapi.yaml` av Cloudflare- och Node-varianterna). Rummet anges med headern `X-Room-Key` (nyckeln från inbjudningslänken). Servern sparar bara SHA-256 av nyckeln. Bara kända sökvägar accepteras (`validPath` i `core/core.js`). Testerna i `test/klubbrum-api.test.js` och `test/drift.test.js` kör samma scenarier mot Cloudflare-koden, Node-servern och PHP-varianten.
 
 ## Nivå 1a: Cloudflare (Worker + D1)
@@ -30,6 +32,7 @@ cp wrangler.toml.example wrangler.toml
 npx wrangler d1 create arrangera-klubbrum       # klistra in database_id i wrangler.toml
 npx wrangler d1 execute arrangera-klubbrum --remote --file=schema.sql
 npx wrangler deploy
+# Notiser (valfritt): npm run vapid, sedan wrangler secret put för de tre värdena (NOTISER.md)
 ```
 
 Appen finns sedan på `https://arrangera-klubbrum.<ditt-konto>.workers.dev/`. Egen domän läggs till under Workers > Settings > Domains.

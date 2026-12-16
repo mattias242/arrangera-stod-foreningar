@@ -59,3 +59,18 @@ Egenskap: Webbnotiser
     Givet en funktionär som har stängt av notiserna
     När ett meddelande skickas till alla
     Så får den funktionären ingen notis
+
+  Scenario: Appen kan läggas till på hemskärmen
+    Så har appen ett manifest med namn, ikoner och fristående visning
+    Och startsidan pekar ut manifestet, hemskärmsikonen och service workern
+
+  Scenario: Appen på hemskärmen öppnar samma klubbrum och samma funktionär
+    Givet att en iPhone-app på hemskärmen inte delar lagring med Safari
+    När adressen förbereds för att läggas till på hemskärmen
+    Så innehåller den klubbrummets nyckel och funktionärens nyckel
+    Och appen tar över båda när den öppnas därifrån
+
+  Scenario: Service workern visar notisen och öppnar meddelandena vid tryck
+    När en notis kommer till enheten
+    Så visas den med rubrik och text
+    Och ett tryck öppnar meddelandena i arrangemanget

@@ -4,6 +4,9 @@ import { encryptPayload, sendPush, b64u, unb64u, generateVapidKeys } from "../wo
 import { notificationFor, pushState } from "../core/core.js";
 import { handle } from "../worker/worker.js";
 import { createD1 } from "../worker/d1-node.js";
+import { readFileSync, existsSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { keyFromUrl, homeScreenUrl } from "../store/store.js";
 
 const subtle = crypto.subtle;
 const enc = new TextEncoder();
@@ -209,4 +212,66 @@ test("Avstängda notiser skickas inte längre", async () => {
   assert.equal((await r.call("DELETE", "/api/push", { endpoint: anna.sub.endpoint })).status, 200);
   await r.send("m1", { to: "all", fromKey: "cia" });
   assert.deepEqual((await r.reached()).map(g => g.person), ["bo"]);
+});
+
+// ---------- Appen ----------
+
+test("Appen kan läggas till på hemskärmen", () => {
+  const ui = f => new URL(`../ui/${f}`, import.meta.url);
+  const manifest = JSON.parse(readFileSync(ui("manifest.json"), "utf8"));
+  assert.ok(manifest.name && manifest.short_name);
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.start_url, undefined, "start_url saknas med flit: hemskärmen ska spara adressen med nycklarna");
+  for (const size of [192, 512]) {
+    const icon = manifest.icons.find(i => i.sizes === `${size}x${size}`);
+    assert.ok(icon && existsSync(ui(icon.src)), `ikon ${size}`);
+  }
+  const html = readFileSync(ui("index.html"), "utf8");
+  assert.match(html, /<link rel="manifest" href="manifest.json">/);
+  assert.match(html, /<link rel="apple-touch-icon" href="icon-180.png">/);
+  assert.ok(existsSync(ui("icon-180.png")));
+  assert.match(readFileSync(ui("app.js"), "utf8"), /serviceWorker\.register\("sw\.js"/);
+});
+
+test("Appen på hemskärmen öppnar samma klubbrum och samma funktionär", () => {
+  const url = homeScreenUrl("https://app.test/ui/#/e/e1/meddelanden", "abcdefghijklmnopqrstuv12", "p1");
+  assert.equal(url, "https://app.test/ui/?k=abcdefghijklmnopqrstuv12&p=p1#/e/e1/meddelanden");
+  const r = keyFromUrl(url);
+  assert.equal(r.key, "abcdefghijklmnopqrstuv12");
+  assert.equal(r.me, "p1");
+  assert.equal(r.cleanUrl, "https://app.test/ui/#/e/e1/meddelanden");
+  assert.equal(keyFromUrl("https://app.test/ui/?k=abcdefghijklmnopqrstuv12").me, null);
+});
+
+test("Service workern visar notisen och öppnar meddelandena vid tryck", async () => {
+  const listeners = {};
+  const shown = [];
+  const opened = [];
+  const focused = [];
+  const posted = [];
+  const client = { url: "https://app.test/ui/#/", focus: async () => { focused.push(client.url); return client; }, postMessage: m => posted.push(m) };
+  const self = {
+    location: { origin: "https://app.test" },
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+    registration: { showNotification: async (title, opts) => shown.push({ title, ...opts }) },
+    clients: { matchAll: async () => [client], openWindow: async u => opened.push(u), claim: async () => {} },
+    skipWaiting: () => {},
+  };
+  runInNewContext(readFileSync(new URL("../ui/sw.js", import.meta.url), "utf8"), { self, URL });
+  const fire = async (type, ev) => { let p; listeners[type]({ ...ev, waitUntil: x => { p = x; } }); await p; };
+
+  await fire("push", { data: { json: () => ({ title: "Brådskande – KM", body: "Eva: Kom", url: "/ui/#/e/e1/meddelanden", tag: "m1", urgent: true }) } });
+  assert.equal(shown[0].title, "Brådskande – KM");
+  assert.equal(shown[0].body, "Eva: Kom");
+  assert.equal(shown[0].tag, "m1");
+  assert.equal(shown[0].requireInteraction, true);
+
+  const n = { data: shown[0].data, close: () => {} };
+  await fire("notificationclick", { notification: n });
+  assert.deepEqual(JSON.parse(JSON.stringify(posted)), [{ type: "open", url: "https://app.test/ui/#/e/e1/meddelanden" }]);
+  assert.equal(focused.length, 1);
+
+  self.clients.matchAll = async () => [];
+  await fire("notificationclick", { notification: n });
+  assert.deepEqual([...opened], ["https://app.test/ui/#/e/e1/meddelanden"]);
 });

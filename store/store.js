@@ -106,12 +106,27 @@ export function createStore({ backend = memoryBackend(), transport = null, key =
 // ---------- Klubbrumsnyckel ----------
 
 /** Läs ?k= ur adressen. cleanUrl är adressen utan nyckeln (för history.replaceState). */
+/** Klubbrumsnyckeln (?k=) och ev. funktionärens nyckel (?p=) ur adressen, och adressen utan dem. */
 export function keyFromUrl(href) {
   const u = new URL(href);
   const key = u.searchParams.get("k");
-  if (!key) return { key: null, cleanUrl: href };
+  if (!key) return { key: null, me: null, cleanUrl: href };
+  const me = u.searchParams.get("p");
   u.searchParams.delete("k");
-  return { key, cleanUrl: u.toString() };
+  u.searchParams.delete("p");
+  return { key, me: me && /^[A-Za-z0-9_-]{1,64}$/.test(me) ? me : null, cleanUrl: u.toString() };
+}
+
+/**
+ * Adressen att lägga till på hemskärmen. En hemskärmsapp på iPhone delar inte lagring med Safari,
+ * så adressen bär med sig klubbrummets nyckel och funktionärens nyckel.
+ */
+export function homeScreenUrl(href, key, me) {
+  const u = new URL(href);
+  u.search = "";
+  u.searchParams.set("k", key);
+  if (me) u.searchParams.set("p", me);
+  return u.toString();
 }
 
 export function inviteLink(href, key) {

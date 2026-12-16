@@ -73,8 +73,9 @@ npm run kallor:oversyn  # paketuppgifter byggda mot en äldre utgåva
 npm run dev     # lokal server med klubbrum-API på http://localhost:8787
 
 npm run lovable # startpaketet för Lovable -> dist/arrangera-lovable-start.zip
+npm run vapid   # VAPID-nyckelpar för webbnotiser (docs/NOTISER.md)
 
-# Guider: docs/DRIFT.md, docs/LOVABLE.md, docs/BYGG-SJALV.md, docs/TEMA.md, docs/KALLREGISTER.md
+# Guider: docs/NOTISER.md, docs/DRIFT.md, docs/LOVABLE.md, docs/BYGG-SJALV.md, docs/TEMA.md, docs/KALLREGISTER.md
 ```
 
 ## Licens och bidrag

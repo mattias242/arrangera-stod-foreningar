@@ -2,9 +2,9 @@
 import {
   PHASES, DEFAULT_AAR_QUESTIONS, word, daysLeft, rolesForKind, activeRoles, tasksForRole, allTasks,
   taskStatus, readiness, isForMe, unreadCount, tallyAnswers, freezeResult, summarizeAar, orgSuggestions,
-  resolveOrg, resolveTo, documentsFor, buildDocument, coerceParams, defaultParams, newId,
+  resolveOrg, resolveTo, documentsFor, buildDocument, coerceParams, defaultParams, newId, pushState,
 } from "../core/core.js";
-import { createStore, localStorageBackend, keyFromUrl, newRoomKey, inviteLink } from "../store/store.js";
+import { createStore, localStorageBackend, keyFromUrl, newRoomKey, inviteLink, homeScreenUrl } from "../store/store.js";
 import { httpTransport, supabaseTransport, supabaseRestClient } from "../store/transports.js";
 import config from "./config.js";
 import { PACKS, getPack } from "../packs/index.js";
@@ -31,6 +31,8 @@ const P = extra => ({ h, s: svg, icon, theme, parts, ...extra });
 const fromUrl = keyFromUrl(location.href);
 if (fromUrl.key) {
   LS.setItem("arrangera.key", fromUrl.key);
+  // Hemskärmsappen på iPhone har egen lagring: ta över funktionärens nyckel från adressen.
+  if (fromUrl.me && !LS.getItem("arrangera.me")) LS.setItem("arrangera.me", fromUrl.me);
   history.replaceState(null, "", fromUrl.cleanUrl);
 }
 let roomKey = LS.getItem("arrangera.key");
@@ -45,11 +47,12 @@ function makeStore() {
   return s;
 }
 
+// Utan egen adress ligger API:t en nivå upp från ui/, så att appen även fungerar i en undermapp.
+const apiBase = () => config.api || new URL("..", location.href).href.replace(/\/$/, "");
+
 function makeTransport(key) {
   if (config.supabase) return supabaseTransport({ client: supabaseRestClient(config.supabase), key });
-  // Utan egen adress ligger API:t en nivå upp från ui/, så att appen även fungerar i en undermapp.
-  const base = config.api || new URL("..", location.href).href.replace(/\/$/, "");
-  return httpTransport({ key, base, fetch: (url, init) => fetch(url, init) });
+  return httpTransport({ key, base: apiBase(), fetch: (url, init) => fetch(url, init) });
 }
 
 function myKey() {
@@ -82,6 +85,105 @@ function syncSoon() {
 }
 setInterval(sync, 15000);
 window.addEventListener("online", sync);
+
+// ---------- Webbnotiser (se docs/NOTISER.md) ----------
+
+const push = { key: undefined, on: false, busy: false, error: "" };
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("message", e => {
+    if (e.data && e.data.type === "open" && typeof e.data.url === "string" && e.data.url.startsWith(location.origin)) location.href = e.data.url;
+  });
+}
+
+function pushApi(method, body) {
+  return fetch(`${apiBase()}/api/push`, { method, headers: { "content-type": "application/json", "x-room-key": roomKey }, body: JSON.stringify(body) });
+}
+
+async function loadPush() {
+  push.key = null;
+  if (roomKey && !config.supabase) {
+    try {
+      const r = await fetch(`${apiBase()}/api/push/key`);
+      push.key = r.ok ? (await r.json()).publicKey || null : null;
+    } catch { push.key = null; }
+  }
+  if (push.key && "serviceWorker" in navigator && "PushManager" in window) {
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription();
+      push.on = !!sub;
+      // Skicka prenumerationen igen vid varje start, så att servern alltid har den aktuella.
+      if (sub) pushApi("PUT", { person: ME, subscription: sub.toJSON() }).catch(() => {});
+    } catch { push.on = false; }
+  }
+  scheduleRender();
+}
+
+function urlKey(b64) {
+  const s = b64.replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(s + "=".repeat((4 - (s.length % 4)) % 4)), c => c.charCodeAt(0));
+}
+
+async function setPush(on) {
+  push.busy = true; push.error = ""; scheduleRender();
+  try {
+    if (on) {
+      if (await Notification.requestPermission() !== "granted") throw Object.assign(new Error("Du behöver tillåta notiser för att få dem."), { own: true });
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlKey(push.key) });
+      const r = await pushApi("PUT", { person: ME, subscription: sub.toJSON() });
+      if (!r.ok) throw Object.assign(new Error("Servern tog inte emot notisvalet. Försök igen."), { own: true });
+      push.on = true;
+    } else {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription();
+      if (sub) {
+        await pushApi("DELETE", { endpoint: sub.endpoint }).catch(() => {});
+        await sub.unsubscribe();
+      }
+      push.on = false;
+    }
+  } catch (e) {
+    push.error = e.own ? e.message : "Det gick inte att ändra notiserna i den här webbläsaren. Prova igen, eller använd Chrome på Android och hemskärmsappen på iPhone.";
+  }
+  push.busy = false;
+  scheduleRender();
+}
+
+/** Rutan för notiser på den här enheten (i Meddelanden). */
+function pushBox(m) {
+  if (push.key === undefined) return null;
+  const state = pushState({
+    serverKey: push.key, isIOS, standalone: standalone(),
+    serviceWorker: "serviceWorker" in navigator, pushManager: "PushManager" in window,
+    permission: window.Notification ? Notification.permission : "default",
+  });
+  if (state === "ingen-server") return null;
+  const box = (...children) => h("section", { class: "box stack" }, h("h2", {}, "Notiser i telefonen"), ...children);
+  if (state === "installera") {
+    // Adressen som läggs till på hemskärmen bär med sig klubbrummet och vem du är.
+    if (roomKey) history.replaceState(null, "", homeScreenUrl(location.href, roomKey, ME));
+    return box(
+      h("p", {}, "På iPhone och iPad kommer notiser bara till appen på hemskärmen:"),
+      h("ol", {},
+        h("li", {}, "Tryck på Dela-knappen (fyrkanten med en pil uppåt) i Safari."),
+        h("li", {}, "Välj ", h("strong", {}, "Lägg till på hemskärmen"), "."),
+        h("li", {}, "Öppna Arrangera från hemskärmen och slå på notiserna här.")),
+      h("p", { class: "muted" }, "Kräver iOS 16.4 eller senare. Dela inte adressen som står i Safari just nu, den gäller bara dig. Använd inbjudningslänken för att bjuda in andra."));
+  }
+  if (state === "stods-inte") return box(h("p", {}, "Den här webbläsaren kan inte ta emot notiser. På Android fungerar Chrome, Firefox och Samsung Internet."));
+  if (state === "nekad") return box(h("p", {}, "Notiser är avstängda för appen. Slå på dem i telefonens inställningar om du vill få dem."));
+  if (!m.name) return box(h("p", {}, "Skriv ditt namn och välj dina roller under ", h("a", { href: location.hash.replace(/[^/]*$/, "roller") }, "Roller"), " först, så vet appen vilka meddelanden som är till dig."));
+  return box(
+    h("p", {}, push.on ? "Notiser är på. Du får en notis när ett meddelande når dig, även när appen är stängd." : "Få en notis i telefonen när ett meddelande når dig, även när appen är stängd."),
+    push.error ? h("p", { class: "notice" }, push.error) : null,
+    h("button", { class: `btn${push.on ? "" : " primary"}`, disabled: push.busy, onclick: () => setPush(!push.on) },
+      push.busy ? "Vänta …" : push.on ? "Stäng av notiser" : "Slå på notiser"));
+}
 
 function save(path, data) {
   store.put(path, data);
@@ -189,6 +291,7 @@ function roomCard() {
         // Flytta det som skapats lokalt in i klubbrummet.
         for (const ev of local.list("events")) copyEvent(local, ev.id);
         sync();
+        loadPush();
         render();
       } }, "Skapa klubbrum"),
       h("p", { class: "muted" }, "Har du fått en länk? Öppna den, så kommer du med i klubbrummet."));
@@ -490,7 +593,7 @@ function viewMessages({ id, ev, pack, data, me: m, roleName }) {
             save(`events/${id}/answers/${msg.id}-${ME}`, { msg: msg.id, key: ME, name: m.name, answer: ans, at: Date.now() }) }, ans === "ja" ? "Ja" : "Nej"))) : null) : null,
       msg.fromKey === ME ? h("button", { class: "btn small", onclick: () => remove(`events/${id}/msgs/${msg.id}`) }, "Ta bort") : null);
   };
-  return h("div", { class: "stack" }, form, h("ul", { class: "msgs" }, data.msgs.map(card)));
+  return h("div", { class: "stack" }, pushBox(m), form, h("ul", { class: "msgs" }, data.msgs.map(card)));
 }
 
 function strip(doc) {
@@ -578,3 +681,4 @@ function viewPeople({ data, roleName }) {
 
 render();
 sync();
+loadPush();

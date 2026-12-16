@@ -19,7 +19,8 @@ export interface Store {
 export function memoryBackend(initial?: any): Backend;
 export function localStorageBackend(storage: Storage, name?: string): Backend;
 export function createStore(opts?: { backend?: Backend; transport?: Transport | null; key?: string; fetch?: typeof fetch; base?: string }): Store;
-export function keyFromUrl(href: string): { key: string | null; cleanUrl: string };
+export function keyFromUrl(href: string): { key: string | null; me: string | null; cleanUrl: string };
+export function homeScreenUrl(href: string, key: string, me?: string): string;
 export function inviteLink(href: string, key: string): string;
 export function newRoomKey(cryptoObj?: Crypto): string;
 export function httpTransport(opts: { key: string; fetch?: typeof fetch; base?: string }): Transport;
