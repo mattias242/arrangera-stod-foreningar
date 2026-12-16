@@ -12,7 +12,8 @@
     "build:cloudflare": "node scripts/build-cloudflare.js",
     "lovable": "node scripts/lovable-start.js",
     "kallor": "node scripts/kallor.js",
-    "kallor:oversyn": "node scripts/kallor-oversyn.js"
+    "kallor:oversyn": "node scripts/kallor-oversyn.js",
+    "vapid": "node scripts/vapid.js"
   },
   "engines": {
     "node": ">=22.5"
