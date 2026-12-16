@@ -23,3 +23,39 @@ Egenskap: Webbnotiser
     Givet en iPhone där appen är öppnad i Safari
     Så uppmanas funktionären att lägga till appen på hemskärmen
     Men när appen öppnas från hemskärmen kan notiser slås på
+
+  Scenario: Utan VAPID-nycklar på servern finns inga notiser
+    Givet en server utan VAPID-nycklar
+    När appen frågar efter serverns notisnyckel
+    Så svarar servern 404 och appen visar inget notisval
+
+  Scenario: En funktionär slår på notiser på sin enhet
+    Givet en server med VAPID-nycklar
+    När en funktionär sparar sin prenumeration i klubbrummet
+    Så sparas den, men bara för kända push-tjänster
+
+  Scenario: Nytt meddelande skickar notis till mottagarna men inte avsändaren
+    Givet tre funktionärer med notiser påslagna
+    När en av dem skickar ett meddelande till alla
+    Så får de två andra en notis
+    Och avsändaren får ingen
+
+  Scenario: Meddelande till en roll skickar notis bara till dem med rollen
+    Givet två funktionärer med notiser påslagna och olika roller
+    När ett meddelande skickas till den ena rollen
+    Så får bara den med rollen en notis
+
+  Scenario: Ändring av ett meddelande skickar ingen ny notis
+    Givet ett meddelande som redan har skickats
+    När det sparas igen
+    Så skickas ingen ny notis
+
+  Scenario: Utgångna prenumerationer tas bort
+    Givet en prenumeration som push-tjänsten inte längre känner till
+    När en notis skickas till den
+    Så tas prenumerationen bort
+
+  Scenario: Avstängda notiser skickas inte längre
+    Givet en funktionär som har stängt av notiserna
+    När ett meddelande skickas till alla
+    Så får den funktionären ingen notis

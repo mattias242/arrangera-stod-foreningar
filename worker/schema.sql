@@ -12,3 +12,12 @@ CREATE TABLE IF NOT EXISTS docs (
   PRIMARY KEY (room, path)
 );
 CREATE INDEX IF NOT EXISTS docs_room_seq ON docs (room, seq);
+-- Webbnotiser: en rad per enhet (prenumeration) i rummet. person = funktionärens nyckel i people-dokumenten.
+CREATE TABLE IF NOT EXISTS push_subs (
+  room TEXT NOT NULL,
+  endpoint TEXT NOT NULL,
+  person TEXT NOT NULL,
+  sub TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (room, endpoint)
+);

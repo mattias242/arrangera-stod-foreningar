@@ -2,6 +2,8 @@
 // och appens filer från disken. Används av `npm start`, `npm run dev` och Docker-imagen.
 //
 //   PORT=8787 DB_FILE=./data/klubbrum.sqlite node server/node.js
+//
+// Webbnotiser: sätt VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY och VAPID_SUBJECT (skapas med npm run vapid).
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { mkdirSync } from "node:fs";
@@ -24,7 +26,8 @@ async function localFetch(url) {
 
 export function startServer({ port = 8787, host = "0.0.0.0", dbFile = "data/klubbrum.sqlite", quiet = false } = {}) {
   if (dbFile !== ":memory:") mkdirSync(dirname(dbFile), { recursive: true });
-  const env = { DB: createD1(dbFile), ASSETS_BASE: "local:" };
+  const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT } = process.env;
+  const env = { DB: createD1(dbFile), ASSETS_BASE: "local:", VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT };
   const server = createServer(async (req, res) => {
     try {
       const chunks = [];

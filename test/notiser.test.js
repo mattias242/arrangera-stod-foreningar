@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { encryptPayload, sendPush, b64u, unb64u, generateVapidKeys } from "../worker/webpush.js";
 import { notificationFor, pushState } from "../core/core.js";
+import { handle } from "../worker/worker.js";
+import { createD1 } from "../worker/d1-node.js";
 
 const subtle = crypto.subtle;
 const enc = new TextEncoder();
@@ -93,4 +95,118 @@ test("På iPhone måste appen läggas till på hemskärmen först", () => {
   assert.equal(pushState({ ...iphone, serverKey: null }), "ingen-server");
   assert.equal(pushState({ serverKey: "K", isIOS: false, serviceWorker: true, pushManager: false }), "stods-inte");
   assert.equal(pushState({ serverKey: "K", isIOS: false, serviceWorker: true, pushManager: true, permission: "default" }), "kan-slas-pa");
+});
+
+// ---------- Klubbrum-API:t ----------
+
+const KEY = "abcdefghijklmnopqrstuv12";
+
+async function room({ withVapid = true, gone = [] } = {}) {
+  const vapid = await generateVapidKeys();
+  const env = { DB: createD1(), ...(withVapid ? { VAPID_PUBLIC_KEY: vapid.publicKey, VAPID_PRIVATE_KEY: vapid.privateKey, VAPID_SUBJECT: "mailto:t@example.se" } : {}) };
+  const pushed = [];
+  const pending = [];
+  const opts = {
+    waitUntil: p => pending.push(p),
+    pushFetch: async (url, init) => { pushed.push({ url, init }); return new Response(null, { status: gone.includes(url) ? 410 : 201 }); },
+  };
+  const call = async (method, url, body, key = KEY) => {
+    const headers = { "content-type": "application/json" };
+    if (key) headers["x-room-key"] = key;
+    const res = await handle(new Request("https://x.test" + url, { method, headers, body: body && JSON.stringify(body) }), env, opts);
+    const text = await res.text();
+    await Promise.all(pending.splice(0));
+    return { status: res.status, json: text ? JSON.parse(text) : null };
+  };
+  const devices = {};
+  const join = async (person, roles = []) => {
+    const b = await fakeBrowser();
+    b.sub.endpoint = `https://fcm.googleapis.com/fcm/send/${person}`;
+    devices[b.sub.endpoint] = { person, browser: b };
+    await call("PUT", `/api/doc`, { path: `events/e1/people/${person}`, data: { name: person, roles } });
+    assert.equal((await call("PUT", "/api/push", { person, subscription: b.sub })).status, 200);
+    return b;
+  };
+  const send = (id, msg) => call("PUT", "/api/doc", { path: `events/e1/msgs/${id}`, data: { text: "Hej", at: 1, ...msg } });
+  const reached = async () => {
+    const out = [];
+    for (const p of pushed.splice(0)) {
+      const d = devices[p.url];
+      out.push({ person: d.person, payload: JSON.parse(await d.browser.decrypt(new Uint8Array(p.init.body))) });
+    }
+    return out;
+  };
+  return { call, join, send, reached, env, pushed, vapid };
+}
+
+test("Utan VAPID-nycklar på servern finns inga notiser", async () => {
+  const r = await room({ withVapid: false });
+  assert.equal((await r.call("GET", "/api/push/key")).status, 404);
+  assert.equal((await r.call("PUT", "/api/push", { person: "p1", subscription: (await fakeBrowser()).sub })).status, 404);
+  assert.equal(pushState({ serverKey: null }), "ingen-server");
+});
+
+test("En funktionär slår på notiser på sin enhet", async () => {
+  const r = await room();
+  const key = await r.call("GET", "/api/push/key", null, null);
+  assert.equal(key.status, 200);
+  assert.equal(key.json.publicKey, r.vapid.publicKey);
+  const sub = (await fakeBrowser()).sub;
+  for (const endpoint of ["https://fcm.googleapis.com/fcm/send/x", "https://web.push.apple.com/QAB", "https://updates.push.services.mozilla.com/wpush/v2/x", "https://wns2-par02p.notify.windows.com/w/?token=x"]) {
+    assert.equal((await r.call("PUT", "/api/push", { person: "p1", subscription: { ...sub, endpoint } })).status, 200, endpoint);
+  }
+  for (const endpoint of ["https://evil.example/x", "http://fcm.googleapis.com/x", "https://fcm.googleapis.com.evil.example/x", "https://localhost/x"]) {
+    assert.equal((await r.call("PUT", "/api/push", { person: "p1", subscription: { ...sub, endpoint } })).status, 400, endpoint);
+  }
+  assert.equal((await r.call("PUT", "/api/push", { person: "../x", subscription: sub })).status, 400);
+  assert.equal((await r.call("PUT", "/api/push", { person: "p1", subscription: { endpoint: "https://fcm.googleapis.com/x" } })).status, 400);
+  assert.equal((await r.call("PUT", "/api/push", { person: "p1", subscription: sub }, null)).status, 401);
+});
+
+test("Nytt meddelande skickar notis till mottagarna men inte avsändaren", async () => {
+  const r = await room();
+  await r.call("PUT", "/api/doc", { path: "events/e1", data: { name: "KM" } });
+  for (const p of ["anna", "bo", "cia"]) await r.join(p);
+  await r.send("m1", { to: "all", fromKey: "anna", fromName: "Anna", text: "Lunch nu" });
+  const got = await r.reached();
+  assert.deepEqual(got.map(g => g.person).sort(), ["bo", "cia"]);
+  assert.deepEqual(got[0].payload, { title: "KM", body: "Anna: Lunch nu", url: "/ui/#/e/e1/meddelanden", tag: "m1", urgent: false });
+});
+
+test("Meddelande till en roll skickar notis bara till dem med rollen", async () => {
+  const r = await room();
+  await r.join("anna", ["start"]);
+  await r.join("bo", ["mal"]);
+  await r.send("m1", { to: "mal", fromKey: "cia" });
+  assert.deepEqual((await r.reached()).map(g => g.person), ["bo"]);
+  // Andra klubbrum når inte dessa enheter.
+  await r.call("PUT", "/api/doc", { path: "events/e1/msgs/m9", data: { to: "all", fromKey: "x", text: "Hej" } }, "zyxwvutsrqponmlkjihgfe98");
+  assert.deepEqual(await r.reached(), []);
+});
+
+test("Ändring av ett meddelande skickar ingen ny notis", async () => {
+  const r = await room();
+  await r.join("anna");
+  await r.send("m1", { to: "all", fromKey: "bo", ask: true });
+  assert.equal((await r.reached()).length, 1);
+  await r.send("m1", { to: "all", fromKey: "bo", ask: true, closed: { ja: 1 } });
+  assert.deepEqual(await r.reached(), []);
+});
+
+test("Utgångna prenumerationer tas bort", async () => {
+  const r = await room({ gone: ["https://fcm.googleapis.com/fcm/send/anna"] });
+  await r.join("anna");
+  await r.send("m1", { to: "all", fromKey: "bo" });
+  assert.equal(r.pushed.splice(0).length, 1);
+  await r.send("m2", { to: "all", fromKey: "bo" });
+  assert.equal(r.pushed.length, 0);
+});
+
+test("Avstängda notiser skickas inte längre", async () => {
+  const r = await room();
+  const anna = await r.join("anna");
+  await r.join("bo");
+  assert.equal((await r.call("DELETE", "/api/push", { endpoint: anna.sub.endpoint })).status, 200);
+  await r.send("m1", { to: "all", fromKey: "cia" });
+  assert.deepEqual((await r.reached()).map(g => g.person), ["bo"]);
 });

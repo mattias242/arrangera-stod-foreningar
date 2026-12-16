@@ -30,6 +30,8 @@ security:
 tags:
   - name: Synk
     description: Hämta och skriva dokument i ett klubbrum.
+  - name: Notiser
+    description: Webbnotiser (Web Push) till funktionärernas enheter. Valfritt; finns bara om servern har VAPID-nycklar.
   - name: Dokumentation
     description: Den här API-beskrivningen.
 paths:
@@ -97,6 +99,75 @@ paths:
         "200": { $ref: "#/components/responses/Written" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+  /api/push/key:
+    get:
+      tags: [Notiser]
+      operationId: pushKey
+      summary: Serverns publika VAPID-nyckel
+      description: |
+        Används som `applicationServerKey` när webbläsaren prenumererar. Svarar 404 om servern inte har
+        notiser (inga VAPID-nycklar, PHP- och Supabase-varianterna); appen visar då inget notisval.
+      security: []
+      responses:
+        "200":
+          description: Nyckeln
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [publicKey]
+                properties:
+                  publicKey: { type: string, description: "Okomprimerad P-256-punkt, base64url." }
+        "404":
+          description: Servern har inga notiser
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+  /api/push:
+    put:
+      tags: [Notiser]
+      operationId: subscribePush
+      summary: Slå på notiser för en enhet
+      description: |
+        Sparar enhetens prenumeration (`PushSubscription.toJSON()`) kopplad till funktionärens nyckel
+        (`personKey` i `events/{eventId}/people/{personKey}`). När ett nytt meddelande sparas skickas en
+        krypterad notis till enheterna hos mottagarna, utom avsändaren. Bara kända push-tjänster accepteras
+        (Google, Apple, Mozilla, Microsoft). Prenumerationer som push-tjänsten inte längre känner till tas bort.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [person, subscription]
+              properties:
+                person: { type: string, pattern: "^[A-Za-z0-9_-]{1,64}$" }
+                subscription: { $ref: "#/components/schemas/PushSubscription" }
+      responses:
+        "200": { $ref: "#/components/responses/Ok" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404":
+          description: Servern har inga notiser
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    delete:
+      tags: [Notiser]
+      operationId: unsubscribePush
+      summary: Stäng av notiser för en enhet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [endpoint]
+              properties:
+                endpoint: { type: string, format: uri }
+      responses:
+        "200": { $ref: "#/components/responses/Ok" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404":
+          description: Servern har inga notiser
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
   /api/openapi.yaml:
     get:
       tags: [Dokumentation]
@@ -118,6 +189,11 @@ components:
       name: X-Room-Key
       description: Klubbrummets hemliga nyckel, 22–128 tecken av A–Z, a–z, 0–9, `-` och `_`.
   responses:
+    Ok:
+      description: Klart
+      content:
+        application/json:
+          schema: { type: object, required: [ok], properties: { ok: { type: boolean, const: true } } }
     Written:
       description: Sparat
       content:
@@ -171,6 +247,17 @@ components:
         docs: { type: array, items: { $ref: "#/components/schemas/SyncDoc" } }
         cursor: { type: integer, description: Skicka som `since` vid nästa synk. }
         more: { type: boolean, description: Sant om det finns fler ändringar att hämta. }
+    PushSubscription:
+      type: object
+      required: [endpoint, keys]
+      properties:
+        endpoint: { type: string, format: uri, description: Push-tjänstens adress för enheten (https). }
+        keys:
+          type: object
+          required: [p256dh, auth]
+          properties:
+            p256dh: { type: string, description: Enhetens publika nyckel, base64url. }
+            auth: { type: string, description: Enhetens auth-hemlighet, base64url. }
     Error:
       type: object
       required: [error]

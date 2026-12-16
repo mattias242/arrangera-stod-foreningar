@@ -14,6 +14,8 @@ test("Specifikationen beskriver alla anrop", () => {
   assert.ok(spec.paths["/api/sync"].get);
   assert.ok(spec.paths["/api/doc"].put);
   assert.ok(spec.paths["/api/doc"].delete);
+  assert.ok(spec.paths["/api/push/key"].get);
+  assert.ok(spec.paths["/api/push"].put && spec.paths["/api/push"].delete);
   const scheme = spec.components.securitySchemes.roomKey;
   assert.deepEqual([scheme.type, scheme.in, scheme.name], ["apiKey", "header", "X-Room-Key"]);
   for (const op of [spec.paths["/api/sync"].get, spec.paths["/api/doc"].put, spec.paths["/api/doc"].delete]) {

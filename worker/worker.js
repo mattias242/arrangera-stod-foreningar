@@ -4,15 +4,26 @@
 //   PUT    /api/doc  { path, data }   spara ett dokument
 //   DELETE /api/doc?path=<path>       ta bort ett dokument
 //   GET    /api/openapi.yaml          API-dokumentationen (OpenAPI 3.1), ingen nyckel behövs
+//   GET    /api/push/key              serverns publika VAPID-nyckel för webbnotiser (404 = inga notiser)
+//   PUT    /api/push  { person, subscription }   slå på notiser för en enhet
+//   DELETE /api/push  { endpoint }               stäng av notiser för en enhet
+//
+// Ett nytt meddelande (events/<id>/msgs/<id>) skickar en notis till mottagarnas enheter.
 //
 // Rummet anges med headern X-Room-Key (nyckeln från inbjudningslänken).
 // Allt annat serveras som statiska filer från ASSETS_BASE (GitHub vid fast commit).
 
-import { validPath } from "../core/core.js";
+import { validPath, recipients, notificationFor } from "../core/core.js";
+import { sendPush } from "./webpush.js";
 
 const KEY_RE = /^[A-Za-z0-9_-]{22,128}$/;
 const MAX_BYTES = 64 * 1024;
 const PAGE = 500;
+const PERSON_RE = /^[A-Za-z0-9_-]{1,64}$/;
+const MSG_RE = /^events\/([A-Za-z0-9_-]{1,64})\/msgs\/([A-Za-z0-9_-]{1,64})$/;
+// Bara kända push-tjänster (Chrome/Android, Safari/iPhone, Firefox, Edge), så att servern inte kan
+// användas för att skicka anrop till godtyckliga adresser.
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|android\.googleapis\.com|web\.push\.apple\.com|[a-z0-9-]+\.push\.apple\.com|updates\.push\.services\.mozilla\.com|push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)$/;
 
 const TYPES = {
   html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8",
@@ -49,11 +60,76 @@ function nextSeqStmts(db, room, path, data, deleted) {
   ];
 }
 
-async function api(request, env, url) {
+
+// ---------- Webbnotiser ----------
+
+function vapidOf(env) {
+  if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY) return null;
+  return { publicKey: env.VAPID_PUBLIC_KEY, privateKey: env.VAPID_PRIVATE_KEY, subject: env.VAPID_SUBJECT };
+}
+
+function validSubscription(sub) {
+  if (!sub || typeof sub !== "object" || typeof sub.endpoint !== "string" || sub.endpoint.length > 1000) return false;
+  if (!sub.keys || typeof sub.keys.p256dh !== "string" || typeof sub.keys.auth !== "string") return false;
+  if (!/^[A-Za-z0-9_-]{80,100}$/.test(sub.keys.p256dh) || !/^[A-Za-z0-9_-]{16,32}$/.test(sub.keys.auth)) return false;
+  let url;
+  try { url = new URL(sub.endpoint); } catch { return false; }
+  return url.protocol === "https:" && !url.port && !url.username && PUSH_HOSTS.test(url.hostname);
+}
+
+async function pushApi(request, env, url, db, room) {
+  if (!vapidOf(env)) return json({ error: "Servern har inga notiser" }, 404);
+  let body;
+  try { body = JSON.parse(await request.text()); } catch { return json({ error: "Ogiltig JSON" }, 400); }
+  if (request.method === "PUT") {
+    if (!body || !PERSON_RE.test(body.person || "")) return json({ error: "Ogiltig person" }, 400);
+    if (!validSubscription(body.subscription)) return json({ error: "Ogiltig prenumeration" }, 400);
+    const sub = { endpoint: body.subscription.endpoint, keys: { p256dh: body.subscription.keys.p256dh, auth: body.subscription.keys.auth } };
+    await db.prepare(
+      `INSERT INTO push_subs (room, endpoint, person, sub, at) VALUES (?1, ?2, ?3, ?4, ?5)
+       ON CONFLICT(room, endpoint) DO UPDATE SET person = excluded.person, sub = excluded.sub, at = excluded.at`
+    ).bind(room, sub.endpoint, body.person, JSON.stringify(sub), Date.now()).run();
+    return json({ ok: true });
+  }
+  if (request.method === "DELETE") {
+    if (!body || typeof body.endpoint !== "string") return json({ error: "Ogiltig prenumeration" }, 400);
+    await db.prepare("DELETE FROM push_subs WHERE room = ?1 AND endpoint = ?2").bind(room, body.endpoint).run();
+    return json({ ok: true });
+  }
+  return json({ error: "Hittades inte" }, 404);
+}
+
+/** Skickar notiser för ett nytt meddelande till mottagarnas enheter. Fel stoppar aldrig sparandet. */
+async function notify(env, db, room, evId, msgId, msg, fetchFn) {
+  const vapid = vapidOf(env);
+  if (!vapid) return;
+  const prefix = `events/${evId}/people/`;
+  const { results: rows } = await db.prepare(
+    "SELECT path, data FROM docs WHERE room = ?1 AND deleted = 0 AND substr(path, 1, ?2) = ?3"
+  ).bind(room, prefix.length, prefix).all();
+  const people = Object.fromEntries(rows.map(r => [r.path.slice(prefix.length), JSON.parse(r.data)]));
+  const keys = new Set(recipients(msg, people).map(p => p.key).filter(k => k !== msg.fromKey));
+  if (!keys.size) return;
+  const evRow = await db.prepare("SELECT data FROM docs WHERE room = ?1 AND path = ?2 AND deleted = 0").bind(room, `events/${evId}`).first();
+  const payload = notificationFor({ ...msg, id: msgId }, { ...(evRow ? JSON.parse(evRow.data) : {}), id: evId });
+  const { results: subs } = await db.prepare("SELECT endpoint, person, sub FROM push_subs WHERE room = ?1").bind(room).all();
+  await Promise.all(subs.filter(s => keys.has(s.person)).map(async s => {
+    try {
+      const res = await sendPush(JSON.parse(s.sub), payload, vapid, { fetch: fetchFn, urgency: msg.urgent ? "high" : "normal" });
+      if (res.status === 404 || res.status === 410) {
+        await db.prepare("DELETE FROM push_subs WHERE room = ?1 AND endpoint = ?2").bind(room, s.endpoint).run();
+      }
+    } catch { /* en enhet som inte nås får inte stoppa de andra */ }
+  }));
+}
+
+async function api(request, env, url, opts = {}) {
   const key = request.headers.get("x-room-key") || "";
   if (!KEY_RE.test(key)) return json({ error: "Saknar giltig klubbrumsnyckel" }, 401);
   const room = await roomId(key);
   const db = env.DB;
+
+  if (url.pathname === "/api/push") return pushApi(request, env, url, db, room);
 
   if (url.pathname === "/api/sync" && request.method === "GET") {
     const since = Math.max(0, parseInt(url.searchParams.get("since") || "0", 10) || 0);
@@ -72,7 +148,13 @@ async function api(request, env, url) {
     try { body = JSON.parse(text); } catch { return json({ error: "Ogiltig JSON" }, 400); }
     if (!body || !validPath(body.path)) return json({ error: "Ogiltig sökväg" }, 400);
     if (!body.data || typeof body.data !== "object" || Array.isArray(body.data)) return json({ error: "data måste vara ett objekt" }, 400);
+    const isMsg = MSG_RE.exec(body.path);
+    const before = isMsg ? await db.prepare("SELECT deleted FROM docs WHERE room = ?1 AND path = ?2").bind(room, body.path).first() : null;
     const out = await db.batch(nextSeqStmts(db, room, body.path, JSON.stringify(body.data), 0));
+    if (isMsg && (!before || before.deleted)) {
+      const job = notify(env, db, room, isMsg[1], isMsg[2], body.data, opts.pushFetch || fetch).catch(() => {});
+      if (opts.waitUntil) opts.waitUntil(job);
+    }
     return json({ ok: true, seq: out[2].results[0].seq });
   }
 
@@ -115,7 +197,11 @@ export async function handle(request, env, opts = {}) {
   const url = new URL(request.url);
   try {
     if (url.pathname === "/api/openapi.yaml" && request.method === "GET") return await openapi(env, opts.fetch || fetch);
-    if (url.pathname.startsWith("/api/")) return await api(request, env, url);
+    if (url.pathname === "/api/push/key" && request.method === "GET") {
+      const vapid = vapidOf(env);
+      return vapid ? json({ publicKey: vapid.publicKey }) : json({ error: "Servern har inga notiser" }, 404);
+    }
+    if (url.pathname.startsWith("/api/")) return await api(request, env, url, opts);
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Metoden stöds inte", { status: 405 });
     return await asset(url, env, opts.fetch || fetch);
   } catch (e) {
@@ -123,4 +209,4 @@ export async function handle(request, env, opts = {}) {
   }
 }
 
-export default { fetch: (request, env) => handle(request, env) };
+export default { fetch: (request, env, ctx) => handle(request, env, { waitUntil: ctx && (p => ctx.waitUntil(p)) }) };

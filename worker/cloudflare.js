@@ -16,8 +16,10 @@ let assetsPromise = null;
 const loadAssets = () => (assetsPromise ||= import("./assets.generated.js").then(m => m.default));
 
 export default {
-  async fetch(request, env) {
-    if (env.ASSETS_BASE) return handle(request, env);
-    return handle(request, { ...env, ASSETS_BASE: "local:" }, { fetch: embeddedFetch(await loadAssets()) });
+  async fetch(request, env, ctx) {
+    // Notiser skickas efter svaret; waitUntil håller workern vid liv tills de är iväg.
+    const waitUntil = ctx ? p => ctx.waitUntil(p) : undefined;
+    if (env.ASSETS_BASE) return handle(request, env, { waitUntil });
+    return handle(request, { ...env, ASSETS_BASE: "local:" }, { fetch: embeddedFetch(await loadAssets()), waitUntil });
   },
 };
