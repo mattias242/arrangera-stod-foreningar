@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { encryptPayload, sendPush, b64u, unb64u, generateVapidKeys } from "../worker/webpush.js";
+import { notificationFor, pushState } from "../core/core.js";
 
 const subtle = crypto.subtle;
 const enc = new TextEncoder();
@@ -70,4 +71,26 @@ test("Push-tjänsten får en signerad VAPID-token för sin adress", async () => 
   const pub = await subtle.importKey("raw", unb64u(vapid.publicKey), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
   assert.ok(await subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pub, unb64u(sig), enc.encode(`${hd}.${pl}`)));
   assert.deepEqual(JSON.parse(await browser.decrypt(new Uint8Array(sent.init.body))), { title: "T" });
+});
+
+test("Notisen visar arrangemanget, avsändaren och texten", () => {
+  const msg = { id: "m1", to: "all", text: "Samling vid målet kl 9", urgent: true, fromName: "Eva", fromKey: "p1", at: 1 };
+  const n = notificationFor(msg, { id: "e1", name: "KM" });
+  assert.equal(n.title, "Brådskande – KM");
+  assert.equal(n.body, "Eva: Samling vid målet kl 9");
+  assert.equal(n.url, "/ui/#/e/e1/meddelanden");
+  assert.equal(n.tag, "m1");
+  assert.equal(notificationFor({ ...msg, urgent: false, ask: true }, { id: "e1", name: "KM" }).title, "Ja/Nej-fråga – KM");
+  assert.equal(notificationFor({ ...msg, urgent: false }, { id: "e1" }).title, "Nytt meddelande");
+  assert.ok(notificationFor({ ...msg, text: "x".repeat(500) }, { id: "e1" }).body.length <= 200);
+});
+
+test("På iPhone måste appen läggas till på hemskärmen först", () => {
+  const iphone = { serverKey: "K", isIOS: true, standalone: false, serviceWorker: true, pushManager: false, permission: "default" };
+  assert.equal(pushState(iphone), "installera");
+  assert.equal(pushState({ ...iphone, standalone: true, pushManager: true }), "kan-slas-pa");
+  assert.equal(pushState({ ...iphone, standalone: true, pushManager: true, permission: "denied" }), "nekad");
+  assert.equal(pushState({ ...iphone, serverKey: null }), "ingen-server");
+  assert.equal(pushState({ serverKey: "K", isIOS: false, serviceWorker: true, pushManager: false }), "stods-inte");
+  assert.equal(pushState({ serverKey: "K", isIOS: false, serviceWorker: true, pushManager: true, permission: "default" }), "kan-slas-pa");
 });

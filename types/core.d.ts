@@ -65,6 +65,10 @@ export function readiness(pack: Pack, ev: Event, checks: Record<string, Check>, 
 export function recipients(msg: Message, people: Record<string, Person>): Array<Person & { key: string }>;
 export function isForMe(msg: Message, me: { key: string; roles: string[] }): boolean;
 export function unreadCount(msgs: Message[], me: { key: string; roles: string[] }, lastRead: number): number;
+export interface PushNotification { title: string; body: string; url: string; tag: string; urgent: boolean }
+export function notificationFor(msg: Message, ev?: { id?: string; name?: string }): PushNotification;
+export type PushState = "ingen-server" | "stods-inte" | "installera" | "nekad" | "kan-slas-pa";
+export function pushState(env: { serverKey?: string | null; isIOS?: boolean; standalone?: boolean; serviceWorker?: boolean; pushManager?: boolean; permission?: string }): PushState;
 export function tallyAnswers(msg: Message, answers: Answer[], people: Record<string, Person>): Tally;
 export function freezeResult(tally: Tally, at: number): Tally;
 

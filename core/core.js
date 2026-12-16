@@ -235,6 +235,32 @@ export function isForMe(msg, me) {
   return msg.to === "all" || (me.roles || []).includes(msg.to);
 }
 
+/** Notisen för ett meddelande: rubrik, text och vart ett tryck leder. Används av servern vid utskick. */
+export function notificationFor(msg, ev = {}) {
+  const kind = msg.urgent ? "Brådskande" : msg.ask ? "Ja/Nej-fråga" : ev.name ? "" : "Nytt meddelande";
+  const title = [kind, ev.name].filter(Boolean).join(" – ");
+  const text = `${msg.fromName ? `${msg.fromName}: ` : ""}${msg.text || ""}`;
+  return {
+    title,
+    body: text.length > 200 ? `${text.slice(0, 199)}…` : text,
+    url: `/ui/#/e/${ev.id}/meddelanden`,
+    tag: msg.id,
+    urgent: !!msg.urgent,
+  };
+}
+
+/**
+ * Vad funktionären kan göra med notiser på sin enhet:
+ * ingen-server | stods-inte | installera (iPhone/iPad i Safari) | nekad | kan-slas-pa
+ */
+export function pushState({ serverKey, isIOS, standalone, serviceWorker, pushManager, permission }) {
+  if (!serverKey) return "ingen-server";
+  if (isIOS && !standalone) return "installera";
+  if (!serviceWorker || !pushManager) return "stods-inte";
+  if (permission === "denied") return "nekad";
+  return "kan-slas-pa";
+}
+
 export function unreadCount(msgs, me, lastRead) {
   return (msgs || []).filter(m => isForMe(m, me) && (m.at || 0) > (lastRead || 0)).length;
 }

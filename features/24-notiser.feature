@@ -12,3 +12,14 @@ Egenskap: Webbnotiser
     Givet serverns VAPID-nycklar
     När en notis skickas till en push-tjänst
     Så är förfrågan signerad för push-tjänstens adress med serverns nyckel
+
+  Scenario: Notisen visar arrangemanget, avsändaren och texten
+    Givet ett brådskande meddelande från tävlingsledaren i arrangemanget "KM"
+    När notisen skapas
+    Så har den rubriken "Brådskande – KM", avsändaren och texten
+    Och öppnar den meddelandena i arrangemanget
+
+  Scenario: På iPhone måste appen läggas till på hemskärmen först
+    Givet en iPhone där appen är öppnad i Safari
+    Så uppmanas funktionären att lägga till appen på hemskärmen
+    Men när appen öppnas från hemskärmen kan notiser slås på
