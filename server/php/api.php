@@ -3,7 +3,10 @@
 //   GET    api/sync?since=<cursor>
 //   PUT    api/doc   { "path": ..., "data": {...} }
 //   DELETE api/doc?path=<path>
-// Rummet anges med headern X-Room-Key. Servern lagrar bara SHA-256 av nyckeln.
+//   GET    api/admin                 { claimed, admin }
+//   POST   api/admin                 gör anspråk på administratörsrollen med X-Admin-Key
+// Rummet anges med headern X-Room-Key. Klubbinfo (club) kräver även X-Admin-Key.
+// Servern lagrar bara SHA-256 av nycklarna.
 //
 // Databasens plats: miljövariabeln ARRANGERA_DATA, en config.php bredvid den här filen
 // (<?php return ['data' => '/hem/konto/arrangera-data'];) eller standard server/php/data/.
@@ -43,7 +46,8 @@ function db(): PDO {
     $pdo->exec('CREATE TABLE IF NOT EXISTS rooms (room TEXT PRIMARY KEY, seq INTEGER NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS docs (room TEXT NOT NULL, path TEXT NOT NULL, data TEXT, deleted INTEGER NOT NULL DEFAULT 0,
         seq INTEGER NOT NULL, PRIMARY KEY (room, path));
-      CREATE INDEX IF NOT EXISTS docs_room_seq ON docs (room, seq);');
+      CREATE INDEX IF NOT EXISTS docs_room_seq ON docs (room, seq);
+      CREATE TABLE IF NOT EXISTS admins (room TEXT PRIMARY KEY, admin TEXT NOT NULL);');
     return $pdo;
 }
 
@@ -66,6 +70,29 @@ try {
     $room = hash('sha256', $key);
     $route = $_GET['route'] ?? basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
     $method = $_SERVER['REQUEST_METHOD'];
+    $adminKey = $_SERVER['HTTP_X_ADMIN_KEY'] ?? '';
+    $adminHash = preg_match(KEY_RE, $adminKey) ? hash('sha256', $adminKey) : null;
+    $storedAdmin = function () use ($room) {
+        $st = db()->prepare('SELECT admin FROM admins WHERE room = ?');
+        $st->execute([$room]);
+        $v = $st->fetchColumn();
+        return $v === false ? null : $v;
+    };
+    $isAdmin = fn() => $adminHash !== null && $storedAdmin() === $adminHash;
+    // Samma regel som needsAdmin i core/core.js.
+    $needsAdmin = fn(string $p) => $p === 'club';
+
+    if ($route === 'admin' && $method === 'GET') {
+        $s = $storedAdmin();
+        reply(200, ['claimed' => $s !== null, 'admin' => $s !== null && $s === $adminHash]);
+    }
+
+    if ($route === 'admin' && $method === 'POST') {
+        if ($adminHash === null) reply(400, ['error' => 'Saknar giltig adminnyckel']);
+        db()->prepare('INSERT INTO admins (room, admin) VALUES (?, ?) ON CONFLICT(room) DO NOTHING')->execute([$room, $adminHash]);
+        if ($isAdmin()) reply(200, ['ok' => true, 'admin' => true]);
+        reply(403, ['error' => 'Klubbrummet har redan en administratör']);
+    }
 
     if ($route === 'sync' && $method === 'GET') {
         $since = max(0, (int)($_GET['since'] ?? 0));
@@ -89,6 +116,7 @@ try {
         if (!isset($body['data']) || !is_array($body['data']) || array_is_list($body['data']) && $body['data'] !== []) {
             reply(400, ['error' => 'data måste vara ett objekt']);
         }
+        if ($needsAdmin($body['path']) && !$isAdmin()) reply(403, ['error' => 'Kräver adminlänken']);
         $data = json_encode((object)$body['data'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         reply(200, ['ok' => true, 'seq' => write_doc(db(), $room, $body['path'], $data, 0)]);
     }
@@ -96,6 +124,7 @@ try {
     if ($route === 'doc' && $method === 'DELETE') {
         $path = $_GET['path'] ?? '';
         if (!is_string($path) || !preg_match(PATH_RE, $path)) reply(400, ['error' => 'Ogiltig sökväg']);
+        if ($needsAdmin($path) && !$isAdmin()) reply(403, ['error' => 'Kräver adminlänken']);
         reply(200, ['ok' => true, 'seq' => write_doc(db(), $room, $path, null, 1)]);
     }
 

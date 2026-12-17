@@ -167,3 +167,10 @@ details summary { min-height: 44px; display: flex; align-items: center; cursor: 
   .task { break-inside: avoid; border: 1px solid #ccc; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: var(--muted); }
 }
+
+/* Klubbinfo som läsvy och adminlänken */
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 16px; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; }
+details.admin { margin-top: 12px; }
+details.admin > * + * { margin-top: 8px; }

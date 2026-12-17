@@ -2,7 +2,7 @@
 // Router för PHP:s inbyggda server (php -S), för test och lokal provkörning.
 // På ett riktigt webbhotell gör .htaccess samma jobb.
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-if ($path === '/api/sync' || $path === '/api/doc') {
+if ($path === '/api/sync' || $path === '/api/doc' || $path === '/api/admin') {
     $_GET['route'] = basename($path);
     require __DIR__ . '/api.php';
     return true;

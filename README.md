@@ -42,6 +42,8 @@ npm start             # Node-servern för drift (PORT, DB_FILE)
 
 Öppna sidan, tryck **Skapa klubbrum** och dela inbjudningslänken med funktionärerna. Den som har länken är med; nyckeln sparas lokalt och tas bort ur adressfältet.
 
+Den som skapar klubbrummet blir klubbens administratör och får en egen **adminlänk** under Klubbrum. Bara med den går det att ändra klubbinfo (klubbens namn, hemort, kontakt och standardval per idrottspaket). Alla andra ser klubbinfo men kan inte ändra den.
+
 ## Struktur
 
 ```

@@ -4,7 +4,7 @@ import {
   taskStatus, readiness, isForMe, unreadCount, tallyAnswers, freezeResult, summarizeAar, orgSuggestions,
   resolveOrg, resolveTo, documentsFor, buildDocument, coerceParams, defaultParams, newId, pushState, clubDefaults,
 } from "../core/core.js";
-import { createStore, localStorageBackend, keyFromUrl, newRoomKey, inviteLink, homeScreenUrl } from "../store/store.js";
+import { createStore, localStorageBackend, keyFromUrl, newRoomKey, inviteLink, homeScreenUrl, adminLink } from "../store/store.js";
 import { httpTransport, supabaseTransport, supabaseRestClient } from "../store/transports.js";
 import config from "./config.js";
 import { PACKS, getPack } from "../packs/index.js";
@@ -33,15 +33,35 @@ if (fromUrl.key) {
   LS.setItem("arrangera.key", fromUrl.key);
   // Hemskärmsappen på iPhone har egen lagring: ta över funktionärens nyckel från adressen.
   if (fromUrl.me && !LS.getItem("arrangera.me")) LS.setItem("arrangera.me", fromUrl.me);
-  history.replaceState(null, "", fromUrl.cleanUrl);
 }
 let roomKey = LS.getItem("arrangera.key");
+if (fromUrl.admin && roomKey) LS.setItem(adminSlot(roomKey), fromUrl.admin);
+if (fromUrl.key || fromUrl.admin) history.replaceState(null, "", fromUrl.cleanUrl);
+let transport = null;
+// Adminstatus för klubbrummet: null = okänd, annars { claimed, admin } från servern.
+let adminState = null;
 let store = makeStore();
+
+function adminSlot(key) { return `arrangera.admin.${key.slice(0, 8)}`; }
+function adminKey() { return roomKey ? LS.getItem(adminSlot(roomKey)) : null; }
+/** Får den här enheten ändra klubbinfo? Utan klubbrum ja; annars bara med adminlänken. */
+function canEditClub() { return !roomKey || !!(adminState && adminState.admin); }
+
+async function refreshAdmin() {
+  if (!transport) return;
+  try {
+    // Med adminnyckel i ett rum utan administratör: gör anspråk (först till kvarn).
+    adminState = await transport.adminStatus();
+    if (!adminState.claimed && adminKey()) { await transport.claimAdmin(); adminState = { claimed: true, admin: true }; }
+  } catch (e) {
+    if (e.status === 403) adminState = { claimed: true, admin: false };
+  }
+}
 
 function makeStore() {
   const s = createStore({
     backend: localStorageBackend(LS, roomKey ? `arrangera.room.${roomKey.slice(0, 8)}` : "arrangera.local"),
-    transport: roomKey ? makeTransport(roomKey) : null,
+    transport: (transport = roomKey ? makeTransport(roomKey) : null),
   });
   s.subscribe(() => scheduleRender());
   return s;
@@ -51,8 +71,8 @@ function makeStore() {
 const apiBase = () => config.api || new URL("..", location.href).href.replace(/\/$/, "");
 
 function makeTransport(key) {
-  if (config.supabase) return supabaseTransport({ client: supabaseRestClient(config.supabase), key });
-  return httpTransport({ key, base: apiBase(), fetch: (url, init) => fetch(url, init) });
+  if (config.supabase) return supabaseTransport({ client: supabaseRestClient(config.supabase), key, adminKey });
+  return httpTransport({ key, adminKey, base: apiBase(), fetch: (url, init) => fetch(url, init) });
 }
 
 function myKey() {
@@ -73,11 +93,13 @@ let syncState = { ok: null, at: 0 };
 let syncTimer = null;
 async function sync() {
   if (!roomKey) return;
+  const hadAdmin = adminState;
+  if (!adminState) await refreshAdmin();
   const r = await store.sync();
   const statusChanged = syncState.ok !== r.ok;
   syncState = { ok: r.ok, at: Date.now() };
   const onHome = route().length === 0;
-  if ((r.changed && r.changed.length) || statusChanged || onHome) scheduleRender();
+  if ((r.changed && r.changed.length) || statusChanged || onHome || hadAdmin !== adminState) scheduleRender();
 }
 function syncSoon() {
   clearTimeout(syncTimer);
@@ -288,12 +310,17 @@ function roomCard() {
       h("button", { class: "btn primary", onclick: () => {
         roomKey = newRoomKey();
         LS.setItem("arrangera.key", roomKey);
+        // Den som skapar klubbrummet blir administratör och får adminlänken.
+        LS.setItem(adminSlot(roomKey), newRoomKey());
+        adminState = null;
         const local = createStore({ backend: localStorageBackend(LS, "arrangera.local") });
         store = makeStore();
         // Flytta det som skapats lokalt in i klubbrummet.
         for (const ev of local.list("events")) copyEvent(local, ev.id);
-        if (local.get("club")) store.put("club", local.get("club"));
-        sync();
+        refreshAdmin().then(() => {
+          if (local.get("club")) store.put("club", local.get("club"));
+          sync();
+        });
         loadPush();
         render();
       } }, "Skapa klubbrum"),
@@ -309,7 +336,18 @@ function roomCard() {
     h("div", { class: "row" },
       h("button", { class: "btn", onclick: async e => { e.target.textContent = (await copyText(link)) ? "Kopierad" : "Markera och kopiera själv"; } }, "Kopiera länken"),
       h("button", { class: "btn", onclick: sync }, "Synka nu")),
-    h("p", { class: "muted" }, status, pending ? ` · ${pending} ändringar väntar` : ""));
+    h("p", { class: "muted" }, status, pending ? ` · ${pending} ändringar väntar` : ""),
+    adminBox());
+}
+
+function adminBox() {
+  if (!adminState || !adminState.admin) return null;
+  const link = adminLink(location.href, roomKey, adminKey());
+  return h("details", { class: "admin" },
+    h("summary", {}, "Adminlänk (du är administratör)"),
+    h("p", {}, "Med adminlänken kan man ändra klubbinfo. Spara den på ett säkert ställe och dela den bara med den som ska vara administratör, till exempel en ersättare."),
+    h("input", { class: "link", readOnly: true, value: link, onfocus: e => e.target.select() }),
+    h("button", { class: "btn", onclick: async e => { e.target.textContent = (await copyText(link)) ? "Kopierad" : "Markera och kopiera själv"; } }, "Kopiera adminlänken"));
 }
 
 function copyEvent(from, id) {
@@ -331,10 +369,11 @@ function clubCard() {
     c && c.name
       ? h("p", {}, h("strong", {}, c.name), c.home ? ` · ${c.home}` : "")
       : h("p", { class: "muted" }, "Ange klubbens grundinfo en gång, så fylls nya arrangemang i automatiskt för alla i klubbrummet."),
-    h("a", { class: "btn", href: "#/klubb" }, c && c.name ? "Ändra klubbinfo" : "Ange klubbinfo"));
+    h("a", { class: "btn", href: "#/klubb" }, !canEditClub() ? "Visa klubbinfo" : c && c.name ? "Ändra klubbinfo" : "Ange klubbinfo"));
 }
 
 function viewClub() {
+  if (!canEditClub()) return viewClubReadOnly();
   const c = store.get("club") || {};
   const form = h("form", { class: "stack" });
   const orgTypes = [...new Map(PACKS.flatMap(p => p.orgTypes || []).map(t => [t.id, t])).values()];
@@ -372,6 +411,30 @@ function viewClub() {
     location.hash = "#/";
   });
   return [header("Klubbinfo", "#/"), main(form)];
+}
+
+function viewClubReadOnly() {
+  const c = store.get("club") || {};
+  const orgTypes = new Map(PACKS.flatMap(p => p.orgTypes || []).map(t => [t.id, t.name]));
+  const row = (k, v) => v ? [h("dt", {}, k), h("dd", {}, v)] : [];
+  const packRows = PACKS.flatMap(pack => (pack.params || []).filter(p => p.type === "select").map(p => {
+    const v = clubDefaults(c, pack).params[p.id];
+    const opt = (p.options || []).find(o => (o.id ?? o) === v);
+    return row(p.label, opt ? opt.name ?? opt : v);
+  })).flat();
+  const claimable = adminState && !adminState.claimed;
+  return [header("Klubbinfo", "#/"), main(
+    c.name ? h("dl", { class: "facts" }, ...row("Klubb", c.name), ...row("Typ", orgTypes.get(c.type)), ...row("Hemort", c.home),
+      ...row("Webbplats", c.web), ...row("Kontakt", c.contact), ...packRows)
+      : h("p", { class: "muted" }, "Ingen klubbinfo är angiven ännu."),
+    h("p", { class: "muted" }, "Bara klubbens administratör kan ändra klubbinfo. Be den som skapade klubbrummet om adminlänken."),
+    claimable ? h("button", { class: "btn", onclick: async () => {
+      LS.setItem(adminSlot(roomKey), newRoomKey());
+      await refreshAdmin();
+      render();
+    } }, "Bli administratör") : null,
+    claimable ? h("p", { class: "muted" }, "Klubbrummet har ingen administratör ännu. Den som klickar först blir det och får adminlänken.") : null,
+  )];
 }
 
 // ---------- Nytt arrangemang ----------

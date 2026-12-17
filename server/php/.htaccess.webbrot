@@ -4,7 +4,7 @@ DirectoryIndex index.html
 AddType font/woff2 .woff2
 RewriteEngine On
 RewriteRule ^$ ui/ [R=302,L]
-RewriteRule ^api/(sync|doc)$ server/php/api.php?route=$1 [QSA,L]
+RewriteRule ^api/(sync|doc|admin)$ server/php/api.php?route=$1 [QSA,L]
 # Bara appens mappar och API:t ska nås.
 RewriteRule ^(ui|core|store|packs)/ - [L]
 RewriteRule ^server/php/api\.php$ - [L]

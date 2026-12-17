@@ -523,6 +523,12 @@ export function validPath(path) {
   return typeof path === "string" && path.length <= 200 && PATH_RE.test(path);
 }
 
+/** Sökvägar som bara klubbrummets administratör får ändra (X-Admin-Key). Alla i rummet kan läsa dem. */
+export const ADMIN_PATHS = ["club"];
+export function needsAdmin(path) {
+  return ADMIN_PATHS.includes(path);
+}
+
 export function newId(rand = Math.random) {
   const abc = "abcdefghijklmnopqrstuvwxyz0123456789";
   let s = "";

@@ -11,6 +11,10 @@ info:
     Nyckeln skickas i headern `X-Room-Key`. Servern lagrar bara SHA-256 av nyckeln, och rummen är
     helt åtskilda.
 
+    **Adminlänk.** Klubbinfo (sökvägen `club`) får bara skrivas med klubbens adminnyckel i headern
+    `X-Admin-Key`. Den som skapar klubbrummet gör anspråk på rollen med `POST /api/admin` (först till
+    kvarn) och får en adminlänk (`?k=…&a=…`). Alla i rummet kan läsa klubbinfo.
+
     **Synk.** Varje skrivning får ett löpnummer (`seq`) som ökar per rum. Klienten sparar senaste
     `cursor` och hämtar bara ändringar efter den. Borttagna dokument kommer med `deleted: true`.
 
@@ -34,6 +38,8 @@ tags:
     description: Webbnotiser (Web Push) till funktionärernas enheter. Valfritt; finns bara om servern har VAPID-nycklar.
   - name: Dokumentation
     description: Den här API-beskrivningen.
+  - name: Admin
+    description: Klubbens administratör, som ensam får ändra klubbinfo.
 paths:
   /api/sync:
     get:
@@ -82,6 +88,7 @@ paths:
         "200": { $ref: "#/components/responses/Written" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
         "413":
           description: Dokumentet är större än 64 kB
           content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
@@ -99,6 +106,7 @@ paths:
         "200": { $ref: "#/components/responses/Written" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
   /api/push/key:
     get:
       tags: [Notiser]
@@ -168,6 +176,39 @@ paths:
         "404":
           description: Servern har inga notiser
           content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+  /api/admin:
+    get:
+      tags: [Admin]
+      operationId: adminStatus
+      summary: Har klubbrummet en administratör, och är det jag?
+      parameters:
+        - $ref: "#/components/parameters/AdminKey"
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [claimed, admin]
+                properties:
+                  claimed: { type: boolean, description: Klubbrummet har en administratör. }
+                  admin: { type: boolean, description: Den skickade adminnyckeln är administratörens. }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [Admin]
+      operationId: claimAdmin
+      summary: Gör anspråk på administratörsrollen
+      description: Först till kvarn. Svarar 200 även om nyckeln redan är administratörens.
+      parameters:
+        - $ref: "#/components/parameters/AdminKey"
+      responses:
+        "200":
+          description: Nyckeln är administratör
+          content: { application/json: { schema: { type: object, properties: { ok: { type: boolean }, admin: { type: boolean } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
   /api/openapi.yaml:
     get:
       tags: [Dokumentation]
@@ -188,6 +229,13 @@ components:
       in: header
       name: X-Room-Key
       description: Klubbrummets hemliga nyckel, 22–128 tecken av A–Z, a–z, 0–9, `-` och `_`.
+  parameters:
+    AdminKey:
+      name: X-Admin-Key
+      in: header
+      required: false
+      description: Klubbens adminnyckel från adminlänken (`?a=…`). Krävs för att skriva klubbinfo (`club`).
+      schema: { type: string, pattern: "^[A-Za-z0-9_-]{22,128}$" }
   responses:
     Ok:
       description: Klart
@@ -206,6 +254,9 @@ components:
               seq: { type: integer, description: Skrivningens löpnummer i rummet. }
     BadRequest:
       description: Ogiltig sökväg, JSON eller data
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Forbidden:
+      description: Kräver adminlänken, eller klubbrummet har redan en administratör
       content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
     Unauthorized:
       description: Saknar giltig klubbrumsnyckel

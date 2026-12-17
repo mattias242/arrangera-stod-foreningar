@@ -35,6 +35,8 @@ npx wrangler deploy
 # Notiser (valfritt): npm run vapid, sedan wrangler secret put för de tre värdena (NOTISER.md)
 ```
 
+**Uppdatering:** `schema.sql` och `supabase/klubbrum.sql` går att köra igen utan att data försvinner. Kör dem efter en uppdatering som ändrar databasen (till exempel adminlänken, som behöver tabellen `admins`).
+
 Appen finns sedan på `https://arrangera-klubbrum.<ditt-konto>.workers.dev/`. Egen domän läggs till under Workers > Settings > Domains.
 
 ## Nivå 1b: Supabase + valfri statisk hosting
@@ -44,7 +46,7 @@ Appen finns sedan på `https://arrangera-klubbrum.<ditt-konto>.workers.dev/`. Eg
    ```js
    export default { supabase: { url: "https://<projekt>.supabase.co", anonKey: "<anon public key>" } };
    ```
-   Anon-nyckeln är publik. Tabellerna är stängda; appen kan bara anropa funktionerna `arr_put`, `arr_del` och `arr_sync`, och de kräver klubbrumsnyckeln.
+   Anon-nyckeln är publik. Tabellerna är stängda; appen kan bara anropa funktionerna `arr_put`, `arr_del`, `arr_sync`, `arr_admin` och `arr_admin_claim`, och de kräver klubbrumsnyckeln. Klubbinfo kräver dessutom adminnyckeln.
 3. Lägg upp mapparna `ui/`, `core/`, `store/` och `packs/` på valfri statisk hosting (Cloudflare Pages, Netlify, GitHub Pages, webbhotell). Appen öppnas på `<adress>/ui/`.
 
 ## Nivå 2: Webbhotell med PHP (t.ex. HostUp)

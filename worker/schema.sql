@@ -21,3 +21,8 @@ CREATE TABLE IF NOT EXISTS push_subs (
   at INTEGER NOT NULL,
   PRIMARY KEY (room, endpoint)
 );
+-- Administratör per rum: SHA-256 av adminnyckeln. Krävs för att ändra klubbinfo (sökvägen club).
+CREATE TABLE IF NOT EXISTS admins (
+  room TEXT PRIMARY KEY,
+  admin TEXT NOT NULL
+);

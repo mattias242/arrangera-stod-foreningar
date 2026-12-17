@@ -68,8 +68,13 @@ export function createStore({ backend = memoryBackend(), transport = null, key =
     if (!transport) return { ok: false, reason: "lokalt" };
     try {
       for (const [path, p] of Object.entries(state.pending)) {
-        if (p.op === "del") await transport.del(path);
-        else if (path in state.docs) await transport.put(path, state.docs[path]);
+        try {
+          if (p.op === "del") await transport.del(path);
+          else if (path in state.docs) await transport.put(path, state.docs[path]);
+        } catch (e) {
+          // Nekad (t.ex. klubbinfo utan adminlänk): släpp ändringen så att den inte blockerar resten.
+          if (!(e && (e.status === 403 || e.status === 400))) throw e;
+        }
         delete state.pending[path];
         persist();
       }
@@ -105,16 +110,17 @@ export function createStore({ backend = memoryBackend(), transport = null, key =
 
 // ---------- Klubbrumsnyckel ----------
 
-/** Läs ?k= ur adressen. cleanUrl är adressen utan nyckeln (för history.replaceState). */
-/** Klubbrumsnyckeln (?k=) och ev. funktionärens nyckel (?p=) ur adressen, och adressen utan dem. */
+/** Klubbrumsnyckeln (?k=), ev. funktionärens nyckel (?p=) och adminnyckeln (?a=) ur adressen, och adressen utan dem. */
 export function keyFromUrl(href) {
   const u = new URL(href);
   const key = u.searchParams.get("k");
-  if (!key) return { key: null, me: null, cleanUrl: href };
+  const admin = u.searchParams.get("a");
+  if (!key && !admin) return { key: null, me: null, admin: null, cleanUrl: href };
   const me = u.searchParams.get("p");
   u.searchParams.delete("k");
   u.searchParams.delete("p");
-  return { key, me: me && /^[A-Za-z0-9_-]{1,64}$/.test(me) ? me : null, cleanUrl: u.toString() };
+  u.searchParams.delete("a");
+  return { key, me: me && /^[A-Za-z0-9_-]{1,64}$/.test(me) ? me : null, admin, cleanUrl: u.toString() };
 }
 
 /**
@@ -134,6 +140,13 @@ export function inviteLink(href, key) {
   u.hash = "";
   u.search = "";
   u.searchParams.set("k", key);
+  return u.toString();
+}
+
+/** Länk för klubbens administratör: klubbrumsnyckeln plus adminnyckeln. */
+export function adminLink(href, key, admin) {
+  const u = new URL(inviteLink(href, key));
+  u.searchParams.set("a", admin);
   return u.toString();
 }
 
