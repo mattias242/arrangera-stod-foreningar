@@ -515,7 +515,7 @@ export function buildDocument(pack, docId, ctx) {
 
 const ID = "[A-Za-z0-9_-]{1,64}";
 /** Mönstret för giltiga sökvägar. Samma mönster finns i docs/openapi.yaml, server/php och supabase/. */
-export const PATH_PATTERN = `^events/${ID}(/(checks|people|msgs|log|aar)/${ID}|/answers/${ID}-${ID})?$`;
+export const PATH_PATTERN = `^(club|events/${ID}(/(checks|people|msgs|log|aar)/${ID}|/answers/${ID}-${ID})?)$`;
 const PATH_RE = new RegExp(PATH_PATTERN);
 
 /** Bara kända sökvägar accepteras, både i klienten och i servern. */
@@ -591,6 +591,24 @@ export function defaultParams(pack) {
     else out[p.id] = "";
   }
   return out;
+}
+
+/**
+ * Förifyllda värden för ett nytt arrangemang från klubbinfo (sökvägen "club").
+ * club.params är klubbens standardval per paket: { <paket-id>: { <parameter>: värde } }.
+ * Bara värden som paketet känner till används.
+ */
+export function clubDefaults(club, pack) {
+  const c = club || {};
+  const params = defaultParams(pack);
+  const own = (c.params && c.params[pack.id]) || {};
+  for (const p of pack.params || []) {
+    if (!(p.id in own)) continue;
+    const v = own[p.id];
+    if (p.type === "select" && !(p.options || []).some(o => (o.id ?? o) === v)) continue;
+    params[p.id] = coerceParams(pack, { ...params, [p.id]: v })[p.id];
+  }
+  return { org: c.name || "", orgType: c.type || null, place: c.home || "", params };
 }
 
 /** Normalisera värden från formulär enligt parametertyp. */

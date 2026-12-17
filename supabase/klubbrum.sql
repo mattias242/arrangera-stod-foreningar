@@ -38,7 +38,7 @@ end $$;
 create or replace function public.arr_valid_path(doc_path text) returns boolean
 language sql immutable as $$
   select doc_path is not null and length(doc_path) <= 200 and doc_path ~
-    '^events/[A-Za-z0-9_-]{1,64}(/(checks|people|msgs|log|aar)/[A-Za-z0-9_-]{1,64}|/answers/[A-Za-z0-9_-]{1,64}-[A-Za-z0-9_-]{1,64})?$'
+    '^(club|events/[A-Za-z0-9_-]{1,64}(/(checks|people|msgs|log|aar)/[A-Za-z0-9_-]{1,64}|/answers/[A-Za-z0-9_-]{1,64}-[A-Za-z0-9_-]{1,64})?)$'
 $$;
 
 create or replace function public.arr_write(room_key text, doc_path text, doc_data jsonb, is_deleted boolean) returns bigint

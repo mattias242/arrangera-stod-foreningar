@@ -2,7 +2,7 @@
 import {
   PHASES, DEFAULT_AAR_QUESTIONS, word, daysLeft, rolesForKind, activeRoles, tasksForRole, allTasks,
   taskStatus, readiness, isForMe, unreadCount, tallyAnswers, freezeResult, summarizeAar, orgSuggestions,
-  resolveOrg, resolveTo, documentsFor, buildDocument, coerceParams, defaultParams, newId, pushState,
+  resolveOrg, resolveTo, documentsFor, buildDocument, coerceParams, defaultParams, newId, pushState, clubDefaults,
 } from "../core/core.js";
 import { createStore, localStorageBackend, keyFromUrl, newRoomKey, inviteLink, homeScreenUrl } from "../store/store.js";
 import { httpTransport, supabaseTransport, supabaseRestClient } from "../store/transports.js";
@@ -233,6 +233,7 @@ function render() {
   clear(app);
   document.body.classList.remove("has-tabs");
   if (a === "ny") return app.append(...viewNew());
+  if (a === "klubb") return app.append(...viewClub());
   if (a === "e" && id) {
     const ev = store.get(`events/${id}`);
     const pack = ev && getPack(ev.pack);
@@ -262,6 +263,7 @@ function viewHome() {
   return [header("Arrangemang", null, { status: syncStatus() }), main(h("div", { class: "stack" },
     h("p", { class: "lead" }, "Checklistor, beredskap och meddelanden för föreningens arrangemang. Före, under och efter."),
     roomCard(),
+    clubCard(),
     h("section", {},
       h("h2", {}, "Arrangemang"),
       events.length
@@ -290,6 +292,7 @@ function roomCard() {
         store = makeStore();
         // Flytta det som skapats lokalt in i klubbrummet.
         for (const ev of local.list("events")) copyEvent(local, ev.id);
+        if (local.get("club")) store.put("club", local.get("club"));
         sync();
         loadPush();
         render();
@@ -319,6 +322,58 @@ function copyEvent(from, id) {
   }
 }
 
+// ---------- Klubbinfo ----------
+
+function clubCard() {
+  const c = store.get("club");
+  return h("section", { class: "box" },
+    h("h2", {}, "Klubben"),
+    c && c.name
+      ? h("p", {}, h("strong", {}, c.name), c.home ? ` · ${c.home}` : "")
+      : h("p", { class: "muted" }, "Ange klubbens grundinfo en gång, så fylls nya arrangemang i automatiskt för alla i klubbrummet."),
+    h("a", { class: "btn", href: "#/klubb" }, c && c.name ? "Ändra klubbinfo" : "Ange klubbinfo"));
+}
+
+function viewClub() {
+  const c = store.get("club") || {};
+  const form = h("form", { class: "stack" });
+  const orgTypes = [...new Map(PACKS.flatMap(p => p.orgTypes || []).map(t => [t.id, t])).values()];
+  const choosable = PACKS.map(p => ({ pack: p, params: (p.params || []).filter(x => x.type === "select") })).filter(x => x.params.length);
+  form.append(
+    h("p", { class: "muted" }, "Gäller alla som är med i klubbrummet. Uppgifterna fyller i nya arrangemang och kan ändras där."),
+    field("Klubbens namn", h("input", { name: "name", value: c.name || "", autocomplete: "organization" })),
+    orgTypes.length ? field("Typ av förening", h("select", { name: "type" },
+      h("option", { value: "" }, "Välj"),
+      orgTypes.map(t => h("option", { value: t.id, selected: c.type === t.id }, t.name)))) : null,
+    field("Hemort", h("input", { name: "home", value: c.home || "" })),
+    field("Webbplats", h("input", { name: "web", type: "url", inputmode: "url", value: c.web || "" })),
+    field("Kontakt för arrangemang (e-post eller telefon)", h("input", { name: "contact", value: c.contact || "" })),
+    ...choosable.map(({ pack, params }) => {
+      const d = clubDefaults(c, pack).params;
+      return h("fieldset", { class: "stack" }, h("legend", {}, `Standardval för ${pack.name.toLowerCase()}`),
+        ...params.map(p => {
+          const el = paramField(p, d[p.id]);
+          el.querySelector("select").name = `${pack.id}.${p.id}`;
+          return el;
+        }));
+    }),
+    h("button", { class: "btn primary", type: "submit" }, "Spara"),
+  );
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const params = {};
+    for (const { pack, params: ps } of choosable) {
+      params[pack.id] = {};
+      for (const p of ps) params[pack.id][p.id] = fd.get(`${pack.id}.${p.id}`);
+    }
+    const text = k => String(fd.get(k) || "").trim();
+    save("club", { name: text("name"), type: fd.get("type") || null, home: text("home"), web: text("web"), contact: text("contact"), params, at: Date.now() });
+    location.hash = "#/";
+  });
+  return [header("Klubbinfo", "#/"), main(form)];
+}
+
 // ---------- Nytt arrangemang ----------
 
 function viewNew() {
@@ -329,10 +384,16 @@ function viewNew() {
   const kindSel = h("select", { name: "kind", required: true });
   const orgList = h("datalist", { id: "orgs" });
 
+  const orgInput = h("input", { name: "org", list: "orgs", autocomplete: "off" });
+  const placeInput = h("input", { name: "place" });
+
   function fill() {
+    const d = clubDefaults(store.get("club"), pack);
     clear(kindSel).append(...pack.kinds.map(k => h("option", { value: k.id }, k.name)));
     clear(orgList).append(...orgSuggestions(pack, pastEvents, "").map(o => h("option", { value: o.name })));
-    clear(paramsBox).append(...(pack.params || []).map(p => paramField(p, defaultParams(pack)[p.id])));
+    clear(paramsBox).append(...(pack.params || []).map(p => paramField(p, d.params[p.id])));
+    if (!orgInput.value) orgInput.value = d.org;
+    if (!placeInput.value) placeInput.value = d.place;
   }
 
   form.append(
@@ -341,8 +402,8 @@ function viewNew() {
     field("Typ av arrangemang", kindSel),
     field("Namn", h("input", { name: "name", required: true, autocomplete: "off" })),
     field("Datum", h("input", { name: "date", type: "date", required: true })),
-    field("Plats", h("input", { name: "place" })),
-    field("Arrangerande förening", h("input", { name: "org", list: "orgs", autocomplete: "off" })),
+    field("Plats", placeInput),
+    field("Arrangerande förening", orgInput),
     orgList,
     paramsBox,
     h("button", { class: "btn primary", type: "submit" }, "Skapa"),

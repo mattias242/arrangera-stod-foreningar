@@ -219,7 +219,7 @@ components:
         `events/{eventId}`, `events/{eventId}/checks/{taskId}`, `events/{eventId}/people/{personKey}`,
         `events/{eventId}/msgs/{id}`, `events/{eventId}/answers/{msgId}-{personKey}`,
         `events/{eventId}/log/{id}`, `events/{eventId}/aar/{personKey}`.
-      pattern: "^events/[A-Za-z0-9_-]{1,64}(/(checks|people|msgs|log|aar)/[A-Za-z0-9_-]{1,64}|/answers/[A-Za-z0-9_-]{1,64}-[A-Za-z0-9_-]{1,64})?$"
+      pattern: "^(club|events/[A-Za-z0-9_-]{1,64}(/(checks|people|msgs|log|aar)/[A-Za-z0-9_-]{1,64}|/answers/[A-Za-z0-9_-]{1,64}-[A-Za-z0-9_-]{1,64})?)$"
     Data:
       type: object
       description: Dokumentets innehåll (JSON-objekt, högst 64 kB). Formen beror på sökvägen, se Event, Check, Person, Message, Answer, LogEntry och Aar.

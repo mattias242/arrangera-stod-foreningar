@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 const KEY_RE = '/^[A-Za-z0-9_-]{22,128}$/';
 // Samma regel som validPath i core/core.js.
-const PATH_RE = '#^events/[A-Za-z0-9_-]{1,64}(/(checks|people|msgs|log|aar)/[A-Za-z0-9_-]{1,64}|/answers/[A-Za-z0-9_-]{1,64}-[A-Za-z0-9_-]{1,64})?$#';
+const PATH_RE = '#^(club|events/[A-Za-z0-9_-]{1,64}(/(checks|people|msgs|log|aar)/[A-Za-z0-9_-]{1,64}|/answers/[A-Za-z0-9_-]{1,64}-[A-Za-z0-9_-]{1,64})?)$#';
 const MAX_BYTES = 65536;
 const PAGE = 500;
 
