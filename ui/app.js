@@ -68,7 +68,7 @@ function makeStore() {
 }
 
 // Utan egen adress ligger API:t en nivå upp från ui/, så att appen även fungerar i en undermapp.
-const apiBase = () => config.api || new URL("..", location.href).href.replace(/\/$/, "");
+function apiBase() { return config.api || new URL("..", location.href).href.replace(/\/$/, ""); }
 
 function makeTransport(key) {
   if (config.supabase) return supabaseTransport({ client: supabaseRestClient(config.supabase), key, adminKey });
